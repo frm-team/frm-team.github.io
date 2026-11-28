@@ -42,6 +42,12 @@
   .field{flex:1;min-width:0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;
     font:inherit;font-size:16px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
   .field:focus{border-color:var(--accent)}
+  .combo{flex:1;min-width:0;position:relative}
+  .combo .field{width:100%}
+  .suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1.5px solid var(--line);border-radius:16px;z-index:30;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .suggest button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:13px 16px;cursor:pointer}
+  .suggest button:last-child{border-bottom:0}
+  .suggest .none{padding:13px 16px;color:var(--muted)}
   select.field{font-weight:800;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
     background-position:calc(100% - 24px) 50%,calc(100% - 18px) 50%;background-size:6px 6px;background-repeat:no-repeat}
   .ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:12px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;justify-self:start}
@@ -110,8 +116,8 @@
   </header>
   <div class="controls">
     <div class="row"><label for="emp">Employee</label>
-      <input class="field" id="emp" list="names" placeholder="Type or pick a name" autocomplete="off"></div>
-    <datalist id="names"></datalist>
+      <div class="combo"><input class="field" id="emp" type="text" placeholder="Tap to choose employee" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      <div class="suggest hidden" id="sug"></div></div></div>
     <button class="ghost hidden" id="allBtn">All team</button>
     <div class="row"><label for="month">Month</label><select class="field" id="month"></select></div>
     <button class="ghost theme" id="themeBtn" aria-label="Switch theme">Dark mode</button>
@@ -155,12 +161,22 @@ const tk = realToday.getFullYear()+"-"+String(realToday.getMonth()+1).padStart(2
 state.mk = (months.find(m=>m.key===tk)||months.find(m=>m.key>tk)||months[months.length-1]||{}).key;
 $("month").value = state.mk;
 $("month").onchange = e => { state.mk=e.target.value; state.day=null; fillNames(); render(); };
-function fillNames(){ $("names").innerHTML = cur().staff.map(s=>`<option value="${s.name}">`).join(""); }
-fillNames();
+function fillNames(){ if(!$("sug").classList.contains("hidden")) showSug(); }
+function showSug(){
+  const v=$("emp").value.trim().toLowerCase();
+  const list=cur().staff.filter(s=>!v || v===state.emp.toLowerCase() || s.name.toLowerCase().includes(v));
+  $("sug").innerHTML = list.map(s=>`<button type="button" data-pick="${s.name}">${s.name}</button>`).join("") || '<div class="none">No match</div>';
+  $("sug").classList.remove("hidden");
+}
+function hideSug(){ $("sug").classList.add("hidden"); }
+function pick(name){ state.emp=name; state.day=null; $("emp").value=name; hideSug(); $("emp").blur(); render(); }
 $("emp").value = state.emp;
-$("emp").oninput = e => { const v=e.target.value.trim().toLowerCase(); const hit=cur().staff.find(s=>s.name.toLowerCase()===v);
-  if(hit){ state.emp=hit.name; e.target.blur(); render(); } else if(!v){ state.emp=""; render(); } };
-$("allBtn").onclick = () => { state.emp=""; $("emp").value=""; render(); };
+$("emp").addEventListener("focus", showSug);
+$("emp").addEventListener("input", e => { if(!e.target.value.trim()){ state.emp=""; render(); } showSug(); });
+$("emp").addEventListener("blur", () => setTimeout(hideSug, 200));
+$("emp").addEventListener("keydown", e => { if(e.key==="Enter"){ const b=$("sug").querySelector("[data-pick]"); if(b) pick(b.dataset.pick); } });
+$("sug").addEventListener("pointerdown", e => { const b=e.target.closest("[data-pick]"); if(!b) return; e.preventDefault(); pick(b.dataset.pick); });
+$("allBtn").onclick = () => { state.emp=""; state.day=null; $("emp").value=""; render(); };
 function stack(counts,total){ return `<div class="stack">${counts.map(([k,n])=>`<span style="width:${n/total*100}%;background:${type(k).color}"></span>`).join("")}</div>`; }
 function legend(counts){ return `<div class="legend">${counts.map(([k,n])=>`<span><i style="background:${type(k).color}"></i>${type(k).label} <b>${n}</b></span>`).join("")}</div>`; }
 function countBy(list){ const c={}; list.forEach(x=>{x=norm(x); c[x]=(c[x]||0)+1}); return cats(list).map(k=>[k,c[k]]); }
