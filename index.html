@@ -12,12 +12,13 @@
   :root{
     --bg:#EEEFF3; --card:#FFFFFF; --ink:#151A2D; --muted:#5E6478; --line:#D8DBE3;
     --chip:#EEEFF3; --accent:#E2733A;
-    --M:#ECC15F; --E:#DB7A48; --N:#2B2A6B; --OFF:#D9DDE5; --AL:#4F9A88; --SL:#CC4E5C; --EDU:#8B6CC2; --OTH:#8E98AE;
+    --M:#FFFFFF; --E:#DCAC46; --N:#191919; --OFF:#B98987; --AL:#FFFF55; --SL:#E73221; --CL:#C2D3C1; --HL:#A8C95E; --EDU:#9FACD6; --ML:#E095BE; --OTH:#8E98AE;
+    --edge:rgba(21,26,45,.22);
     --logo-light:block; --logo-dark:none;
   }
   [data-theme="dark"]{
     --bg:#0B0C10; --card:#15161C; --ink:#F3F4F8; --muted:#8C91A3; --line:#272A33;
-    --chip:#21232B; --N:#5654C9; --OFF:#2D3039;
+    --chip:#21232B; --edge:rgba(255,255,255,.28);
     --logo-light:none; --logo-dark:block;
   }
   *{box-sizing:border-box}
@@ -88,12 +89,12 @@
   .eday .n{font-size:14px;font-weight:500}
   .eday .c{font-size:15px;font-weight:800;margin-top:6px;letter-spacing:.02em}
   .eday.dark{color:#fff}
-  .eday.offc{background:var(--OFF);color:var(--muted)}
+  .eday.offc{background:var(--OFF);color:#151A2D}
   .eday.sel{outline:3px solid var(--ink);outline-offset:1px}
   .eday.today .n{text-decoration:underline;font-weight:800}
   .detail-head{display:flex;justify-content:space-between;align-items:center}
   .detail-head h3{margin:0;font-size:24px;font-weight:800}
-  .badge{background:var(--M);color:#151A2D;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+  .badge{background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
   .grp{margin-top:22px}
   .grp-t{font-weight:800;color:var(--muted);font-size:17px;display:flex;align-items:center;gap:8px}
   .grp-t i{width:13px;height:13px;border-radius:4px;display:inline-block}
@@ -101,6 +102,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .chip{background:var(--chip);border-radius:12px;padding:8px 13px;font-size:15px;cursor:pointer}
   .chip.me{background:var(--accent);color:#fff;font-weight:700}
+  .eday,.bars div,.mini span,.legend i,.grp-t i,.stack span{box-shadow:inset 0 0 0 1.5px var(--edge)}
   footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
 </style>
 </head>
@@ -112,172 +114,3 @@
       <p class="ar">قسم إدارة مخاطر الاحتيال</p>
       <p class="en">Fraud Risk Management Team</p>
       <div class="kicker">SHIFT ROSTER</div>
-    </div>
-  </header>
-  <div class="controls">
-    <div class="row"><label for="emp">Employee</label>
-      <div class="combo"><input class="field" id="emp" type="text" placeholder="Tap to choose employee" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-      <div class="suggest hidden" id="sug"></div></div></div>
-    <button class="ghost hidden" id="allBtn">All team</button>
-    <div class="row"><label for="month">Month</label><select class="field" id="month"></select></div>
-    <button class="ghost theme" id="themeBtn" aria-label="Switch theme">Dark mode</button>
-  </div>
-  <main id="view"></main>
-  <footer>Internal use only</footer>
-</div>
-<script>window.ROSTER={"months":[{"key":"2026-12","year":2026,"month":12,"staff":[{"name":"Mashari Al Aufi","off":"Fri / Sat","days":["M","M","M","OFF","OFF","M","M","M","M","M","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","M","M","M","M","M"]},{"name":"Ahmed Al Saadi","off":"Sun / Mon","days":["M","E","E","M","M","OFF","OFF","M","N","N","N","N","OFF","OFF","M","E","E","E","M","OFF","OFF","M","E","E","N","N","OFF","OFF","M","M","M"]},{"name":"Bader Al Ajmi","off":"Sun / Mon","days":["E","E","E","M","M","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","M","OFF","OFF","A/L","E","N","N","N","OFF","OFF","E","E","E"]},{"name":"Muatasim Al Ghafri","off":"Sun / Mon","days":["A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","E","E","E","E","M","OFF","OFF","E","N","N","N","N","OFF","OFF","E","E","N"]},{"name":"Yousuf Ibrahim","off":"Sun / Mon","days":["A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","E","E","E","M","OFF","OFF","E","E","E"]},{"name":"Abdullah Ahmed","off":"Mon / Tue","days":["OFF","M","M","M","E","E","OFF","OFF","N","N","N","N","N","OFF","OFF","M","E","E","E","E","OFF","OFF","M","M","M","M","M","OFF","OFF","N","N"]},{"name":"Hussain Al Tamimi","off":"Mon / Tue","days":["OFF","M","M","E","N","N","OFF","OFF","Edu/L","E","M","M","M","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","A/L"]},{"name":"Mazin Al Faraji","off":"Mon / Tue","days":["OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","E","E","E","E","E","OFF","OFF","M","M","M","E","E","OFF","OFF","E","E","E","E","E","OFF","OFF","M","M"]},{"name":"Saif Al Zadjali","off":"Tue / Wed","days":["OFF","OFF","E","E","E1","M","M","OFF","OFF","M","M","M","E","E","OFF","OFF","M","M","N","N","N","OFF","OFF","M","E","E","N","N","OFF","OFF","E"]},{"name":"Salah Al Harrasi","off":"Tue / Wed","days":["OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","N","N","N","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L"]},{"name":"Hudhaifa Al Hajri","off":"Wed / Thu","days":["E","OFF","OFF","E","E","E","E","E","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","M","M","M","M","M","OFF","OFF"]},{"name":"OmarAl Dhawi","off":"Wed / Thu","days":["M","OFF","OFF","M","M","M","M","M","OFF","OFF","M","M","M","M","M","OFF","OFF","M","M","M","M","M","OFF","OFF","M","M","M","M","M","OFF","OFF"]},{"name":"Sulaiman Al Nuumani","off":"Wed / Thu","days":["M","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","M","M","M","M","M","OFF","OFF","E","E","N","N","N","OFF","OFF"]},{"name":"Waleed Al Noufli","off":"Wed / Thu","days":["M","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","M","M","OFF","OFF"]},{"name":"Qasim Al Jahdhami","off":"Thu / Fri","days":["E","M","OFF","OFF","M","M","M","M","M","OFF","OFF","E","N","N","N","N","OFF","OFF","E","E","E","E","M","OFF","OFF","N","N","N","N","N","OFF"]},{"name":"Ali Al Busaidi","off":"Thu / Fri","days":["N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","E","OFF"]},{"name":"Bil Arab Al Mamari","off":"Thu / Fri","days":["N","N","OFF","OFF","E","E","E","E","M","OFF","OFF","M","M","M","M","M","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF"]},{"name":"Qais Al Belushi","off":"Fri / Sat","days":["E","E","N","OFF","OFF","E","N","N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","M","M","M","M","M","OFF","OFF","N","N","N","N","N"]},{"name":"Ahmed Bait Sngoor","off":"Fri / Sat","days":["N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","M","M","M","M","M","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","E"]},{"name":"Salman Al Belushi","off":"Fri / Sat","days":["Edu/L","A/L","A/L","OFF","OFF","A/L","A/L","A/L","A/L","A/L","OFF","OFF","N","N","N","N","N","OFF","OFF","M","M","E","E","E","OFF","OFF","M","M","M","M","M"]},{"name":"Ali Al Miqbali","off":"Sun / Sat","days":["N","N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","M","M","N","N","N","OFF","OFF","E","N","N","N","N","OFF","OFF","E","E","E","E"]},{"name":"Anwar Al Mabsali","off":"Sun / Sat","days":["M","E","M","M","OFF","OFF","E","M","E","M","M","OFF","OFF","Edu/L","Edu/L","Edu/L","M","M","OFF","OFF","E","M","M","M","M","OFF","OFF","E","E","M","M"]},{"name":"Mohammed Al Farsi","off":"Sun / Sat","days":["E","E","E","E","OFF","OFF","M","M","M","M","M","OFF","OFF","N","N","N","N","N","OFF","OFF","E","E","E","E","E","OFF","OFF","E","N","N","N"]}]}]};</script>
-<script>
-const TYPES = {
-  M:   {label:"Morning", color:"var(--M)", work:true, time:"7:00 AM – 3:00 PM", start:"7:00 AM", h:.70},
-  E:   {label:"Evening", color:"var(--E)", work:true, time:"3:00 PM – 11:00 PM", start:"3:00 PM", h:.85},
-  N:   {label:"Night", color:"var(--N)", work:true, time:"11:00 PM – 7:00 AM", start:"11:00 PM", h:1, dark:true},
-  OFF: {label:"Off day", color:"var(--OFF)", h:.30},
-  "A/L":  {label:"Annual leave", color:"var(--AL)", leave:true, h:.55, dark:true},
-  "S/L":  {label:"Sick leave", color:"var(--SL)", leave:true, h:.55, dark:true},
-  "Edu/L":{label:"Education leave", color:"var(--EDU)", leave:true, h:.55, dark:true},
-};
-const ALIAS = {E1:"E"};
-const ORDER = ["M","E","N","OFF","A/L","S/L","Edu/L"];
-function norm(c){ c=(c||"").trim(); return ALIAS[c]||c||"OFF"; }
-function type(c){ c=norm(c); return TYPES[c] || {label:c, color:"var(--OTH)", leave:true, h:.55, dark:true}; }
-function cats(list){ const s=new Set(list.map(norm)); return [...ORDER.filter(k=>s.has(k)), ...[...s].filter(k=>!ORDER.includes(k))]; }
-const months = (window.ROSTER||{months:[]}).months;
-const qs = new URLSearchParams(location.search);
-const $ = id => document.getElementById(id);
-const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const realToday = qs.get("date") ? new Date(qs.get("date")+"T12:00:00") : new Date();
-let state = {mk:null, emp:qs.get("emp")||"", day:null};
-function setTheme(t){ document.documentElement.dataset.theme=t; $("themeBtn").textContent = t==="dark"?"Light mode":"Dark mode";
-  try{localStorage.setItem("theme",t)}catch(e){} }
-let saved=null; try{saved=localStorage.getItem("theme")}catch(e){}
-setTheme(qs.get("theme") || saved || "dark");
-$("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-const cur = () => months.find(m=>m.key===state.mk);
-const dim = m => new Date(m.year, m.month, 0).getDate();
-const todayIn = m => (realToday.getFullYear()===m.year && realToday.getMonth()+1===m.month) ? realToday.getDate() : null;
-months.forEach(m=>{ const o=document.createElement("option"); o.value=m.key; o.textContent=MON[m.month-1]+" "+m.year; $("month").appendChild(o); });
-const tk = realToday.getFullYear()+"-"+String(realToday.getMonth()+1).padStart(2,"0");
-state.mk = (months.find(m=>m.key===tk)||months.find(m=>m.key>tk)||months[months.length-1]||{}).key;
-$("month").value = state.mk;
-$("month").onchange = e => { state.mk=e.target.value; state.day=null; fillNames(); render(); };
-function fillNames(){ if(!$("sug").classList.contains("hidden")) showSug(); }
-function showSug(){
-  const v=$("emp").value.trim().toLowerCase();
-  const list=cur().staff.filter(s=>!v || v===state.emp.toLowerCase() || s.name.toLowerCase().includes(v));
-  $("sug").innerHTML = list.map(s=>`<button type="button" data-pick="${s.name}">${s.name}</button>`).join("") || '<div class="none">No match</div>';
-  $("sug").classList.remove("hidden");
-}
-function hideSug(){ $("sug").classList.add("hidden"); }
-function pick(name){ state.emp=name; state.day=null; $("emp").value=name; hideSug(); $("emp").blur(); render(); }
-$("emp").value = state.emp;
-$("emp").addEventListener("focus", showSug);
-$("emp").addEventListener("input", e => { if(!e.target.value.trim()){ state.emp=""; render(); } showSug(); });
-$("emp").addEventListener("blur", () => setTimeout(hideSug, 200));
-$("emp").addEventListener("keydown", e => { if(e.key==="Enter"){ const b=$("sug").querySelector("[data-pick]"); if(b) pick(b.dataset.pick); } });
-$("sug").addEventListener("pointerdown", e => { const b=e.target.closest("[data-pick]"); if(!b) return; e.preventDefault(); pick(b.dataset.pick); });
-$("allBtn").onclick = () => { state.emp=""; state.day=null; $("emp").value=""; render(); };
-function stack(counts,total){ return `<div class="stack">${counts.map(([k,n])=>`<span style="width:${n/total*100}%;background:${type(k).color}"></span>`).join("")}</div>`; }
-function legend(counts){ return `<div class="legend">${counts.map(([k,n])=>`<span><i style="background:${type(k).color}"></i>${type(k).label} <b>${n}</b></span>`).join("")}</div>`; }
-function countBy(list){ const c={}; list.forEach(x=>{x=norm(x); c[x]=(c[x]||0)+1}); return cats(list).map(k=>[k,c[k]]); }
-const dl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
-function fmtDay(m,d){ const dt=new Date(m.year,m.month-1,d); return DOW[dt.getDay()]+" "+d+" "+MON[m.month-1]; }
-function blanks(m){ return '<div></div>'.repeat(new Date(m.year,m.month-1,1).getDay()); }
-function dowRow(bold){ return DOW.map((d,i)=>`<div class="dow ${bold.includes(i)?"b":""}">${d}</div>`).join(""); }
-function renderTeam(){
-  const m=cur(), n=dim(m), t=todayIn(m), d=state.day||t||1;
-  const col=m.staff.map(s=>s.days[d-1]);
-  const present=col.filter(c=>type(c).work).length;
-  const counts=countBy(col);
-  const head = d===t ? `Today, ${fmtDay(m,d)} ${m.year}` : `${fmtDay(m,d)} ${m.year}`;
-  let html=`<div class="eyebrow">${head}</div>
-    <h1>${d===t?"Who’s on today":"Who’s on"}</h1>
-    <p class="lede"><b>${present}</b> of ${m.staff.length} present. Pick your name above to see your own month.</p>
-    ${stack(counts,col.length)}${legend(counts)}
-    <div class="card"><div class="card-head"><h3>Team calendar</h3><button class="cta" id="csvBtn">${dl} Full roster</button></div>
-    <div class="cal">${dowRow([5,6])}${blanks(m)}`;
-  for(let i=1;i<=n;i++){
-    const c=countBy(m.staff.map(s=>s.days[i-1])).filter(([k])=>k!=="OFF");
-    html+=`<div class="day ${i===t?"today":""} ${i===d?"sel":""}" data-d="${i}"><span class="n">${i}</span>
-      <div class="mini">${c.map(([k,v])=>`<span style="flex:${type(k).leave?Math.max(v,1)*.35:v};background:${type(k).color}"></span>`).join("")}</div></div>`;
-  }
-  html+=`</div></div>
-    <div class="card"><div class="detail-head"><h3>${fmtDay(m,d)}</h3>${d===t?'<span class="badge">Today</span>':""}</div>`;
-  counts.forEach(([k])=>{
-    const ty=type(k), names=m.staff.filter(s=>norm(s.days[d-1])===k);
-    html+=`<div class="grp"><div class="grp-t"><i style="background:${ty.color}"></i>${ty.label} ${ty.time?`<small>${ty.time}</small>`:""} (${names.length})</div>
-      <div class="chips">${names.map(s=>`<span class="chip" data-emp="${s.name}">${s.name}</span>`).join("")}</div></div>`;
-  });
-  html+=`</div>`;
-  return html;
-}
-function renderEmp(){
-  const m=cur(), n=dim(m), t=todayIn(m), s=m.staff.find(x=>x.name===state.emp), sel=state.day||t;
-  const tc=t?norm(s.days[t-1]):null;
-  let next=null;
-  for(let i=(t||0)+1;i<=n;i++){ if(type(s.days[i-1]).work){ next=i; break; } }
-  let line="";
-  if(t){ const ty=type(tc); line = `Today: <b>${ty.label}</b>${ty.time?`, <b>${ty.time}</b>`:""}.`; }
-  if(next){ const ty=type(s.days[next-1]); const dt=new Date(m.year,m.month-1,next);
-    line += ` Next shift: <b>${ty.label}</b> on ${DOW[dt.getDay()]} ${next} at ${ty.start}.`; }
-  const counts=countBy(s.days);
-  const work=s.days.filter(c=>type(c).work).length, off=s.days.filter(c=>norm(c)==="OFF").length, lv=n-work-off;
-  const offIdx=(s.off||"").split("/").map(x=>DOW.indexOf(x.trim())).filter(i=>i>=0);
-  let html=`<div class="eyebrow">${MON[m.month-1]} ${m.year} ${s.off?`<span class="pill">Weekly off: ${s.off}</span>`:""}</div>
-    <h1>${s.name}</h1><p class="lede">${line}</p>
-    <div class="bars">${s.days.map((c,i)=>`<div data-d="${i+1}" class="${i+1===t?"today":""}" style="height:${type(c).h*100}%;background:${type(c).color}"></div>`).join("")}</div>
-    <div class="ticks">${s.days.map((c,i)=>`<span class="${i+1===t?"b":""}">${i%2===0?i+1:""}</span>`).join("")}</div>
-    <h2>${work} working days, ${off} off, ${lv} on leave</h2>
-    ${stack(counts,n)}${legend(counts)}
-    <div class="card"><div class="card-head"><h3>Calendar</h3><button class="cta" id="wpBtn">${dl} Wallpaper</button></div>
-    <div class="cal">${dowRow(offIdx)}${blanks(m)}`;
-  s.days.forEach((c,i)=>{ const k=norm(c), ty=type(c);
-    html+=`<div class="eday ${k==="OFF"?"offc":""} ${ty.dark?"dark":""} ${i+1===t?"today":""} ${i+1===sel&&sel!==t?"sel":""}" data-d="${i+1}" style="${k!=="OFF"?`background:${ty.color}`:""}">
-      <div class="n">${i+1}</div><div class="c">${c||"OFF"}</div></div>`; });
-  html+=`</div></div>`;
-  if(sel){ const ty=type(s.days[sel-1]);
-    const mates=m.staff.filter(x=>x.name!==s.name && norm(x.days[sel-1])===norm(s.days[sel-1]));
-    html+=`<div class="card"><div class="detail-head"><h3>${fmtDay(m,sel)}</h3>${sel===t?'<span class="badge">Today</span>':""}</div>
-      <div class="grp"><div class="grp-t"><i style="background:${ty.color}"></i>${ty.label} ${ty.time?`<small>${ty.time}</small>`:""}</div>
-      ${ty.work?`<div class="chips"><span class="chip me">${s.name}</span>${mates.map(x=>`<span class="chip" data-emp="${x.name}">${x.name}</span>`).join("")}</div>`:""}</div></div>`;
-  }
-  return html;
-}
-function downloadCSV(){
-  const m=cur(), n=dim(m);
-  const rows=[["Employee","Weekly Off",...Array.from({length:n},(_,i)=>fmtDay(m,i+1))], ...m.staff.map(s=>[s.name,s.off,...s.days])];
-  const csv="\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-  save(new Blob([csv],{type:"text/csv"}), `roster-${m.key}.csv`);
-}
-function save(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
-function downloadWallpaper(){
-  const m=cur(), s=m.staff.find(x=>x.name===state.emp), W=1170, H=2532, cv=document.createElement("canvas");
-  cv.width=W; cv.height=H; const g=cv.getContext("2d"), cs=getComputedStyle(document.documentElement);
-  const v=k=>cs.getPropertyValue(k).trim(), font="'Plus Jakarta Sans',Inter,sans-serif";
-  g.fillStyle=v("--bg"); g.fillRect(0,0,W,H);
-  g.fillStyle=v("--muted"); g.font=`700 44px ${font}`; g.fillText(MON[m.month-1]+" "+m.year,90,820);
-  g.fillStyle=v("--ink"); g.font=`800 84px ${font}`; g.fillText(s.name,90,920);
-  const x0=90, cw=(W-180-6*18)/7, ch=150, y0=1020, first=new Date(m.year,m.month-1,1).getDay();
-  g.font=`600 34px ${font}`; g.fillStyle=v("--muted"); g.textAlign="center";
-  DOW.forEach((d,i)=>g.fillText(d,x0+i*(cw+18)+cw/2,y0)); g.textAlign="left";
-  const col=k=>{const c=type(k).color.match(/--[\w]+/); return c?v(c[0]):"#888";};
-  s.days.forEach((c,i)=>{ const p=first+i, x=x0+(p%7)*(cw+18), y=y0+40+Math.floor(p/7)*(ch+18);
-    g.fillStyle=col(norm(c)); g.beginPath(); g.roundRect(x,y,cw,ch,26); g.fill();
-    g.fillStyle = norm(c)==="OFF"?v("--muted"):(type(c).dark?"#fff":"#151A2D");
-    g.font=`500 34px ${font}`; g.fillText(i+1,x+20,y+50); g.font=`800 38px ${font}`; g.fillText(c||"OFF",x+20,y+118); });
-  cv.toBlob(b=>save(b,`roster-${m.key}-${s.name.replace(/\s+/g,"-")}.png`),"image/png");
-}
-function render(){
-  if(!cur()){ $("view").innerHTML="<p class='lede' style='margin-top:40px'>No roster loaded.</p>"; return; }
-  const onEmp = state.emp && cur().staff.some(s=>s.name===state.emp);
-  $("allBtn").classList.toggle("hidden",!onEmp);
-  $("view").innerHTML = onEmp ? renderEmp() : renderTeam();
-  document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>{ state.day=+el.dataset.d; render(); });
-  document.querySelectorAll("[data-emp]").forEach(el=>el.onclick=()=>{ state.emp=el.dataset.emp; $("emp").value=state.emp; render(); scrollTo({top:0,behavior:"smooth"}); });
-  if($("csvBtn")) $("csvBtn").onclick=downloadCSV;
-  if($("wpBtn")) $("wpBtn").onclick=downloadWallpaper;
-}
-render();
-</script>
-</body>
-</html>
