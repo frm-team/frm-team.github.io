@@ -147,6 +147,56 @@
   .ic.dark{color:#fff} .ic span{display:block;font:700 11px "Plus Jakarta Sans",Inter,sans-serif;opacity:.85} .ic svg{width:20px;height:20px;margin-top:2px}
   .ic em{display:block;font:800 8px "Plus Jakarta Sans",Inter,sans-serif;font-style:normal;opacity:.8}
   .ic.today{outline:3px solid var(--accent);outline-offset:2px} .ic.sel{outline:3px solid var(--ink);outline-offset:2px}
+  .tbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+  .tbar .viz{margin-top:0}
+  .tbar .viz{width:100%} .tbar .viz>span{display:none} .tbar .vseg{width:100%} .tbar .vseg button{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:8px 2px;font-size:12px;white-space:nowrap} .tbar .vseg button svg{width:18px;height:18px}
+  .tb{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;flex:none;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .tb.dark{color:#fff} .tb svg{width:16px;height:16px} .tb.big{width:46px;height:46px;border-radius:14px} .tb.big svg{width:26px;height:26px}
+  .sc{margin-top:16px;padding:16px}
+  .sh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .sh b{display:block;font-size:20px;font-weight:800}
+  .tmx{display:block;color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap;font-family:"Plus Jakarta Sans",Inter,"Noto Naskh Arabic",sans-serif}
+  .sh .num{margin-inline-start:auto;font:800 34px "Plus Jakarta Sans",Inter,sans-serif}
+  .pr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+  .av{width:32px;height:32px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted);flex:none}
+  .pr .nm{font-family:"Plus Jakarta Sans",Inter,sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .loc{margin-inline-start:auto;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;padding:4px 9px;border-radius:999px;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)} .loc.dark{color:#fff}
+  .ab-h{margin:0 0 6px;font-size:20px;font-weight:800} .ab-h small{color:var(--muted)}
+  .ag{margin-top:16px} .ag-t{display:flex;align-items:center;gap:10px;font-size:16px} .ag-t small{color:var(--muted);font-weight:700;margin-inline-start:auto;font-size:15px}
+  .strip{display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .sd{flex:none;width:54px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:7px 0;font:inherit;cursor:pointer}
+  .sd small{display:block;color:var(--muted);font-size:11px;font-weight:700} .sd b{display:block;font:800 18px "Plus Jakarta Sans",Inter,sans-serif}
+  .sd.td{border-color:var(--accent)} .sd.on{background:var(--accent);border-color:var(--accent);color:#fff} .sd.on small{color:#fff}
+  .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+  .kp div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+  .kp b{display:block;font:800 28px "Plus Jakarta Sans",Inter,sans-serif} .kp small{color:var(--muted);font-size:13px;font-weight:700} .kp i{display:block;height:5px;border-radius:3px;margin:8px 12px 0;box-shadow:inset 0 0 0 1px var(--edge)}
+  .cd{border:1.5px solid var(--line);border-radius:11px;padding:5px 1px 6px;text-align:center;cursor:pointer;overflow:hidden}
+  .cd .n{font:700 12px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted)} .cd.today .n{color:var(--accent);font-weight:800}
+  .cd .r{display:flex;justify-content:center;gap:1px;margin-top:4px}
+  .cd .r span{font:800 10.5px "Plus Jakarta Sans",Inter,sans-serif;flex:1;max-width:14px;border-radius:4px;padding:2px 0;color:#151A2D;box-shadow:inset 0 0 0 1px var(--edge)} .cd .r span.dark{color:#fff}
+  .cd.today{border-color:var(--accent)} .cd.sel{outline:3px solid var(--ink);outline-offset:1px}
+  .dh2{margin-top:30px}
+  .tl{display:flex;height:60px;border-radius:14px;overflow:hidden;margin-top:12px;direction:ltr}
+  .tl div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)} .tl div.dark{color:#fff}
+  .tl b{font:800 20px "Plus Jakarta Sans",Inter,sans-serif} .tl small{font-size:11px;font-weight:700;opacity:.85}
+  .ax{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font:700 11px "Plus Jakarta Sans",Inter,"Noto Naskh Arabic",sans-serif;margin-top:6px}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;direction:ltr}
+  .col h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:6px;justify-content:center} .col h4 i{width:10px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--edge)}
+  .col p{margin:0 0 6px;background:var(--chip);border-radius:9px;padding:7px 4px;font:600 11.5px "Plus Jakarta Sans",Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:center}
+  .col p em{display:block;font-style:normal;font-size:9px;color:var(--muted);font-weight:800}
+  .mxc{padding:12px 8px} .hint{margin:0 6px 8px;color:var(--muted);font-size:13px}
+  .mx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mx table{border-collapse:separate;border-spacing:2px}
+  .mx th{font:700 10px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted);min-width:22px;cursor:pointer;padding:0} .mx th small{display:block;font-size:9px;opacity:.8}
+  .mx th.t{color:var(--accent)} .mx th.s{color:var(--ink);text-decoration:underline}
+  .mx td{width:22px;min-width:22px;height:22px;border-radius:5px;font:800 9px "Plus Jakarta Sans",Inter,sans-serif;text-align:center;color:#151A2D;box-shadow:inset 0 0 0 1px var(--edge);padding:0}
+  .mx td.dark{color:#fff} .mx td svg{width:12px;height:12px;display:block;margin:auto}
+  .mx td.s{box-shadow:inset 0 0 0 2px var(--ink)} .mx td.t{box-shadow:inset 0 0 0 2px var(--accent)}
+  .mx .nm{position:sticky;inset-inline-start:0;z-index:2;background:var(--card);box-shadow:none;min-width:0;width:auto;white-space:nowrap;font:600 11px "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);text-align:start;padding:0 6px;cursor:pointer}
+  .mx tr.tot td{background:none;color:var(--ink);box-shadow:none;font-size:10px}
+  .mx tr.tot td.nm{font-family:inherit} .mx tr.tot td.nm i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px;box-shadow:inset 0 0 0 1px var(--edge)}
+  .kl{display:flex;align-items:center;gap:10px}
   .lock{margin-top:44px;text-align:center}
   .lock-t{font-size:28px;font-weight:800}
   .lock-p{color:var(--muted);font-size:16px;margin:8px 0 24px}
@@ -197,12 +247,12 @@
 <script>
 (function(){ let t=null; try{t=localStorage.getItem("theme")}catch(e){} document.documentElement.dataset.theme=t||"dark"; })();
 const I18N={
- en:{created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",legend:"Roster key legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Tap to choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
+ en:{created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster key legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Tap to choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
   light:"Light mode",dark:"Dark mode",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
   dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
   types:{M:"Morning",E:"Evening",N:"Night",OFF:"Off day","A/L":"Annual leave","S/L":"Sick leave","C/L":"Compensatory leave","H/L":"Holiday leave","Edu/L":"Education leave","M/L":"Marriage leave","F/L":"Funeral leave","T/L":"Training leave","Youth Day":"Youth Day"},
   times:{M:["7:00 AM – 3:00 PM","7:00 AM"],E:["3:00 PM – 11:00 PM","3:00 PM"],N:["11:00 PM – 7:00 AM","11:00 PM"]},rosters:{ho:"Head office",nafr:"NAFR-CBO"},other:"العربية"},
- ar:{created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",legend:"دليل رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اضغط لاختيار الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
+ ar:{created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"دليل رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اضغط لاختيار الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
   light:"الوضع الفاتح",dark:"الوضع الداكن",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
   dow:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],dowS:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],mon:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
   types:{M:"صباح",E:"مساء",N:"ليل",OFF:"إجازة أسبوعية","A/L":"إجازة سنوية","S/L":"إجازة مرضية","C/L":"إجازة تعويضية","H/L":"إجازة أعياد","Edu/L":"إجازة دراسية","M/L":"إجازة زواج","F/L":"إجازة وفاة","T/L":"إجازة تدريب","Youth Day":"إجازة الشباب"},
@@ -298,6 +348,12 @@ const realToday = qs.get("date") ? new Date(qs.get("date")+"T12:00:00") : new Da
 let state = {mk:null, emp:qs.get("emp")||"", day:null};
 const VIZS=["2","5","6"];
 let VIZ="2"; try{ VIZ=localStorage.getItem("frm_viz")||"2"; }catch(e){} if(!VIZS.includes(VIZ)) VIZ="2";
+const TVIZS=["1","2","3","4"];
+let TVIZ="1"; try{ TVIZ=localStorage.getItem("frm_tviz")||"1"; }catch(e){} if(!TVIZS.includes(TVIZ)) TVIZ="1";
+const TICON=['<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="5" rx="1.5"/><rect x="3" y="10" width="18" height="5" rx="1.5"/><rect x="3" y="17" width="18" height="4" rx="1.5"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="7" height="8" rx="2"/><rect x="10" y="8" width="6" height="8" rx="1"/><rect x="17" y="8" width="5" height="8" rx="2"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>'];
 const VICON=['<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="6" r="2.6"/><circle cx="12" cy="6" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="5" cy="13" r="2.6"/><circle cx="12" cy="13" r="2.6"/><circle cx="19" cy="13" r="2.6"/><circle cx="5" cy="20" r="2.6"/></svg>',
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><circle cx="12" cy="12" r="8" stroke-dasharray="5 2"/></svg>',
  '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'];
@@ -309,6 +365,17 @@ const SIC={M:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="cu
  "S/L":'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/>',
  X:'<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 function iconOf(c){ const k=norm(c), ty=type(c); return SIC[ty.base||k]||SIC.X; }
+Object.assign(SIC,{
+ "C/L":'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ "H/L":'<path d="M13 3a9 9 0 1 0 8 13A7.5 7.5 0 0 1 13 3z" fill="currentColor"/><path d="M18 3.5l.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.7.9.4-1.9-1.4-1.3 1.9-.3z" fill="currentColor"/>',
+ "Edu/L":'<path d="M12 4L1.5 9 12 14l10.5-5z" fill="currentColor"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5l-6 3z" fill="currentColor"/><path d="M21 9.5V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ "M/L":'<circle cx="12" cy="14.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 2.5h6l2 2.6-5 3.6-5-3.6z" fill="currentColor"/>',
+ "F/L":'<path d="M12 21v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13c-3.5 0-5.5-2.5-5.5-6.5L9 8.5 12 4l3 4.5 2.5-2c0 4-2 6.5-5.5 6.5z" fill="currentColor"/><path d="M12 19c-1.8-2.4-4.2-3-6.3-2.6.6 2.4 3 3.6 6.3 2.6zM12 19c1.8-2.4 4.2-3 6.3-2.6-.6 2.4-3 3.6-6.3 2.6z" fill="currentColor"/>',
+ "T/L":'<rect x="3" y="3.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12l3-3 2.5 2L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15.5v3.5M8 21.5l4-2.5 4 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ "Youth Day":'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/>'
+});
+function badge(k,big){ const ty=type(k); return `<span class="tb ${big?"big":""} ${ty.dark?"dark":""}" style="background:${ty.color}"><svg viewBox="0 0 24 24">${iconOf(k)}</svg></span>`; }
+function teamPicker(){ return `<div class="viz"><span>${L("tvizL")}</span><div class="vseg">${L("tviz").map((t,i)=>`<button type="button" class="${TVIZ===TVIZS[i]?"on":""}" data-tviz="${TVIZS[i]}">${TICON[i]}${t}</button>`).join("")}</div></div>`; }
 function vizPicker(){ return `<div class="viz"><span>${L("vizL")}</span><div class="vseg">${L("viz").map((t,i)=>`<button type="button" class="${VIZ===VIZS[i]?"on":""}" data-viz="${VIZS[i]}">${VICON[i]}${t}</button>`).join("")}</div></div>`; }
 function setTheme(t){ document.documentElement.dataset.theme=t; $("themeBtn").textContent = t==="dark"?L("light"):L("dark");
   try{localStorage.setItem("theme",t)}catch(e){} }
@@ -359,31 +426,54 @@ function fmtDayEN(m,d){ const dt=new Date(m.year,m.month-1,d); return DOW_EN[dt.
 const offTxt = o => LANG==="ar" ? (o||"").split("/").map(x=>{const i=DOW_EN.indexOf(x.trim()); return i>=0?DOWL()[i]:x.trim();}).join(" / ") : o;
 function blanks(m){ return '<div></div>'.repeat(new Date(m.year,m.month-1,1).getDay()); }
 function dowRow(bold){ return DOWS().map((d,i)=>`<div class="dow ${bold.includes(i)?"b":""}">${d}</div>`).join(""); }
+const SHIFTS=["M","E","N"];
+function baseOf(c){ const ty=type(c); return ty.work?(ty.base||norm(c)):null; }
+function dayGroups(m,d){ const g={M:[],E:[],N:[]}, ab={};
+  m.staff.forEach(s=>{ const c=s.days[d-1], b=baseOf(c); if(b&&g[b]) g[b].push(s); else { const k=norm(c); (ab[k]=ab[k]||[]).push(s); } });
+  SHIFTS.forEach(k=>g[k].sort((a,b)=>(type(a.days[d-1]).sub||"").localeCompare(type(b.days[d-1]).sub||"")));
+  return {g,ab}; }
+const shortName = n => { const p=n.trim().split(/\s+/); return p.length>2 ? p[0]+" "+p[p.length-1] : n; };
+const ini = n => { const p=n.trim().split(/\s+/).filter(x=>!/^(al|bait|bin|bint)$/i.test(x)); return ((p[0]||"?")[0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase(); };
+function shiftCards(m,d,G){ return SHIFTS.map(k=>{ const ty=type(k), list=G.g[k]; if(!list.length) return "";
+  return `<div class="card sc"><div class="sh">${badge(k,1)}<div><b>${ty.label}</b><small class="tmx"><bdi>${ty.time}</bdi></small></div><span class="num">${list.length}</span></div>${list.map(s=>{ const t2=type(s.days[d-1]);
+    return `<div class="pr" data-emp="${s.name}"><span class="av">${ini(s.name)}</span><span class="nm">${s.name}</span>${t2.sub?`<span class="loc ${t2.dark?"dark":""}" style="background:${t2.color}">${t2.sub}</span>`:""}</div>`; }).join("")}</div>`; }).join(""); }
+function absentCard(G){ const ks=cats(Object.keys(G.ab)); if(!ks.length) return "";
+  return `<div class="card"><h3 class="ab-h">${L("absent")} <small>(${ks.reduce((a,k)=>a+G.ab[k].length,0)})</small></h3>${ks.map(k=>{ const ty=type(k);
+    return `<div class="ag"><div class="ag-t">${badge(k)}<b>${ty.label}</b><small>${G.ab[k].length}</small></div><div class="chips">${G.ab[k].map(s=>`<span class="chip" data-emp="${s.name}">${s.name}</span>`).join("")}</div></div>`; }).join("")}</div>`; }
+function dayStrip(m,d,t){ let h=`<div class="strip" id="strip">`;
+  for(let i=1;i<=dim(m);i++){ const dt=new Date(m.year,m.month-1,i); h+=`<button type="button" class="sd ${i===d?"on":""} ${i===t?"td":""}" data-d="${i}"><small>${DOWS()[dt.getDay()]}</small><b>${i}</b></button>`; }
+  return h+`</div>`; }
+function kpis(G){ return `<div class="kp">${SHIFTS.map(k=>{ const ty=type(k); return `<div><b>${G.g[k].length}</b><small>${ty.label}</small><i style="background:${ty.color}"></i></div>`; }).join("")}</div>`; }
+function countsCal(m,d,t){ let h=`<div class="card"><div class="card-head"><h3>${L("teamcal")}</h3></div><div class="cal">${dowRow([5,6])}${blanks(m)}`;
+  for(let i=1;i<=dim(m);i++){ const G2=dayGroups(m,i);
+    h+=`<div class="cd ${i===t?"today":""} ${i===d?"sel":""}" data-d="${i}"><div class="n">${i}</div><div class="r">${SHIFTS.map(k=>{ const ty=type(k); return `<span class="${ty.dark?"dark":""}" style="background:${ty.color}">${G2.g[k].length}</span>`; }).join("")}</div></div>`; }
+  return h+`</div></div>`; }
+function timeline(m,d,G){ const tm=L("times");
+  return `<div class="card"><h3 class="ab-h">${L("dayDist")}</h3><div class="tl">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="${ty.dark?"dark":""}" style="background:${ty.color}"><b>${G.g[k].length}</b><small>${ty.label}</small></div>`; }).join("")}</div>
+    <div class="ax"><span>${tm.M[1]}</span><span>${tm.E[1]}</span><span>${tm.N[1]}</span><span>${tm.M[1]}</span></div>
+    <div class="cols">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="col"><h4><i style="background:${ty.color}"></i>${ty.label}</h4>${G.g[k].map(s=>{ const t2=type(s.days[d-1]); return `<p data-emp="${s.name}">${shortName(s.name)}${t2.sub?`<em>${t2.sub}</em>`:""}</p>`; }).join("")}</div>`; }).join("")}</div></div>`; }
+function matrix(m,d,t){ const n=dim(m), GS=Array.from({length:n},(_,i)=>dayGroups(m,i+1));
+  let h=`<div class="card mxc"><p class="hint">${L("swipe")}</p><div class="mx" id="mx"><table><thead><tr><th class="nm"></th>`;
+  for(let i=1;i<=n;i++){ const dt=new Date(m.year,m.month-1,i); h+=`<th class="${i===t?"t":""} ${i===d?"s":""}" data-d="${i}"><small>${L("dowL")[dt.getDay()]}</small>${i}</th>`; }
+  h+=`</tr></thead><tbody>`;
+  m.staff.forEach(s=>{ h+=`<tr><td class="nm" data-emp="${s.name}">${shortName(s.name)}</td>`;
+    s.days.forEach((c,i)=>{ const k=norm(c), ty=type(c);
+      h+=`<td class="${ty.dark?"dark":""} ${i+1===t?"t":""} ${i+1===d?"s":""}" style="background:${ty.color}">${ty.work?(ty.short||k):(k==="OFF"?"":`<svg viewBox="0 0 24 24">${iconOf(c)}</svg>`)}</td>`; });
+    h+=`</tr>`; });
+  SHIFTS.forEach(k=>{ const ty=type(k); h+=`<tr class="tot"><td class="nm"><i style="background:${ty.color}"></i>${ty.label}</td>${GS.map(G=>`<td>${G.g[k].length}</td>`).join("")}</tr>`; });
+  return h+`</tbody></table></div></div>`; }
 function renderTeam(){
-  const m=cur(), n=dim(m), t=todayIn(m), d=state.day||t||1;
-  const col=m.staff.map(s=>s.days[d-1]);
-  const present=col.filter(c=>type(c).work).length;
-  const counts=countBy(col);
+  const m=cur(), t=todayIn(m), d=state.day||t||1, G=dayGroups(m,d);
+  const present=SHIFTS.reduce((a,k)=>a+G.g[k].length,0);
   const head = d===t ? `${L("todayC")} ${fmtDay(m,d)} ${m.year}` : `${fmtDay(m,d)} ${m.year}`;
   let html=`<div class="eyebrow">${head}</div>
     <h1>${d===t?L("whoToday"):L("who")}</h1>
     <p class="lede">${L("present")(present,m.staff.length)}</p>
-    ${stack(counts,col.length)}${legend(counts)}
-    <div class="card"><div class="card-head"><h3>${L("teamcal")}</h3><button class="cta" id="csvBtn">${dl} ${L("full")}</button></div>
-    <div class="cal">${dowRow([5,6])}${blanks(m)}`;
-  for(let i=1;i<=n;i++){
-    const c=countBy(m.staff.map(s=>s.days[i-1])).filter(([k])=>k!=="OFF");
-    html+=`<div class="day ${i===t?"today":""} ${i===d?"sel":""}" data-d="${i}"><span class="n">${i}</span>
-      <div class="mini">${c.map(([k,v])=>`<span style="flex:${type(k).leave?Math.max(v,1)*.35:v};background:${type(k).color}"></span>`).join("")}</div></div>`;
-  }
-  html+=`</div></div>
-    <div class="card"><div class="detail-head"><h3>${fmtDay(m,d)}</h3>${d===t?'<span class="badge">'+L("today")+'</span>':""}</div>`;
-  counts.forEach(([k])=>{
-    const ty=type(k), names=m.staff.filter(s=>norm(s.days[d-1])===k);
-    html+=`<div class="grp"><div class="grp-t"><i style="background:${ty.color}"></i>${ty.label} ${ty.time?`<small>${ty.time}</small>`:""} (${names.length})</div>
-      <div class="chips">${names.map(s=>`<span class="chip" data-emp="${s.name}">${s.name}</span>`).join("")}</div></div>`;
-  });
-  html+=`</div>`;
+    <div class="tbar">${teamPicker()}<button class="cta" id="csvBtn">${dl} ${L("full")}</button></div>`;
+  if(TVIZ==="2") html+=kpis(G)+countsCal(m,d,t)+`<div class="detail-head dh2"><h3>${fmtDay(m,d)}</h3>${d===t?'<span class="badge">'+L("today")+'</span>':""}</div>`+shiftCards(m,d,G)+absentCard(G);
+  else if(TVIZ==="3") html+=dayStrip(m,d,t)+timeline(m,d,G)+absentCard(G);
+  else if(TVIZ==="4") html+=matrix(m,d,t);
+  else html+=dayStrip(m,d,t)+shiftCards(m,d,G)+absentCard(G);
   return html;
 }
 function renderEmp(){
@@ -474,13 +564,15 @@ function render(){
   document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>{ state.day=+el.dataset.d; render(); });
   document.querySelectorAll("[data-emp]").forEach(el=>el.onclick=()=>{ state.emp=el.dataset.emp; $("emp").value=state.emp; render(); scrollTo({top:0,behavior:"smooth"}); });
   document.querySelectorAll("[data-viz]").forEach(el=>el.onclick=()=>{ VIZ=el.dataset.viz; try{localStorage.setItem("frm_viz",VIZ)}catch(e){} render(); });
+  document.querySelectorAll("[data-tviz]").forEach(el=>el.onclick=()=>{ TVIZ=el.dataset.tviz; try{localStorage.setItem("frm_tviz",TVIZ)}catch(e){} render(); });
+  [["strip",".sd.on"],["mx","th.s"]].forEach(([id,q])=>{ const box=$(id), c=box&&box.querySelector(q); if(c){ const a=box.getBoundingClientRect(), b=c.getBoundingClientRect(); box.scrollBy({left:(b.left+b.width/2)-(a.left+a.width/2)}); } });
   if($("csvBtn")) $("csvBtn").onclick=downloadCSV;
   if($("wpBtn")) $("wpBtn").onclick=downloadWallpaper;
 }
 function drawKey(){
   const other=I18N[LANG==="ar"?"en":"ar"];
   $("keyList").innerHTML=ORD().map(k=>{ const ty=type(k);
-    return `<div class="kr"><div class="sw ${ty.dark?"dark":""}" style="background:${ty.color}">${k}</div><div><b>${ty.label}</b><small><bdi>${otherLabel(k)}</bdi></small>${ty.time?`<small class="tm">${ty.time}</small>`:""}</div></div>`; }).join("");
+    return `<div class="kr"><div class="sw ${ty.dark?"dark":""}" style="background:${ty.color}">${k}</div><div class="kl">${badge(k)}<div><b>${ty.label}</b><small><bdi>${otherLabel(k)}</bdi></small>${ty.time?`<small class="tm">${ty.time}</small>`:""}</div></div></div>`; }).join("");
 }
 $("keyBtn").onclick=()=>{ drawKey(); $("keyModal").classList.remove("hidden"); };
 $("keyClose").onclick=()=>$("keyModal").classList.add("hidden");
