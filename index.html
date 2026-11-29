@@ -223,6 +223,39 @@
   .fy-do{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;font-size:15px;line-height:1.55}
   .fy-ck{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-weight:900}
   .fy-bub{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6;margin-top:6px}
+  .fy-tabs{display:flex;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:4px;margin:4px 0 6px;position:sticky;top:-22px;z-index:3}
+  .fy-tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:13px;padding:10px 4px;border-radius:12px;cursor:pointer;white-space:nowrap}
+  .fy-tabs button.on{background:var(--accent);color:#fff}
+  .fy-ck2{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.55}
+  .fy-ck2 i{width:22px;height:22px;border-radius:50%;background:#1F7A4A;color:#fff;display:grid;place-items:center;flex:none;font:900 12px "Plus Jakarta Sans",Inter,sans-serif;font-style:normal;margin-top:1px}
+  .fy-pair{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-top:12px}
+  .fy-ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .fy-ph span{width:38px;height:38px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:20px;flex:none}
+  .fy-ph b{font-size:16px;line-height:1.35}
+  .fy-col{border-radius:14px;padding:10px 12px;margin-top:8px}
+  .fy-col.do{background:rgba(31,122,74,.14);border:1.5px solid rgba(31,122,74,.45)}
+  .fy-col.dont{background:rgba(198,40,40,.10);border:1.5px solid rgba(198,40,40,.40)}
+  .fy-col h4{margin:0 0 4px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .fy-col.do h4{color:#3FB27A} .fy-col.dont h4{color:#F0645A}
+  [data-theme="light"] .fy-col.do h4{color:#1F7A4A} [data-theme="light"] .fy-col.dont h4{color:#C62828}
+  .fy-col ul{margin:0;padding-inline-start:18px} .fy-col li{font-size:14.5px;line-height:1.55;margin:3px 0}
+  .fy-sw{border-top:1px solid var(--line);padding:11px 0}
+  .fy-sw:first-of-type{border-top:0}
+  .fy-sw div{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+  .fy-sw .no{color:var(--muted)} .fy-sw .yes{margin-top:6px;font-weight:600}
+  .fy-sw em{font-style:normal;font:800 10px "Plus Jakarta Sans",Inter,"Noto Naskh Arabic",sans-serif;border-radius:6px;padding:3px 6px;flex:none;margin-top:2px;white-space:nowrap}
+  .fy-sw .no em{background:rgba(198,40,40,.16);color:#F0645A} .fy-sw .yes em{background:rgba(31,122,74,.18);color:#3FB27A}
+  [data-theme="light"] .fy-sw .no em{color:#C62828} [data-theme="light"] .fy-sw .yes em{color:#1F7A4A}
+  .fy-q{margin-top:12px;border-radius:20px;padding:18px 16px;text-align:center}
+  .fy-q.bad{background:rgba(198,40,40,.10);border:1.5px solid rgba(198,40,40,.45)}
+  .fy-q.good{background:rgba(226,115,58,.12);border:1.5px solid rgba(226,115,58,.5)}
+  .fy-q small{display:block;font-weight:800;font-size:13px;letter-spacing:.04em;margin-bottom:6px}
+  .fy-q.bad small{color:#F0645A} .fy-q.good small{color:var(--accent)}
+  .fy-q p{margin:0;font-size:18px;font-weight:800;line-height:1.5}
+  .fy-vals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;direction:ltr}
+  .fy-vals span{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font:800 13.5px "Plus Jakarta Sans",Inter,sans-serif}
+  .fy-vals span::before{content:"◆ ";color:var(--accent)}
+  .fy-card .fy-vt{text-align:center;color:var(--accent);font:800 14px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
   .lock{margin-top:44px;text-align:center}
   .lock-t{font-size:28px;font-weight:800}
   .lock-p{color:var(--muted);font-size:16px;margin:8px 0 24px}
@@ -605,17 +638,24 @@ const FYI={shield:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-wid
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>',
  info:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
-let fyPage=null;
+let fyPage=null, fyTab=0;
 const tx = o => o==null ? "" : (typeof o==="string" ? o : (o[LANG]||o.en||""));
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fyBlock(b){
   const t=b.title?`<h3>${esc(tx(b.title))}</h3>`:"";
   if(b.type==="p") return `<p class="fy-sub">${esc(tx(b))}</p>`;
-  if(b.type==="steps") return `<div class="fy-card">${(b[LANG]||b.en||[]).map((x,i)=>`<div class="fy-st"><span class="fy-n">${i+1}</span><span>${esc(x)}</span></div>`).join("")}</div>`;
+  if(b.type==="steps") return `<div class="fy-card">${t}${(b[LANG]||b.en||[]).map((x,i)=>`<div class="fy-st"><span class="fy-n">${i+1}</span><span>${esc(x)}</span></div>`).join("")}</div>`;
   if(b.type==="box") return `<div class="fy-card">${t}<div>${esc(tx(b))}</div>${b.tag?`<span class="fy-tag">${esc(b.tag)}</span>`:""}${b.after?`<div>${esc(tx(b.after))}</div>`:""}</div>`;
   if(b.type==="note") return `<div class="fy-note"><b>⚠️ ${esc(tx(b.title))}</b><p>${esc(tx(b))}</p></div>`;
   if(b.type==="dos") return (b.do?(b.do[LANG]||b.do.en||[]).map(x=>`<div class="fy-do"><span class="fy-ck" style="background:#1F7A4A">✓</span><span>${esc(x)}</span></div>`).join(""):"")+(b.dont?(b.dont[LANG]||b.dont.en||[]).map(x=>`<div class="fy-do" style="border-color:rgba(231,50,33,.45)"><span class="fy-ck" style="background:#C62828">✗</span><span>${esc(x)}</span></div>`).join(""):"");
   if(b.type==="script") return `<div class="fy-card">${(b.steps||[]).map((s,i)=>`<div class="fy-st" style="align-items:flex-start"><span class="fy-n">${i+1}</span><div><b>${esc(tx(s.title))}</b><div class="fy-bub">${esc(tx(s.text))}</div></div></div>`).join("")}</div>`;
+  if(b.type==="tabs"){ const tabs=b.tabs||[], i=Math.min(fyTab,tabs.length-1); return `<div class="fy-tabs">${tabs.map((x,j)=>`<button type="button" class="${j===i?"on":""}" data-fyt="${j}">${esc(tx(x.title))}</button>`).join("")}</div>${((tabs[i]||{}).blocks||[]).map(fyBlock).join("")}`; }
+  if(b.type==="check") return `<div class="fy-card">${t}${(b[LANG]||b.en||[]).map(x=>`<div class="fy-ck2"><i>✓</i><span>${esc(x)}</span></div>`).join("")}</div>`;
+  if(b.type==="pair"){ const li=o=>(o?(o[LANG]||o.en||[]):[]).map(x=>`<li>${esc(x)}</li>`).join("");
+    return `<div class="fy-pair"><div class="fy-ph"><span>${esc(b.icon||"•")}</span><b>${esc(tx(b.title))}</b></div><div class="fy-col do"><h4>✓ ${esc(b.doL?tx(b.doL):L("doL"))}</h4><ul>${li(b.do)}</ul></div><div class="fy-col dont"><h4>✗ ${esc(b.dontL?tx(b.dontL):L("dontL"))}</h4><ul>${li(b.dont)}</ul></div></div>`; }
+  if(b.type==="swap") return `<div class="fy-card">${t}${(b.rows||[]).map(r=>`<div class="fy-sw"><div class="no"><em>✗ ${esc(tx(b.noL))}</em><span>${esc(tx(r.no))}</span></div><div class="yes"><em>✓ ${esc(tx(b.yesL))}</em><span>${esc(tx(r.yes))}</span></div></div>`).join("")}</div>`;
+  if(b.type==="quote") return `<div class="fy-q ${b.tone==="bad"?"bad":"good"}"><small>${esc(tx(b.title))}</small><p>${esc(tx(b))}</p></div>`;
+  if(b.type==="values") return `<div class="fy-card"><div class="fy-vt">${esc(tx(b.title))}</div><div class="fy-vals">${(b.items||[]).map(x=>`<span>${esc(tx(x))}</span>`).join("")}</div></div>`;
   return "";
 }
 function drawFY(){
@@ -629,7 +669,7 @@ function drawFY(){
   $("fyBody").scrollTop=0;
 }
 $("fyBtn").onclick=()=>{ fyPage=null; drawFY(); $("fyModal").classList.remove("hidden"); };
-$("fyBody").addEventListener("click",e=>{ const x=e.target.closest("[data-fyx]"); if(x){ $("fyModal").classList.add("hidden"); return; } const b=e.target.closest("[data-fy]"); if(b){ fyPage=b.dataset.fy||null; drawFY(); } });
+$("fyBody").addEventListener("click",e=>{ const x=e.target.closest("[data-fyx]"); if(x){ $("fyModal").classList.add("hidden"); return; } const tb=e.target.closest("[data-fyt]"); if(tb){ fyTab=+tb.dataset.fyt; drawFY(); return; } const b=e.target.closest("[data-fy]"); if(b){ fyPage=b.dataset.fy||null; fyTab=0; drawFY(); } });
 $("fyModal").addEventListener("click",e=>{ if(e.target.id==="fyModal") $("fyModal").classList.add("hidden"); });
 $("keyBtn").onclick=()=>{ drawKey(); $("keyModal").classList.remove("hidden"); };
 $("keyClose").onclick=()=>$("keyModal").classList.add("hidden");
