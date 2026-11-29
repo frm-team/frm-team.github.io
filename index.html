@@ -824,7 +824,7 @@ const FY_CARDS=[
 ];
 const FY_PUBLIC=[Object.assign({"id":"cards","hero":true,"icon":"card","color":"#E2733A","title":{"en":"Sohar International Cards","ar":"بطاقات صحار الدولي"},"sub":{"en":"15 cards: benefits, fees and eligibility","ar":"15 بطاقة: المزايا والرسوم والشروط"}},{blocks:[Object.assign({"type":"cards","sprite":"Cards.jpg","cols":3,"rows":5,"cats":[{"id":"all","en":"All","ar":"الكل"},{"id":"credit","en":"Credit","ar":"ائتمان"},{"id":"debit","en":"Debit","ar":"خصم"},{"id":"prepaid","en":"Prepaid","ar":"مسبقة الدفع"},{"id":"islamic","en":"Islamic","ar":"الإسلامي"},{"id":"corp","en":"Corporate","ar":"شركات"}],"foot":{"en":"Figures are taken from the banks' websites and may change. Customer service: 24730000","ar":"الأرقام من صفحات البنك وقد تتغير. خدمة العملاء: 24730000"}},{items:FY_CARDS})]})];
 let fyPage=null, fyTab=0, fyCard=0, fyCat="all", fyCB=null, fyT=0;
-const spr=(b,i)=>`background-image:url('${b.sprite}');background-size:${b.cols*100}% ${b.rows*100}%;background-position:${(i%b.cols)*100/(b.cols-1)}% ${Math.floor(i/b.cols)*100/(b.rows-1)}%`;
+const spr=(b,i)=>`background-image:url('cards.jpg'),url('Cards.jpg');background-size:${b.cols*100}% ${b.rows*100}%;background-position:${(i%b.cols)*100/(b.cols-1)}% ${Math.floor(i/b.cols)*100/(b.rows-1)}%`;
 const tx = o => o==null ? "" : (typeof o==="string" ? o : (o[LANG]||o.en||""));
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fyBlock(b){
