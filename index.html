@@ -46,4 +46,639 @@
   .field:focus{border-color:var(--accent)}
   .combo{flex:1;min-width:0;position:relative}
   .combo .field{width:100%}
-  .suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1.5px solid var(--line);border-radius:16px;z-index:30;box-shadow:0 14
+  .suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1.5px solid var(--line);border-radius:16px;z-index:30;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .suggest button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:13px 16px;cursor:pointer}
+  .suggest button:last-child{border-bottom:0}
+  .suggest .none{padding:13px 16px;color:var(--muted)}
+  select.field{font-weight:800;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+    background-position:calc(100% - 24px) 50%,calc(100% - 18px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+  .ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:12px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;justify-self:start}
+  .hidden{display:none!important}
+  .eyebrow{color:var(--muted);font-weight:700;font-size:17px;margin:38px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .pill{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700}
+  h1{font-size:40px;line-height:1.08;margin:6px 0 10px;font-weight:800;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:19px;line-height:1.5;margin:0}
+  .lede b{color:var(--ink)}
+  .stack{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:30px 0 16px;background:var(--OFF)}
+  .stack span{height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:17px}
+  .legend i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+  .legend b{font-weight:800}
+  h2{font-size:24px;margin:34px 0 0;font-weight:800}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:24px 20px;margin-top:34px}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  .card-head h3{margin:0;font-size:21px;font-weight:800}
+  .cta{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 17px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;display:flex;gap:8px;align-items:center;white-space:nowrap}
+  .cta svg{width:18px;height:18px}
+  .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+  [lang="ar"] .dow{font-size:12px}
+  .cal{gap:6px} .eday{padding:8px 2px 10px;overflow:hidden;text-align:center} .eday .c,.eday .n{font-family:"Plus Jakarta Sans",Inter,sans-serif;white-space:nowrap} .eday .n{font-size:13px} .eday .c{font-size:13px;letter-spacing:0}
+  .dow{text-align:center;color:var(--muted);font-weight:600;font-size:14px;padding-bottom:4px}
+  .dow.b{color:var(--ink);font-weight:800}
+  .day{border:1.5px solid var(--line);border-radius:12px;padding:7px 7px 8px;min-height:58px;cursor:pointer;background:var(--card);font-size:14px;font-weight:500}
+  .day.sel{outline:3px solid var(--ink);outline-offset:1px}
+  .day.today .n{text-decoration:underline;font-weight:800}
+  .mini{display:flex;gap:2px;height:9px;margin-top:8px}
+  .mini span{height:100%}
+  .mini span:first-child{border-radius:5px 1px 1px 5px} .mini span:last-child{border-radius:1px 5px 5px 1px}
+  .eday{border-radius:12px;padding:8px 8px 10px;min-height:62px;cursor:pointer;color:#151A2D}
+  .eday .n{font-size:14px;font-weight:500}
+  .eday .c{font-size:15px;font-weight:800;margin-top:6px;letter-spacing:.02em}
+  .eday.dark{color:#fff}
+  .eday.offc{background:var(--OFF);color:#151A2D}
+  .eday.sel{outline:3px solid var(--ink);outline-offset:1px}
+  .eday.today .n{text-decoration:underline;font-weight:800}
+  .detail-head{display:flex;justify-content:space-between;align-items:center}
+  .detail-head h3{margin:0;font-size:24px;font-weight:800}
+  .badge{background:var(--accent);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+  .grp{margin-top:22px}
+  .grp-t{font-weight:800;color:var(--muted);font-size:17px;display:flex;align-items:center;gap:8px}
+  .grp-t i{width:13px;height:13px;border-radius:4px;display:inline-block}
+  .grp-t small{font-size:14px;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:var(--chip);border-radius:12px;padding:8px 13px;font-size:15px;cursor:pointer}
+  .chip.me{background:var(--accent);color:#fff;font-weight:700}
+  .eday,.mini span,.legend i,.grp-t i,.stack span{box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .seg{flex:1;display:flex;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:5px}
+  .seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:15px;padding:11px 8px;border-radius:13px;cursor:pointer;white-space:nowrap}
+  .seg button.on{background:var(--accent);color:#fff}
+  .empty{margin-top:40px;text-align:center;color:var(--muted);font-size:17px;line-height:1.6}
+  .empty b{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
+  header{position:relative}
+  .lang{position:absolute;top:-8px;inset-inline-end:0;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;z-index:5}
+  [lang="ar"] body,[lang="ar"] .field,[lang="ar"] button,[lang="ar"] .seg button{font-family:"Plus Jakarta Sans",Inter,"Noto Naskh Arabic","Traditional Arabic","Simplified Arabic",FreeSerif,serif}
+  [lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3,[lang="ar"] .lock-t{font-weight:700;letter-spacing:0}
+  [lang="ar"] .lang{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+  [dir="rtl"] select.field{background-position:18px 50%,24px 50%}
+  [dir="rtl"] #emp{padding-right:18px;padding-left:44px;background-position:18px 50%,24px 50%}
+  .suggest button{text-align:start}
+  .legend i{margin-right:0;margin-inline-end:8px}
+  [dir="rtl"] h1{letter-spacing:0}
+  .btns{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+  .btns .ghost{justify-self:auto}
+  .ghost.key{display:flex;align-items:center;gap:8px}
+  .ghost.key::before{content:"";width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--M) 0 33%,var(--E) 33% 66%,var(--N) 66%);box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:var(--card);border:1.5px solid var(--line);border-radius:26px 26px 0 0;width:100%;max-width:560px;max-height:86vh;overflow-y:auto;padding:22px 20px 34px}
+  .sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .sheet-h h3{margin:0;font-size:22px;font-weight:800}
+  .kr{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  .kr .sw{height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font:800 14px "Plus Jakarta Sans",Inter,sans-serif;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .kr .sw.dark{color:#fff}
+  .kr b{display:block;font-size:17px} .kr small{display:block;color:var(--muted);font-size:13px} .kr small.tm{color:var(--accent);font-weight:700}
+  .eday .sub{font:800 9px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.04em;opacity:.8;margin-top:1px}
+  .kr .sw{font-size:12px;padding:0 4px;text-align:center;line-height:1.1}
+  .viz{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .viz>span{color:var(--muted);font-weight:700;font-size:14px}
+  .vseg{display:flex;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:4px}
+  .vseg button{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:13px;padding:8px 10px;border-radius:10px;cursor:pointer}
+  .vseg button svg{width:16px;height:16px}
+  .vseg button.on{background:var(--accent);color:#fff}
+  .dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:22px}
+  .dot{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 12px "Plus Jakarta Sans",Inter,sans-serif;color:#151A2D;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .dot.dark{color:#fff} .dot.today{outline:3px solid var(--accent);outline-offset:2px} .dot.sel{outline:3px solid var(--ink);outline-offset:2px}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+  .tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+  .tile i{display:block;width:14px;height:14px;border-radius:5px;margin:0 auto 6px;box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .tile b{display:block;font-size:26px;font-weight:800} .tile small{color:var(--muted);font-size:13px;font-weight:700}
+  .ringsvg{width:100%;max-width:360px;display:block;margin:18px auto 0;font-family:"Plus Jakarta Sans",Inter,"Noto Naskh Arabic",FreeSerif,sans-serif}
+  .icg{margin-top:22px}
+  .ic{border-radius:12px;padding:6px 0 7px;text-align:center;color:#151A2D;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--edge);overflow:hidden}
+  .ic.dark{color:#fff} .ic span{display:block;font:700 11px "Plus Jakarta Sans",Inter,sans-serif;opacity:.85} .ic svg{width:20px;height:20px;margin-top:2px}
+  .ic em{display:block;font:800 8px "Plus Jakarta Sans",Inter,sans-serif;font-style:normal;opacity:.8}
+  .ic.today{outline:3px solid var(--accent);outline-offset:2px} .ic.sel{outline:3px solid var(--ink);outline-offset:2px}
+  .tbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+  .tbar .viz{margin-top:0}
+  .tbar .viz{width:100%} .tbar .viz>span{display:none} .tbar .vseg{width:100%} .tbar .vseg button{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:8px 2px;font-size:12px;white-space:nowrap} .tbar .vseg button svg{width:18px;height:18px}
+  .tb{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;flex:none;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .tb.dark{color:#fff} .tb svg{width:16px;height:16px} .tb.big{width:46px;height:46px;border-radius:14px} .tb.big svg{width:26px;height:26px}
+  .sc{margin-top:16px;padding:16px}
+  .sh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .sh b{display:block;font-size:20px;font-weight:800}
+  .tmx{display:block;color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap;font-family:"Plus Jakarta Sans",Inter,"Noto Naskh Arabic",sans-serif}
+  .sh .num{margin-inline-start:auto;font:800 34px "Plus Jakarta Sans",Inter,sans-serif}
+  .pr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+  .av{width:32px;height:32px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted);flex:none}
+  .pr .nm{font-family:"Plus Jakarta Sans",Inter,sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .loc{margin-inline-start:auto;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;padding:4px 9px;border-radius:999px;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)} .loc.dark{color:#fff}
+  .ab-h{margin:0 0 6px;font-size:20px;font-weight:800} .ab-h small{color:var(--muted)}
+  .ag{margin-top:16px} .ag-t{display:flex;align-items:center;gap:10px;font-size:16px} .ag-t small{color:var(--muted);font-weight:700;margin-inline-start:auto;font-size:15px}
+  .strip{display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding:4px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .sd{flex:none;width:54px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:7px 0;font:inherit;cursor:pointer}
+  .sd small{display:block;color:var(--muted);font-size:11px;font-weight:700} .sd b{display:block;font:800 18px "Plus Jakarta Sans",Inter,sans-serif}
+  .sd.td{border-color:var(--accent)} .sd.on{background:var(--accent);border-color:var(--accent);color:#fff} .sd.on small{color:#fff}
+  .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+  .kp div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+  .kp b{display:block;font:800 28px "Plus Jakarta Sans",Inter,sans-serif} .kp small{color:var(--muted);font-size:13px;font-weight:700} .kp i{display:block;height:5px;border-radius:3px;margin:8px 12px 0;box-shadow:inset 0 0 0 1px var(--edge)}
+  .cd{border:1.5px solid var(--line);border-radius:11px;padding:5px 1px 6px;text-align:center;cursor:pointer;overflow:hidden}
+  .cd .n{font:700 12px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted)} .cd.today .n{color:var(--accent);font-weight:800}
+  .cd .r{display:flex;justify-content:center;gap:1px;margin-top:4px}
+  .cd .r span{font:800 10.5px "Plus Jakarta Sans",Inter,sans-serif;flex:1;max-width:14px;border-radius:4px;padding:2px 0;color:#151A2D;box-shadow:inset 0 0 0 1px var(--edge)} .cd .r span.dark{color:#fff}
+  .cd.today{border-color:var(--accent)} .cd.sel{outline:3px solid var(--ink);outline-offset:1px}
+  .dh2{margin-top:30px}
+  .tl{display:flex;height:60px;border-radius:14px;overflow:hidden;margin-top:12px;direction:ltr}
+  .tl div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)} .tl div.dark{color:#fff}
+  .tl b{font:800 20px "Plus Jakarta Sans",Inter,sans-serif} .tl small{font-size:11px;font-weight:700;opacity:.85}
+  .ax{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font:700 11px "Plus Jakarta Sans",Inter,"Noto Naskh Arabic",sans-serif;margin-top:6px}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;direction:ltr}
+  .col h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:6px;justify-content:center} .col h4 i{width:10px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--edge)}
+  .col p{margin:0 0 6px;background:var(--chip);border-radius:9px;padding:7px 4px;font:600 11.5px "Plus Jakarta Sans",Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:center}
+  .col p em{display:block;font-style:normal;font-size:9px;color:var(--muted);font-weight:800}
+  .mxc{padding:12px 8px} .hint{margin:0 6px 8px;color:var(--muted);font-size:13px}
+  .mx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mx table{border-collapse:separate;border-spacing:2px}
+  .mx th{font:700 10px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted);min-width:22px;cursor:pointer;padding:0} .mx th small{display:block;font-size:9px;opacity:.8}
+  .mx th.t{color:var(--accent)} .mx th.s{color:var(--ink);text-decoration:underline}
+  .mx td{width:22px;min-width:22px;height:22px;border-radius:5px;font:800 9px "Plus Jakarta Sans",Inter,sans-serif;text-align:center;color:#151A2D;box-shadow:inset 0 0 0 1px var(--edge);padding:0}
+  .mx td.dark{color:#fff} .mx td svg{width:12px;height:12px;display:block;margin:auto}
+  .mx td.s{box-shadow:inset 0 0 0 2px var(--ink)} .mx td.t{box-shadow:inset 0 0 0 2px var(--accent)}
+  .mx .nm{position:sticky;inset-inline-start:0;z-index:2;background:var(--card);box-shadow:none;min-width:0;width:auto;white-space:nowrap;font:600 11px "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);text-align:start;padding:0 6px;cursor:pointer}
+  .mx tr.tot td{background:none;color:var(--ink);box-shadow:none;font-size:10px}
+  .mx tr.tot td.nm{font-family:inherit} .mx tr.tot td.nm i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px;box-shadow:inset 0 0 0 1px var(--edge)}
+  .kl{display:flex;align-items:center;gap:10px}
+  .fyb{display:flex;align-items:center;gap:8px;background:var(--accent);border-color:var(--accent);color:#fff}
+  .fyb svg{width:16px;height:16px}
+  .fys{max-height:92vh}
+  .fy-nav{display:flex;justify-content:space-between;align-items:center}
+  .fy-nav button{background:none;border:0;color:var(--accent);font:inherit;font-weight:800;font-size:15px;padding:6px 0;cursor:pointer}
+  .fys h1{font-size:30px;margin:16px 0 6px;line-height:1.25}
+  .fy-sub{color:var(--muted);font-size:15px;margin:0 0 14px;line-height:1.6}
+  .fy-tile{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;color:var(--ink);font:inherit;cursor:pointer}
+  .fy-tile.soon{opacity:.6;cursor:default}
+  .fy-ti{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none}.fy-ti svg{width:26px;height:26px}
+  .fy-tile b{display:block;font-size:17px;line-height:1.35}.fy-tile small{color:var(--muted);font-size:13px}
+  .fy-go{margin-inline-start:auto;color:var(--muted);font-size:22px}
+  .fy-soon{margin-inline-start:auto;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted);border:1.5px solid var(--line);border-radius:99px;padding:4px 9px;white-space:nowrap}
+  .fy-card{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;font-size:15px;line-height:1.6}
+  .fy-card h3{margin:0 0 8px;font-size:15px;color:var(--muted)}
+  .fy-st{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:16px;font-weight:600;line-height:1.45}.fy-st:first-child{border-top:0}
+  .fy-n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 14px "Plus Jakarta Sans",Inter,sans-serif;flex:none}
+  .fy-tag{display:inline-block;margin:8px 0;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font:800 14px "Plus Jakarta Sans",Inter,sans-serif;direction:ltr}
+  .fy-note{margin-top:12px;background:rgba(226,115,58,.12);border:1.5px solid rgba(226,115,58,.55);border-radius:20px;padding:16px}
+  .fy-note b{display:block;color:#F2A06F;font-size:16px;margin-bottom:6px}
+  .fy-note p{margin:0;font-size:15px;line-height:1.65}
+  [data-theme="light"] .fy-note b{color:#B4531F}
+  .fy-lock{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+  .fy-do{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;font-size:15px;line-height:1.55}
+  .fy-ck{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-weight:900}
+  .fy-bub{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6;margin-top:6px}
+  .fy-tabs{display:flex;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:4px;margin:4px 0 6px;position:sticky;top:-22px;z-index:3}
+  .fy-tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:800;font-size:13px;padding:10px 4px;border-radius:12px;cursor:pointer;white-space:nowrap}
+  .fy-tabs button.on{background:var(--accent);color:#fff}
+  .fy-ck2{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.55}
+  .fy-ck2 i{width:22px;height:22px;border-radius:50%;background:#1F7A4A;color:#fff;display:grid;place-items:center;flex:none;font:900 12px "Plus Jakarta Sans",Inter,sans-serif;font-style:normal;margin-top:1px}
+  .fy-pair{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:14px;margin-top:12px}
+  .fy-ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .fy-ph span{width:38px;height:38px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:20px;flex:none}
+  .fy-ph b{font-size:16px;line-height:1.35}
+  .fy-col{border-radius:14px;padding:10px 12px;margin-top:8px}
+  .fy-col.do{background:rgba(31,122,74,.14);border:1.5px solid rgba(31,122,74,.45)}
+  .fy-col.dont{background:rgba(198,40,40,.10);border:1.5px solid rgba(198,40,40,.40)}
+  .fy-col h4{margin:0 0 4px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .fy-col.do h4{color:#3FB27A} .fy-col.dont h4{color:#F0645A}
+  [data-theme="light"] .fy-col.do h4{color:#1F7A4A} [data-theme="light"] .fy-col.dont h4{color:#C62828}
+  .fy-col ul{margin:0;padding-inline-start:18px} .fy-col li{font-size:14.5px;line-height:1.55;margin:3px 0}
+  .fy-sw{border-top:1px solid var(--line);padding:11px 0}
+  .fy-sw:first-of-type{border-top:0}
+  .fy-sw div{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+  .fy-sw .no{color:var(--muted)} .fy-sw .yes{margin-top:6px;font-weight:600}
+  .fy-sw em{font-style:normal;font:800 10px "Plus Jakarta Sans",Inter,"Noto Naskh Arabic",sans-serif;border-radius:6px;padding:3px 6px;flex:none;margin-top:2px;white-space:nowrap}
+  .fy-sw .no em{background:rgba(198,40,40,.16);color:#F0645A} .fy-sw .yes em{background:rgba(31,122,74,.18);color:#3FB27A}
+  [data-theme="light"] .fy-sw .no em{color:#C62828} [data-theme="light"] .fy-sw .yes em{color:#1F7A4A}
+  .fy-q{margin-top:12px;border-radius:20px;padding:18px 16px;text-align:center}
+  .fy-q.bad{background:rgba(198,40,40,.10);border:1.5px solid rgba(198,40,40,.45)}
+  .fy-q.good{background:rgba(226,115,58,.12);border:1.5px solid rgba(226,115,58,.5)}
+  .fy-q small{display:block;font-weight:800;font-size:13px;letter-spacing:.04em;margin-bottom:6px}
+  .fy-q.bad small{color:#F0645A} .fy-q.good small{color:var(--accent)}
+  .fy-q p{margin:0;font-size:18px;font-weight:800;line-height:1.5}
+  .fy-vals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;direction:ltr}
+  .fy-vals span{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font:800 13.5px "Plus Jakarta Sans",Inter,sans-serif}
+  .fy-vals span::before{content:"◆ ";color:var(--accent)}
+  .fy-card .fy-vt{text-align:center;color:var(--accent);font:800 14px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .lock{margin-top:44px;text-align:center}
+  .lock-t{font-size:28px;font-weight:800}
+  .lock-p{color:var(--muted);font-size:16px;margin:8px 0 24px}
+  #lockForm{display:grid;gap:14px}
+  .rem{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-size:14px}
+  .lock-btn{justify-content:center;padding:15px}
+  .err{color:#E73221;font-weight:700}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="lang" id="langBtn" type="button">العربية</button>
+    <div class="logo"><img class="l" src="logo.png" alt="Sohar International"><img class="d" src="logo-dark.png" alt="Sohar International"><div class="credit"><span data-t="created">Created by</span> <b data-t="author">Bader Al Ajmi</b></div></div>
+    <div class="titles">
+      <p class="ar">قسم إدارة مخاطر الاحتيال</p>
+      <p class="en">Fraud Risk Management Team</p>
+      <div class="kicker">SHIFT ROSTER</div>
+    </div>
+  </header>
+  <div id="lock" class="lock">
+    <div class="lock-t" data-t="access">Team access</div>
+    <p class="lock-p" data-t="enterpw">Enter the team password to view the roster.</p>
+    <form id="lockForm" autocomplete="off">
+      <input class="field" id="pw" type="password" placeholder="Password" data-tp="password" autocomplete="current-password" enterkeyhint="go">
+      <label class="rem"><input type="checkbox" id="remember" checked> <span data-t="remember">Remember on this device</span></label>
+      <button class="cta lock-btn" type="submit" data-t="unlock">Unlock</button>
+      <div class="err hidden" id="err" data-t="wrong">Wrong password. Try again.</div>
+    </form>
+  </div>
+  <div id="app" class="hidden">
+  <div class="controls">
+    <div class="row"><label data-t="roster">Roster</label><div class="seg" id="seg"></div></div>
+    <div class="row"><label for="emp" data-t="employee">Employee</label>
+      <div class="combo"><input class="field" id="emp" type="text" placeholder="Tap to choose employee" data-tp="choose" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      <div class="suggest hidden" id="sug"></div></div></div>
+    <button class="ghost hidden" id="allBtn" data-t="allteam">All team</button>
+    <div class="row"><label for="month" data-t="month">Month</label><select class="field" id="month"></select></div>
+    <div class="btns"><button class="ghost fyb" id="fyBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.6 6.2 20l1.6-6.6L2.6 8.9l6.8-.6z"/></svg><span data-t="forYou">For you</span></button><button class="ghost key" id="keyBtn" type="button" data-t="legend">Roster key legend</button><button class="ghost theme" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
+  </div>
+  <main id="view"></main>
+  </div>
+  <div class="modal hidden" id="fyModal"><div class="sheet fys" id="fyBody"></div></div>
+  <div class="modal hidden" id="keyModal"><div class="sheet"><div class="sheet-h"><h3 data-t="legend">Roster key legend</h3><button class="ghost" id="keyClose" type="button" data-t="close">Close</button></div><div id="keyList"></div></div></div>
+  <footer data-t="internal">Internal use only</footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){ let t=null; try{t=localStorage.getItem("theme")}catch(e){} document.documentElement.dataset.theme=t||"dark"; })();
+const I18N={
+ en:{created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster key legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Tap to choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
+  light:"Light mode",dark:"Dark mode",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
+  dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  types:{M:"Morning",E:"Evening",N:"Night",OFF:"Off day","A/L":"Annual leave","S/L":"Sick leave","C/L":"Compensatory leave","H/L":"Holiday leave","Edu/L":"Education leave","M/L":"Marriage leave","F/L":"Funeral leave","T/L":"Training leave","Youth Day":"Youth Day"},
+  times:{M:["7:00 AM – 3:00 PM","7:00 AM"],E:["3:00 PM – 11:00 PM","3:00 PM"],N:["11:00 PM – 7:00 AM","11:00 PM"]},rosters:{ho:"Head office",nafr:"NAFR-CBO"},other:"العربية"},
+ ar:{created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"دليل رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اضغط لاختيار الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
+  light:"الوضع الفاتح",dark:"الوضع الداكن",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
+  dow:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],dowS:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],mon:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+  types:{M:"صباح",E:"مساء",N:"ليل",OFF:"إجازة أسبوعية","A/L":"إجازة سنوية","S/L":"إجازة مرضية","C/L":"إجازة تعويضية","H/L":"إجازة أعياد","Edu/L":"إجازة دراسية","M/L":"إجازة زواج","F/L":"إجازة وفاة","T/L":"إجازة تدريب","Youth Day":"إجازة الشباب"},
+  times:{M:["7:00 ص – 3:00 م","7:00 ص"],E:["3:00 م – 11:00 م","3:00 م"],N:["11:00 م – 7:00 ص","11:00 م"]},rosters:{ho:"المكتب الرئيسي",nafr:"NAFR-CBO"},other:"English"}
+};
+let LANG="en"; try{ LANG=localStorage.getItem("frm_lang")||"en"; }catch(e){}
+const L=k=>I18N[LANG][k];
+function applyLang(){
+  const h=document.documentElement; h.lang=LANG; h.dir=LANG==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=L(el.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=L(el.dataset.tp));
+  document.getElementById("langBtn").textContent=L("other");
+  if(window.__rerender) window.__rerender();
+}
+document.getElementById("langBtn").addEventListener("click",()=>{ LANG=LANG==="ar"?"en":"ar"; try{localStorage.setItem("frm_lang",LANG)}catch(e){} applyLang(); });
+applyLang();
+function b64(s){ return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); }
+async function decrypt(pw){
+  const e=window.ENC, base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(e.salt),iterations:e.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.iv)},key,b64(e.data));
+  const txt=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  return JSON.parse(txt);
+}
+async function unlock(pw,remember){
+  try{ window.ROSTER=await decrypt(pw); }catch(err){ return false; }
+  try{ remember?localStorage.setItem("frm_pw",pw):localStorage.removeItem("frm_pw"); }catch(e){}
+  document.getElementById("lock").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  boot(); return true;
+}
+document.getElementById("lockForm").addEventListener("submit", async ev=>{
+  ev.preventDefault();
+  const ok=await unlock(document.getElementById("pw").value, document.getElementById("remember").checked);
+  document.getElementById("err").classList.toggle("hidden", ok);
+});
+(async()=>{ let pw=null; try{pw=localStorage.getItem("frm_pw")}catch(e){} if(pw && !(await unlock(pw,true))){ try{localStorage.removeItem("frm_pw")}catch(e){} } })();
+function boot(){
+const TYPES = {
+  M:   {label:"Morning", color:"var(--M)", work:true, h:.70},
+  E:   {label:"Evening", color:"var(--E)", work:true, h:.85},
+  N:   {label:"Night", color:"var(--N)", work:true, h:1, dark:true},
+  OFF: {label:"Off day", color:"var(--OFF)", h:.30},
+  "A/L":  {label:"Annual leave", color:"var(--AL)", leave:true, h:.55},
+  "S/L":  {label:"Sick leave", color:"var(--SL)", leave:true, h:.55, dark:true},
+  "C/L":  {label:"Compensatory leave", color:"var(--CL)", leave:true, h:.55},
+  "H/L":  {label:"Holiday leave", color:"var(--HL)", leave:true, h:.55},
+  "Edu/L":{label:"Education leave", color:"var(--EDU)", leave:true, h:.55},
+  "M/L":  {label:"Marriage leave", color:"var(--ML)", leave:true, h:.55},
+  "F/L":  {label:"Funeral leave", color:"var(--FL)", leave:true, h:.55},
+  "T/L":  {label:"Training leave", color:"var(--TL)", leave:true, h:.55},
+  "Youth Day":{label:"Youth Day", color:"var(--YD)", leave:true, h:.55, short:"Y/D", dark:true},
+};
+const NAFR = {
+  "M-CBO":{base:"M",color:"#FFFFFF",work:true,h:.70,en:"Morning CBO",ar:"صباحاً من مبنى CBO",short:"M",sub:"CBO"},
+  "M-H.Office":{base:"M",color:"#EDEDED",work:true,h:.70,en:"Morning Head Office",ar:"صباحاً من المكتب الرئيسي",short:"M",sub:"HO"},
+  "E-CBO":{base:"E",color:"#E0B74B",work:true,h:.85,en:"Evening CBO",ar:"مساءً من مبنى CBO",short:"E",sub:"CBO"},
+  "E-H.Office":{base:"E",color:"#F1DDA2",work:true,h:.85,en:"Evening Head Office",ar:"مساءً من المكتب الرئيسي",short:"E",sub:"HO"},
+  "N-CBO":{base:"N",color:"#1A1A1A",work:true,h:1,dark:true,en:"Night CBO",ar:"ليلاً من مبنى CBO",short:"N",sub:"CBO"},
+  "N-H.Office":{base:"N",color:"#595959",work:true,h:1,dark:true,en:"Night Head Office",ar:"ليلاً من مبنى المكتب الرئيسي",short:"N",sub:"HO"},
+  "OFF":{color:"#C09390",h:.30,en:"Off day",ar:"الإجازة الأسبوعية"},
+  "A/L":{color:"#FFFF55",leave:true,h:.55,en:"Annual leave",ar:"الإجازة السنوية"},
+  "S/L":{color:"#E93423",leave:true,h:.55,dark:true,en:"Sick leave",ar:"الإجازة المرضية"},
+  "C/L":{color:"#CAD8C7",leave:true,h:.55,en:"Compensatory leave",ar:"إجازة تعويضية"},
+  "H/L":{color:"#B1CE64",leave:true,h:.55,en:"Holiday leave",ar:"إجازة الأعياد"},
+  "Edu/L":{color:"#ABB7DD",leave:true,h:.55,en:"Education leave",ar:"إجازة دراسية"},
+  "M/L":{color:"#E39FC6",leave:true,h:.55,en:"Marriage leave",ar:"إجازة زواج"},
+  "F/L":{color:"#808080",leave:true,h:.55,en:"Funeral leave",ar:"إجازة عزاء"},
+  "T/L":{color:"#55A8DE",leave:true,h:.55,en:"Training leave",ar:"إجازة تدريب"},
+  "Youth Day":{color:"#925CB0",leave:true,h:.55,dark:true,en:"Youth Day",ar:"يوم الشباب",short:"Y/D"}
+};
+const NAFR_ALIAS = {"Off day":"OFF","M-HO":"M-H.Office","E-HO":"E-H.Office","N-HO":"N-H.Office","M-H.O":"M-H.Office","E-H.O":"E-H.Office","N-H.O":"N-H.Office"};
+const isN = () => RS[ri] && RS[ri].id==="nafr";
+const ALIAS = {E1:"E"};
+const HO_ORDER = ["M","E","N","OFF","A/L","S/L","C/L","H/L","Edu/L","M/L","F/L","T/L","Youth Day"];
+const ORD = () => isN() ? Object.keys(NAFR) : HO_ORDER;
+function norm(c){ c=(c||"").trim(); if(isN()) return NAFR_ALIAS[c]||c||"OFF"; return ALIAS[c]||c||"OFF"; }
+function type(c){ c=norm(c);
+  if(isN() && NAFR[c]){ const d=NAFR[c], tm=d.base?L("times")[d.base]:null;
+    return Object.assign({},d,{label:LANG==="ar"?d.ar:d.en, time:tm?tm[0]:"", start:tm?tm[1]:""}); }
+  const b=TYPES[c] || {label:c, color:"var(--OTH)", leave:true, h:.55, dark:true};
+  const tm=L("times")[c]; return Object.assign({},b,{label:L("types")[c]||b.label, time:tm?tm[0]:"", start:tm?tm[1]:""}); }
+function cats(list){ const s=new Set(list.map(norm)), O=ORD(); return [...O.filter(k=>s.has(k)), ...[...s].filter(k=>!O.includes(k))]; }
+function otherLabel(k){ const o=LANG==="ar"?"en":"ar"; if(isN()&&NAFR[k]) return NAFR[k][o]; return I18N[o].types[k]||""; }
+const RS = window.ROSTER.rosters || [{id:"ho",name:"Head office",months:window.ROSTER.months||[]}];
+let ri=0; try{ const sv=localStorage.getItem("frm_roster"); const k=RS.findIndex(r=>r.id===sv); if(k>=0) ri=k; }catch(e){}
+let months = RS[ri].months;
+const qs = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const DOW_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DOWL = () => L("dow"), DOWS = () => L("dowS")||L("dow"), MONL = () => L("mon"), MON = I18N.en.mon;
+const realToday = qs.get("date") ? new Date(qs.get("date")+"T12:00:00") : new Date();
+let state = {mk:null, emp:qs.get("emp")||"", day:null};
+const VIZS=["2","5","6"];
+let VIZ="2"; try{ VIZ=localStorage.getItem("frm_viz")||"2"; }catch(e){} if(!VIZS.includes(VIZ)) VIZ="2";
+const TVIZS=["1","2","3","4"];
+let TVIZ="1"; try{ TVIZ=localStorage.getItem("frm_tviz")||"1"; }catch(e){} if(!TVIZS.includes(TVIZ)) TVIZ="1";
+const TICON=['<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="5" rx="1.5"/><rect x="3" y="10" width="18" height="5" rx="1.5"/><rect x="3" y="17" width="18" height="4" rx="1.5"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="7" height="8" rx="2"/><rect x="10" y="8" width="6" height="8" rx="1"/><rect x="17" y="8" width="5" height="8" rx="2"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>'];
+const VICON=['<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="6" r="2.6"/><circle cx="12" cy="6" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="5" cy="13" r="2.6"/><circle cx="12" cy="13" r="2.6"/><circle cx="19" cy="13" r="2.6"/><circle cx="5" cy="20" r="2.6"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><circle cx="12" cy="12" r="8" stroke-dasharray="5 2"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'];
+const SIC={M:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>',
+ E:'<path d="M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 17a5 5 0 0 1 10 0" fill="currentColor"/><path d="M12 4v4M5.5 9.5l1.8 1.8M18.5 9.5l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ N:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/>',
+ OFF:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-5v-5h-4v5H5a1 1 0 0 1-1-1z" fill="currentColor"/>',
+ "A/L":'<path d="M21 15l-8-4V5.5a1.5 1.5 0 0 0-3 0V11l-8 4v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4.5l8 2.5z" fill="currentColor"/>',
+ "S/L":'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/>',
+ X:'<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+function iconOf(c){ const k=norm(c), ty=type(c); return SIC[ty.base||k]||SIC.X; }
+Object.assign(SIC,{
+ "C/L":'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ "H/L":'<path d="M13 3a9 9 0 1 0 8 13A7.5 7.5 0 0 1 13 3z" fill="currentColor"/><path d="M18 3.5l.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.7.9.4-1.9-1.4-1.3 1.9-.3z" fill="currentColor"/>',
+ "Edu/L":'<path d="M12 4L1.5 9 12 14l10.5-5z" fill="currentColor"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5l-6 3z" fill="currentColor"/><path d="M21 9.5V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ "M/L":'<circle cx="12" cy="14.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 2.5h6l2 2.6-5 3.6-5-3.6z" fill="currentColor"/>',
+ "F/L":'<path d="M12 21v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13c-3.5 0-5.5-2.5-5.5-6.5L9 8.5 12 4l3 4.5 2.5-2c0 4-2 6.5-5.5 6.5z" fill="currentColor"/><path d="M12 19c-1.8-2.4-4.2-3-6.3-2.6.6 2.4 3 3.6 6.3 2.6zM12 19c1.8-2.4 4.2-3 6.3-2.6-.6 2.4-3 3.6-6.3 2.6z" fill="currentColor"/>',
+ "T/L":'<rect x="3" y="3.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12l3-3 2.5 2L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15.5v3.5M8 21.5l4-2.5 4 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ "Youth Day":'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/>'
+});
+function badge(k,big){ const ty=type(k); return `<span class="tb ${big?"big":""} ${ty.dark?"dark":""}" style="background:${ty.color}"><svg viewBox="0 0 24 24">${iconOf(k)}</svg></span>`; }
+function teamPicker(){ return `<div class="viz"><span>${L("tvizL")}</span><div class="vseg">${L("tviz").map((t,i)=>`<button type="button" class="${TVIZ===TVIZS[i]?"on":""}" data-tviz="${TVIZS[i]}">${TICON[i]}${t}</button>`).join("")}</div></div>`; }
+function vizPicker(){ return `<div class="viz"><span>${L("vizL")}</span><div class="vseg">${L("viz").map((t,i)=>`<button type="button" class="${VIZ===VIZS[i]?"on":""}" data-viz="${VIZS[i]}">${VICON[i]}${t}</button>`).join("")}</div></div>`; }
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v1.5M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1 1M17.7 17.7l1 1M5.3 18.7l1-1M17.7 6.3l1-1"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function setTheme(t){ document.documentElement.dataset.theme=t; const tb=$("themeBtn"); tb.innerHTML = t==="dark"?SUN:MOON; tb.setAttribute("aria-label", t==="dark"?L("light"):L("dark")); tb.title=tb.getAttribute("aria-label");
+  try{localStorage.setItem("theme",t)}catch(e){} }
+let saved=null; try{saved=localStorage.getItem("theme")}catch(e){}
+setTheme(qs.get("theme") || saved || "dark");
+$("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+const cur = () => months.find(m=>m.key===state.mk);
+const dim = m => new Date(m.year, m.month, 0).getDate();
+const todayIn = m => (realToday.getFullYear()===m.year && realToday.getMonth()+1===m.month) ? realToday.getDate() : null;
+const tk = realToday.getFullYear()+"-"+String(realToday.getMonth()+1).padStart(2,"0");
+function initMonths(keep){
+  const prev=state.mk; $("month").innerHTML="";
+  months.forEach(m=>{ const o=document.createElement("option"); o.value=m.key; o.textContent=MONL()[m.month-1]+" "+m.year; $("month").appendChild(o); });
+  state.mk = (keep && months.find(m=>m.key===prev)) ? prev : (months.find(m=>m.key===tk)||months.find(m=>m.key>tk)||months[months.length-1]||{}).key;
+  $("month").value = state.mk||"";
+  $("month").disabled = $("emp").disabled = !months.length;
+}
+function drawSeg(){ $("seg").innerHTML = RS.map((r,i)=>`<button type="button" class="${i===ri?"on":""}" data-r="${i}">${L("rosters")[r.id]||r.name}</button>`).join(""); }
+$("seg").addEventListener("click", e => { const b=e.target.closest("[data-r]"); if(!b) return;
+  ri=+b.dataset.r; months=RS[ri].months; state.emp=""; state.day=null; $("emp").value=""; hideSug();
+  try{localStorage.setItem("frm_roster",RS[ri].id)}catch(err){}
+  drawSeg(); initMonths(); render(); });
+drawSeg(); initMonths();
+$("month").onchange = e => { state.mk=e.target.value; state.day=null; fillNames(); render(); };
+function fillNames(){ if(!$("sug").classList.contains("hidden")) showSug(); }
+function showSug(){
+  if(!cur()) return;
+  const v=$("emp").value.trim().toLowerCase();
+  const list=cur().staff.filter(s=>!v || v===state.emp.toLowerCase() || s.name.toLowerCase().includes(v));
+  $("sug").innerHTML = list.map(s=>`<button type="button" data-pick="${s.name}">${s.name}</button>`).join("") || `<div class="none">${L("nomatch")}</div>`;
+  $("sug").classList.remove("hidden");
+}
+function hideSug(){ $("sug").classList.add("hidden"); }
+function pick(name){ state.emp=name; state.day=null; $("emp").value=name; hideSug(); $("emp").blur(); render(); }
+$("emp").value = state.emp;
+$("emp").addEventListener("focus", showSug);
+$("emp").addEventListener("input", e => { if(!e.target.value.trim()){ state.emp=""; render(); } showSug(); });
+$("emp").addEventListener("blur", () => setTimeout(hideSug, 200));
+$("emp").addEventListener("keydown", e => { if(e.key==="Enter"){ const b=$("sug").querySelector("[data-pick]"); if(b) pick(b.dataset.pick); } });
+$("sug").addEventListener("pointerdown", e => { const b=e.target.closest("[data-pick]"); if(!b) return; e.preventDefault(); pick(b.dataset.pick); });
+$("allBtn").onclick = () => { state.emp=""; state.day=null; $("emp").value=""; render(); };
+function stack(counts,total){ return `<div class="stack">${counts.map(([k,n])=>`<span style="width:${n/total*100}%;background:${type(k).color}"></span>`).join("")}</div>`; }
+function legend(counts){ return `<div class="legend">${counts.map(([k,n])=>`<span><i style="background:${type(k).color}"></i>${type(k).label} <b>${n}</b></span>`).join("")}</div>`; }
+function countBy(list){ const c={}; list.forEach(x=>{x=norm(x); c[x]=(c[x]||0)+1}); return cats(list).map(k=>[k,c[k]]); }
+const dl = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>';
+function fmtDay(m,d){ const dt=new Date(m.year,m.month-1,d); return DOWL()[dt.getDay()]+" "+d+" "+MONL()[m.month-1]; }
+function fmtDayEN(m,d){ const dt=new Date(m.year,m.month-1,d); return DOW_EN[dt.getDay()]+" "+d+" "+MON[m.month-1]; }
+const offTxt = o => LANG==="ar" ? (o||"").split("/").map(x=>{const i=DOW_EN.indexOf(x.trim()); return i>=0?DOWL()[i]:x.trim();}).join(" / ") : o;
+function blanks(m){ return '<div></div>'.repeat(new Date(m.year,m.month-1,1).getDay()); }
+function dowRow(bold){ return DOWS().map((d,i)=>`<div class="dow ${bold.includes(i)?"b":""}">${d}</div>`).join(""); }
+const SHIFTS=["M","E","N"];
+function baseOf(c){ const ty=type(c); return ty.work?(ty.base||norm(c)):null; }
+function dayGroups(m,d){ const g={M:[],E:[],N:[]}, ab={};
+  m.staff.forEach(s=>{ const c=s.days[d-1], b=baseOf(c); if(b&&g[b]) g[b].push(s); else { const k=norm(c); (ab[k]=ab[k]||[]).push(s); } });
+  SHIFTS.forEach(k=>g[k].sort((a,b)=>(type(a.days[d-1]).sub||"").localeCompare(type(b.days[d-1]).sub||"")));
+  return {g,ab}; }
+const shortName = n => { const p=n.trim().split(/\s+/); return p.length>2 ? p[0]+" "+p[p.length-1] : n; };
+const ini = n => { const p=n.trim().split(/\s+/).filter(x=>!/^(al|bait|bin|bint)$/i.test(x)); return ((p[0]||"?")[0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase(); };
+function shiftCards(m,d,G){ return SHIFTS.map(k=>{ const ty=type(k), list=G.g[k]; if(!list.length) return "";
+  return `<div class="card sc"><div class="sh">${badge(k,1)}<div><b>${ty.label}</b><small class="tmx"><bdi>${ty.time}</bdi></small></div><span class="num">${list.length}</span></div>${list.map(s=>{ const t2=type(s.days[d-1]);
+    return `<div class="pr" data-emp="${s.name}"><span class="av">${ini(s.name)}</span><span class="nm">${s.name}</span>${t2.sub?`<span class="loc ${t2.dark?"dark":""}" style="background:${t2.color}">${t2.sub}</span>`:""}</div>`; }).join("")}</div>`; }).join(""); }
+function absentCard(G){ const ks=cats(Object.keys(G.ab)); if(!ks.length) return "";
+  return `<div class="card"><h3 class="ab-h">${L("absent")} <small>(${ks.reduce((a,k)=>a+G.ab[k].length,0)})</small></h3>${ks.map(k=>{ const ty=type(k);
+    return `<div class="ag"><div class="ag-t">${badge(k)}<b>${ty.label}</b><small>${G.ab[k].length}</small></div><div class="chips">${G.ab[k].map(s=>`<span class="chip" data-emp="${s.name}">${s.name}</span>`).join("")}</div></div>`; }).join("")}</div>`; }
+function dayStrip(m,d,t){ let h=`<div class="strip" id="strip">`;
+  for(let i=1;i<=dim(m);i++){ const dt=new Date(m.year,m.month-1,i); h+=`<button type="button" class="sd ${i===d?"on":""} ${i===t?"td":""}" data-d="${i}"><small>${DOWS()[dt.getDay()]}</small><b>${i}</b></button>`; }
+  return h+`</div>`; }
+function kpis(G){ return `<div class="kp">${SHIFTS.map(k=>{ const ty=type(k); return `<div><b>${G.g[k].length}</b><small>${ty.label}</small><i style="background:${ty.color}"></i></div>`; }).join("")}</div>`; }
+function countsCal(m,d,t){ let h=`<div class="card"><div class="card-head"><h3>${L("teamcal")}</h3></div><div class="cal">${dowRow([5,6])}${blanks(m)}`;
+  for(let i=1;i<=dim(m);i++){ const G2=dayGroups(m,i);
+    h+=`<div class="cd ${i===t?"today":""} ${i===d?"sel":""}" data-d="${i}"><div class="n">${i}</div><div class="r">${SHIFTS.map(k=>{ const ty=type(k); return `<span class="${ty.dark?"dark":""}" style="background:${ty.color}">${G2.g[k].length}</span>`; }).join("")}</div></div>`; }
+  return h+`</div></div>`; }
+function timeline(m,d,G){ const tm=L("times");
+  return `<div class="card"><h3 class="ab-h">${L("dayDist")}</h3><div class="tl">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="${ty.dark?"dark":""}" style="background:${ty.color}"><b>${G.g[k].length}</b><small>${ty.label}</small></div>`; }).join("")}</div>
+    <div class="ax"><span>${tm.M[1]}</span><span>${tm.E[1]}</span><span>${tm.N[1]}</span><span>${tm.M[1]}</span></div>
+    <div class="cols">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="col"><h4><i style="background:${ty.color}"></i>${ty.label}</h4>${G.g[k].map(s=>{ const t2=type(s.days[d-1]); return `<p data-emp="${s.name}">${shortName(s.name)}${t2.sub?`<em>${t2.sub}</em>`:""}</p>`; }).join("")}</div>`; }).join("")}</div></div>`; }
+function matrix(m,d,t){ const n=dim(m), GS=Array.from({length:n},(_,i)=>dayGroups(m,i+1));
+  let h=`<div class="card mxc"><p class="hint">${L("swipe")}</p><div class="mx" id="mx"><table><thead><tr><th class="nm"></th>`;
+  for(let i=1;i<=n;i++){ const dt=new Date(m.year,m.month-1,i); h+=`<th class="${i===t?"t":""} ${i===d?"s":""}" data-d="${i}"><small>${L("dowL")[dt.getDay()]}</small>${i}</th>`; }
+  h+=`</tr></thead><tbody>`;
+  m.staff.forEach(s=>{ h+=`<tr><td class="nm" data-emp="${s.name}">${shortName(s.name)}</td>`;
+    s.days.forEach((c,i)=>{ const k=norm(c), ty=type(c);
+      h+=`<td class="${ty.dark?"dark":""} ${i+1===t?"t":""} ${i+1===d?"s":""}" style="background:${ty.color}">${ty.work?(ty.short||k):(k==="OFF"?"":`<svg viewBox="0 0 24 24">${iconOf(c)}</svg>`)}</td>`; });
+    h+=`</tr>`; });
+  SHIFTS.forEach(k=>{ const ty=type(k); h+=`<tr class="tot"><td class="nm"><i style="background:${ty.color}"></i>${ty.label}</td>${GS.map(G=>`<td>${G.g[k].length}</td>`).join("")}</tr>`; });
+  return h+`</tbody></table></div></div>`; }
+function renderTeam(){
+  const m=cur(), t=todayIn(m), d=state.day||t||1, G=dayGroups(m,d);
+  const present=SHIFTS.reduce((a,k)=>a+G.g[k].length,0);
+  const head = d===t ? `${L("todayC")} ${fmtDay(m,d)} ${m.year}` : `${fmtDay(m,d)} ${m.year}`;
+  let html=`<div class="eyebrow">${head}</div>
+    <h1>${d===t?L("whoToday"):L("who")}</h1>
+    <p class="lede">${L("present")(present,m.staff.length)}</p>
+    <div class="tbar">${teamPicker()}<button class="cta" id="csvBtn">${dl} ${L("full")}</button></div>`;
+  if(TVIZ==="2") html+=kpis(G)+countsCal(m,d,t)+`<div class="detail-head dh2"><h3>${fmtDay(m,d)}</h3>${d===t?'<span class="badge">'+L("today")+'</span>':""}</div>`+shiftCards(m,d,G)+absentCard(G);
+  else if(TVIZ==="3") html+=dayStrip(m,d,t)+timeline(m,d,G)+absentCard(G);
+  else if(TVIZ==="4") html+=matrix(m,d,t);
+  else html+=dayStrip(m,d,t)+shiftCards(m,d,G)+absentCard(G);
+  return html;
+}
+function renderEmp(){
+  const m=cur(), n=dim(m), t=todayIn(m), s=m.staff.find(x=>x.name===state.emp), sel=state.day||t;
+  const tc=t?norm(s.days[t-1]):null;
+  let next=null;
+  for(let i=(t||0)+1;i<=n;i++){ if(type(s.days[i-1]).work){ next=i; break; } }
+  let line="";
+  if(t){ const ty=type(tc); line = `${L("todayL")} <b>${ty.label}</b>${ty.time?`، <b>${ty.time}</b>`.replace("،",LANG==="ar"?"،":","):""}.`; }
+  if(next){ const ty=type(s.days[next-1]); const dt=new Date(m.year,m.month-1,next);
+    line += ` ${L("nextL")} <b>${ty.label}</b> ${L("nextOn")(DOWL()[dt.getDay()],next,ty.start)}.`; }
+  const counts=countBy(s.days);
+  const work=s.days.filter(c=>type(c).work).length, off=s.days.filter(c=>norm(c)==="OFF").length, lv=n-work-off;
+  const offIdx=(s.off||"").split("/").map(x=>DOW_EN.indexOf(x.trim())).filter(i=>i>=0);
+  let html=`<div class="eyebrow">${MONL()[m.month-1]} ${m.year} ${s.off?`<span class="pill">${L("weeklyOff")} ${offTxt(s.off)}</span>`:""}</div>
+    <h1>${s.name}</h1><p class="lede">${line}</p>
+    ${vizPicker()}${chart(m,s,t,sel,counts,work,off,lv)}
+    <div class="card"><div class="card-head"><h3>${L("cal")}</h3><button class="cta" id="wpBtn">${dl} ${L("wall")}</button></div>
+    <div class="cal">${dowRow(offIdx)}${blanks(m)}`;
+  s.days.forEach((c,i)=>{ const k=norm(c), ty=type(c);
+    html+=`<div class="eday ${k==="OFF"?"offc":""} ${ty.dark?"dark":""} ${i+1===t?"today":""} ${i+1===sel&&sel!==t?"sel":""}" data-d="${i+1}" style="${k!=="OFF"?`background:${ty.color}`:""}">
+      <div class="n">${i+1}</div><div class="c">${ty.short||c||"OFF"}</div>${ty.sub?`<div class="sub">${ty.sub}</div>`:""}</div>`; });
+  html+=`</div></div>`;
+  if(sel){ const ty=type(s.days[sel-1]);
+    const mates=m.staff.filter(x=>x.name!==s.name && norm(x.days[sel-1])===norm(s.days[sel-1]));
+    html+=`<div class="card"><div class="detail-head"><h3>${fmtDay(m,sel)}</h3>${sel===t?'<span class="badge">'+L("today")+'</span>':""}</div>
+      <div class="grp"><div class="grp-t"><i style="background:${ty.color}"></i>${ty.label} ${ty.time?`<small>${ty.time}</small>`:""}</div>
+      ${ty.work?`<div class="chips"><span class="chip me">${s.name}</span>${mates.map(x=>`<span class="chip" data-emp="${x.name}">${x.name}</span>`).join("")}</div>`:""}</div></div>`;
+  }
+  return html;
+}
+function chart(m,s,t,sel,counts,work,off,lv){
+  const n=s.days.length, sum=`<h2>${L("summary")(work,off,lv)}</h2>`;
+  const tiles=`<div class="tiles">${counts.map(([k,v])=>`<div class="tile"><i style="background:${type(k).color}"></i><b>${v}</b><small>${type(k).label}</small></div>`).join("")}</div>`;
+  if(VIZ==="5"){
+    const cx=160,cy=160,R1=112,R2=146,P=(r,a)=>[(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];
+    let g=`<svg class="ringsvg" viewBox="-18 -18 356 356">`;
+    s.days.forEach((c,i)=>{ const ty=type(c), a0=i/n*2*Math.PI-Math.PI/2+.012, a1=(i+1)/n*2*Math.PI-Math.PI/2-.012;
+      const [x1,y1]=P(R2,a0),[x2,y2]=P(R2,a1),[x3,y3]=P(R1,a1),[x4,y4]=P(R1,a0);
+      const hl=i+1===t?"stroke:var(--accent);stroke-width:3":(i+1===sel?"stroke:var(--ink);stroke-width:3":"stroke:var(--edge);stroke-width:1");
+      g+=`<path data-d="${i+1}" d="M${x1},${y1} A${R2},${R2} 0 0 1 ${x2},${y2} L${x3},${y3} A${R1},${R1} 0 0 0 ${x4},${y4}Z" style="fill:${ty.color};${hl};cursor:pointer"/>`;
+      if(i===0||(i+1)%5===0){ const [tx,ty2]=P(R2+12,(a0+a1)/2); g+=`<text x="${tx}" y="${(+ty2+4).toFixed(1)}" text-anchor="middle" style="fill:var(--muted);font-size:11px">${i+1}</text>`; } });
+    const d=sel||t;
+    if(d){ const ty=type(s.days[d-1]), big=ty.label.length>12?17:30;
+      g+=`<text x="160" y="${ty.time?136:146}" text-anchor="middle" style="fill:var(--muted);font-size:15px;font-weight:700">${d===t?L("today")+" "+d:fmtDay(m,d)}</text>
+        <text x="160" y="${ty.time?174:184}" text-anchor="middle" style="fill:var(--ink);font-size:${big}px;font-weight:800">${ty.label}</text>
+        ${ty.time?`<text x="160" y="202" text-anchor="middle" style="fill:var(--accent);font-size:14px;font-weight:700">${ty.time}</text>`:""}`; }
+    else g+=`<text x="160" y="170" text-anchor="middle" style="fill:var(--ink);font-size:46px;font-weight:800">${work}</text><text x="160" y="198" text-anchor="middle" style="fill:var(--muted);font-size:15px;font-weight:700">${L("workdays")}</text>`;
+    return g+`</svg>${sum}${tiles}`;
+  }
+  if(VIZ==="6"){
+    let h=`<div class="cal icg">${dowRow([])}${blanks(m)}`;
+    s.days.forEach((c,i)=>{ const ty=type(c);
+      h+=`<div class="ic ${ty.dark?"dark":""} ${i+1===t?"today":""} ${i+1===sel&&sel!==t?"sel":""}" data-d="${i+1}" style="background:${ty.color}"><span>${i+1}</span><svg viewBox="0 0 24 24">${iconOf(c)}</svg>${ty.sub?`<em>${ty.sub}</em>`:""}</div>`; });
+    return h+`</div>${sum}${tiles}`;
+  }
+  return `<div class="dots">${s.days.map((c,i)=>{const ty=type(c); return `<div class="dot ${ty.dark?"dark":""} ${i+1===t?"today":""} ${i+1===sel&&sel!==t?"sel":""}" data-d="${i+1}" style="background:${ty.color}">${i+1}</div>`;}).join("")}</div>${sum}${tiles}`;
+}
+function downloadCSV(){
+  const m=cur(), n=dim(m);
+  const rows=[["Employee","Weekly Off",...Array.from({length:n},(_,i)=>fmtDayEN(m,i+1))], ...m.staff.map(s=>[s.name,s.off,...s.days])];
+  const csv="\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  save(new Blob([csv],{type:"text/csv"}), `roster-${m.key}.csv`);
+}
+function save(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+function downloadWallpaper(){
+  const m=cur(), s=m.staff.find(x=>x.name===state.emp), W=1170, H=2532, cv=document.createElement("canvas");
+  cv.width=W; cv.height=H; const g=cv.getContext("2d"), cs=getComputedStyle(document.documentElement);
+  const v=k=>cs.getPropertyValue(k).trim(), font="'Plus Jakarta Sans',Inter,sans-serif";
+  g.fillStyle=v("--bg"); g.fillRect(0,0,W,H);
+  g.fillStyle=v("--muted"); g.font=`700 44px ${font}`; g.fillText(MON[m.month-1]+" "+m.year,90,820);
+  g.fillStyle=v("--ink"); g.font=`800 84px ${font}`; g.fillText(s.name,90,920);
+  const x0=90, cw=(W-180-6*18)/7, ch=150, y0=1020, first=new Date(m.year,m.month-1,1).getDay();
+  g.font=`600 34px ${font}`; g.fillStyle=v("--muted"); g.textAlign="center";
+  DOW_EN.forEach((d,i)=>g.fillText(d,x0+i*(cw+18)+cw/2,y0)); g.textAlign="left";
+  const col=k=>{const c=type(k).color.match(/--[\w]+/); return c?v(c[0]):"#888";};
+  s.days.forEach((c,i)=>{ const p=first+i, x=x0+(p%7)*(cw+18), y=y0+40+Math.floor(p/7)*(ch+18);
+    g.fillStyle=col(norm(c)); g.beginPath(); g.roundRect(x,y,cw,ch,26); g.fill();
+    g.fillStyle = type(c).dark?"#fff":"#151A2D";
+    g.font=`500 34px ${font}`; g.fillText(i+1,x+20,y+50); g.font=`800 38px ${font}`; g.fillText(c||"OFF",x+20,y+118); });
+  cv.toBlob(b=>save(b,`roster-${m.key}-${s.name.replace(/\s+/g,"-")}.png`),"image/png");
+}
+function render(){
+  if(!cur()){ $("allBtn").classList.add("hidden"); $("view").innerHTML=`<div class="empty"><b>${L("rosters")[RS[ri].id]||RS[ri].name}</b>${L("empty")}</div>`; return; }
+  const onEmp = state.emp && cur().staff.some(s=>s.name===state.emp);
+  $("allBtn").classList.toggle("hidden",!onEmp);
+  $("view").innerHTML = onEmp ? renderEmp() : renderTeam();
+  document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>{ state.day=+el.dataset.d; render(); });
+  document.querySelectorAll("[data-emp]").forEach(el=>el.onclick=()=>{ state.emp=el.dataset.emp; $("emp").value=state.emp; render(); scrollTo({top:0,behavior:"smooth"}); });
+  document.querySelectorAll("[data-viz]").forEach(el=>el.onclick=()=>{ VIZ=el.dataset.viz; try{localStorage.setItem("frm_viz",VIZ)}catch(e){} render(); });
+  document.querySelectorAll("[data-tviz]").forEach(el=>el.onclick=()=>{ TVIZ=el.dataset.tviz; try{localStorage.setItem("frm_tviz",TVIZ)}catch(e){} render(); });
+  [["strip",".sd.on"],["mx","th.s"]].forEach(([id,q])=>{ const box=$(id), c=box&&box.querySelector(q); if(c){ const a=box.getBoundingClientRect(), b=c.getBoundingClientRect(); box.scrollBy({left:(b.left+b.width/2)-(a.left+a.width/2)}); } });
+  if($("csvBtn")) $("csvBtn").onclick=downloadCSV;
+  if($("wpBtn")) $("wpBtn").onclick=downloadWallpaper;
+}
+function drawKey(){
+  const other=I18N[LANG==="ar"?"en":"ar"];
+  $("keyList").innerHTML=ORD().map(k=>{ const ty=type(k);
+    return `<div class="kr"><div class="sw ${ty.dark?"dark":""}" style="background:${ty.color}">${k}</div><div class="kl">${badge(k)}<div><b>${ty.label}</b><small><bdi>${otherLabel(k)}</bdi></small>${ty.time?`<small class="tm">${ty.time}</small>`:""}</div></div></div>`; }).join("");
+}
+const FYI={shield:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'};
+let fyPage=null, fyTab=0;
+const tx = o => o==null ? "" : (typeof o==="string" ? o : (o[LANG]||o.en||""));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fyBlock(b){
+  const t=b.title?`<h3>${esc(tx(b.title))}</h3>`:"";
+  if(b.type==="p") return `<p class="fy-sub">${esc(tx(b))}</p>`;
+  if(b.type==="steps") return `<div class="fy-card">${t}${(b[LANG]||b.en||[]).map((x,i)=>`<div class="fy-st"><span class="fy-n">${i+1}</span><span>${esc(x)}</span></div>`).join("")}</div>`;
+  if(b.type==="box") return `<div class="fy-card">${t}<div>${esc(tx(b))}</div>${b.tag?`<span class="fy-tag">${esc(b.tag)}</span>`:""}${b.after?`<div>${esc(tx(b.after))}</div>`:""}</div>`;
+  if(b.type==="note") return `<div class="fy-note"><b>⚠️ ${esc(tx(b.title))}</b><p>${esc(tx(b))}</p></div>`;
+  if(b.type==="dos") return (b.do?(b.do[LANG]||b.do.en||[]).map(x=>`<div class="fy-do"><span class="fy-ck" style="background:#1F7A4A">✓</span><span>${esc(x)}</span></div>`).join(""):"")+(b.dont?(b.dont[LANG]||b.dont.en||[]).map(x=>`<div class="fy-do" style="border-color:rgba(231,50,33,.45)"><span class="fy-ck" style="background:#C62828">✗</span><span>${esc(x)}</span></div>`).join(""):"");
+  if(b.type==="script") return `<div class="fy-card">${(b.steps||[]).map((s,i)=>`<div class="fy-st" style="align-items:flex-start"><span class="fy-n">${i+1}</span><div><b>${esc(tx(s.title))}</b><div class="fy-bub">${esc(tx(s.text))}</div></div></div>`).join("")}</div>`;
+  if(b.type==="tabs"){ const tabs=b.tabs||[], i=Math.min(fyTab,tabs.length-1); return `<div class="fy-tabs">${tabs.map((x,j)=>`<button type="button" class="${j===i?"on":""}" data-fyt="${j}">${esc(tx(x.title))}</button>`).join("")}</div>${((tabs[i]||{}).blocks||[]).map(fyBlock).join("")}`; }
+  if(b.type==="check") return `<div class="fy-card">${t}${(b[LANG]||b.en||[]).map(x=>`<div class="fy-ck2"><i>✓</i><span>${esc(x)}</span></div>`).join("")}</div>`;
+  if(b.type==="pair"){ const li=o=>(o?(o[LANG]||o.en||[]):[]).map(x=>`<li>${esc(x)}</li>`).join("");
+    return `<div class="fy-pair"><div class="fy-ph"><span>${esc(b.icon||"•")}</span><b>${esc(tx(b.title))}</b></div><div class="fy-col do"><h4>✓ ${esc(b.doL?tx(b.doL):L("doL"))}</h4><ul>${li(b.do)}</ul></div><div class="fy-col dont"><h4>✗ ${esc(b.dontL?tx(b.dontL):L("dontL"))}</h4><ul>${li(b.dont)}</ul></div></div>`; }
+  if(b.type==="swap") return `<div class="fy-card">${t}${(b.rows||[]).map(r=>`<div class="fy-sw"><div class="no"><em>✗ ${esc(tx(b.noL))}</em><span>${esc(tx(r.no))}</span></div><div class="yes"><em>✓ ${esc(tx(b.yesL))}</em><span>${esc(tx(r.yes))}</span></div></div>`).join("")}</div>`;
+  if(b.type==="quote") return `<div class="fy-q ${b.tone==="bad"?"bad":"good"}"><small>${esc(tx(b.title))}</small><p>${esc(tx(b))}</p></div>`;
+  if(b.type==="values") return `<div class="fy-card"><div class="fy-vt">${esc(tx(b.title))}</div><div class="fy-vals">${(b.items||[]).map(x=>`<span>${esc(tx(x))}</span>`).join("")}</div></div>`;
+  return "";
+}
+function drawFY(){
+  const FY=(window.ROSTER&&window.ROSTER.foryou)||{sections:[]}, sec=FY.sections.find(x=>x.id===fyPage);
+  let h;
+  if(sec){ h=`<div class="fy-nav"><button type="button" data-fy="">${LANG==="ar"?"›":"‹"} ${L("back")}</button><button type="button" data-fyx="1">✕</button></div><h1>${esc(tx(sec.title))}</h1>${(sec.blocks||[]).map(fyBlock).join("")}`; }
+  else { h=`<div class="fy-nav"><span></span><button type="button" data-fyx="1">✕ ${L("close")}</button></div><h1>${L("forYou")}</h1><p class="fy-sub">${L("fySub")}</p>`+
+    FY.sections.map(s=>{ const soon=s.soon||!(s.blocks&&s.blocks.length);
+      return `<button type="button" class="fy-tile ${soon?"soon":""}" ${soon?"":`data-fy="${esc(s.id)}"`}><span class="fy-ti" style="background:${esc(s.color||"#3B4256")}">${FYI[s.icon]||FYI.info}</span><span><b>${esc(tx(s.title))}</b><small>${esc(tx(s.sub))}</small></span>${soon?`<span class="fy-soon">${L("soon")}</span>`:`<span class="fy-go">${LANG==="ar"?"‹":"›"}</span>`}</button>`; }).join(""); }
+  $("fyBody").innerHTML=h+`<p class="fy-lock">🔒 ${L("fyLock")}</p>`;
+  $("fyBody").scrollTop=0;
+}
+$("fyBtn").onclick=()=>{ fyPage=null; drawFY(); $("fyModal").classList.remove("hidden"); };
+$("fyBody").addEventListener("click",e=>{ const x=e.target.closest("[data-fyx]"); if(x){ $("fyModal").classList.add("hidden"); return; } const tb=e.target.closest("[data-fyt]"); if(tb){ fyTab=+tb.dataset.fyt; drawFY(); return; } const b=e.target.closest("[data-fy]"); if(b){ fyPage=b.dataset.fy||null; fyTab=0; drawFY(); } });
+$("fyModal").addEventListener("click",e=>{ if(e.target.id==="fyModal") $("fyModal").classList.add("hidden"); });
+$("keyBtn").onclick=()=>{ drawKey(); $("keyModal").classList.remove("hidden"); };
+$("keyClose").onclick=()=>$("keyModal").classList.add("hidden");
+$("keyModal").addEventListener("click",e=>{ if(e.target.id==="keyModal") $("keyModal").classList.add("hidden"); });
+window.__rerender=()=>{ if(!$("keyModal").classList.contains("hidden")) drawKey(); if(!$("fyModal").classList.contains("hidden")) drawFY(); drawSeg(); initMonths(true); setTheme(document.documentElement.dataset.theme); hideSug(); render(); };
+render();
+}
+</script>
+</body>
+</html>
