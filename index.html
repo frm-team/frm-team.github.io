@@ -342,6 +342,17 @@
   .rleg b{margin-inline-start:auto;font-weight:800} .rleg em{font-style:normal;color:var(--muted);font-size:11.5px;min-width:30px;text-align:end}
   .dinfo{display:flex;align-items:center;gap:10px;margin:6px auto 4px;padding:12px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--muted)}
   .dinfo i{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px var(--edge)} .dinfo b{color:var(--ink);font-weight:800} .dinfo em{margin-inline-start:auto;font-style:normal;color:var(--accent);font-weight:700}
+  .fy-h{margin:4px 0 10px;font-size:20px;line-height:1.35;font-weight:800;color:var(--ink)}
+  .fy-img{margin:14px 0}
+  .fy-img .fr{padding:10px;border-radius:24px;background:#000;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.25)}
+  .fy-img img{display:block;width:100%;border-radius:16px}
+  .fy-img figcaption{margin-top:8px;text-align:center;font-size:12px;color:var(--muted)}
+  .fy-tip{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:14px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+  .fy-tip span{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(47,111,214,.15);color:#2F6FD6;font-size:16px;font-weight:800}
+  .fy-tip p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+  .fy-nav button{min-height:42px;padding:8px 16px!important;border-radius:99px!important;background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--line);font-size:16px!important;font-weight:700!important}
+  .fy-nav button[data-fyx]{min-width:42px;font-size:17px!important}
+  .fy-p{color:var(--ink);font-size:16.5px;line-height:1.7;margin:0 0 14px;font-weight:500}
 </style>
 </head>
 <body>
@@ -718,6 +729,7 @@ const FYI={shield:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-wid
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>',
  info:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9s1.2-6.2 3.8-9z"/></svg>',
  hash:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 3L7 21M17 3l-2 18M4 8.5h17M3 15.5h17"/></svg>',
  card:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>'};
 const FY_CARDS=[
@@ -865,7 +877,7 @@ const tx = o => o==null ? "" : (typeof o==="string" ? o : (o[LANG]||o.en||""));
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fyBlock(b){
   const t=b.title?`<h3>${esc(tx(b.title))}</h3>`:"";
-  if(b.type==="p") return `<p class="fy-sub">${esc(tx(b))}</p>`;
+  if(b.type==="p") return `<p class="fy-p">${esc(tx(b))}</p>`;
   if(b.type==="steps") return `<div class="fy-card">${t}${(b[LANG]||b.en||[]).map((x,i)=>`<div class="fy-st"><span class="fy-n">${i+1}</span><span>${esc(x)}</span></div>`).join("")}</div>`;
   if(b.type==="box") return `<div class="fy-card">${t}<div>${esc(tx(b))}</div>${b.tag?`<span class="fy-tag">${esc(b.tag)}</span>`:""}${b.after?`<div>${esc(tx(b.after))}</div>`:""}</div>`;
   if(b.type==="note") return `<div class="fy-note"><b>⚠️ ${esc(tx(b.title))}</b><p>${esc(tx(b))}</p></div>`;
@@ -878,6 +890,9 @@ function fyBlock(b){
   if(b.type==="swap") return `<div class="fy-card">${t}${(b.rows||[]).map(r=>`<div class="fy-sw"><div class="no"><em>✗ ${esc(tx(b.noL))}</em><span>${esc(tx(r.no))}</span></div><div class="yes"><em>✓ ${esc(tx(b.yesL))}</em><span>${esc(tx(r.yes))}</span></div></div>`).join("")}</div>`;
   if(b.type==="quote") return `<div class="fy-q ${b.tone==="bad"?"bad":"good"}"><small>${esc(tx(b.title))}</small><p>${esc(tx(b))}</p></div>`;
   if(b.type==="values") return `<div class="fy-card"><div class="fy-vt">${esc(tx(b.title))}</div><div class="fy-vals">${(b.items||[]).map(x=>`<span>${esc(tx(x))}</span>`).join("")}</div></div>`;
+  if(b.type==="h") return `<h3 class="fy-h">${esc(tx(b))}</h3>`;
+  if(b.type==="img"){ const src=b.src?(b.src[LANG]||b.src.en):""; return `<figure class="fy-img"><div class="fr"><img src="${src}" alt=""></div>${b.cap?`<figcaption>${esc(tx(b.cap))}</figcaption>`:""}</figure>`; }
+  if(b.type==="tip") return `<div class="fy-tip"><span>${esc(b.icon||"ℹ")}</span><p>${esc(tx(b))}</p></div>`;
   if(b.type==="bins") return `<div class="fy-card fy-bins">${t}${(b.rows||[]).map(r=>{ const m=String(r.b).match(/^(\d+)(.*)$/)||["",r.b,""]; return `<button type="button" class="fy-bin" data-fyb="${esc(m[1])}"><span>${esc(r.n)}</span><code><b>${esc(m[1])}</b>${esc(m[2])}</code></button>`; }).join("")}</div>`;
   if(b.type==="cards"){ fyCB=b; const vis=j=>fyCat==="all"||b.items[j].cat===fyCat;
     return `<p class="fy-sub">${L("pickCard")}</p><div class="fy-chips">${(b.cats||[]).map(c=>`<button type="button" class="${c.id===fyCat?"on":""}" data-fyc="${esc(c.id)}">${esc(tx(c))}</button>`).join("")}</div><div class="fy-pick" id="fyPick">${b.items.map((c,j)=>`<button type="button" class="fy-pk ${j===fyCard?"on":""} ${vis(j)?"":"hide"}" data-fyk="${j}"><i style="${spr(b,j)}"></i><small>${esc(c.name)}</small></button>`).join("")}</div><div class="fy-stage" id="fyStage">${cardInfo(b,fyCard)}</div>`; }
