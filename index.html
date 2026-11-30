@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Shift Roster | Fraud Risk Management</title>
+<title>Roster & FRM Desk | Fraud Risk Management</title>
 <meta name="theme-color" content="#0B0C10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -309,14 +309,39 @@
   header.hero .ar{color:#fff;font-size:24px}
   header.hero .en{color:rgba(255,255,255,.62);font-size:16px}
   header.hero .kicker{margin:2px 0 0;padding:6px 14px;border:1px solid rgba(226,115,58,.55);border-radius:99px;font-size:12px}
-  header.hero .credit{margin:4px 0 0;color:rgba(255,255,255,.5);font-size:12px}
-  header.hero .credit b{color:#fff}
+  header.hero .credit{margin:6px 0 0;color:rgba(255,255,255,.72);font-size:15px;letter-spacing:.01em}
+  header.hero .credit b{color:#fff;font-weight:800;font-size:16px}
   [data-theme="light"] header.hero{background:linear-gradient(225deg,#ffffff 0%,#f1f1f4 22%,#e6e7eb 22.2%,#dfe0e5 100%);color:var(--ink)}
   [data-theme="light"] header.hero::before{background:radial-gradient(circle at 70% 40%,#fbfbfc 0%,#eeeff2 60%,#e4e5e9 100%)}
   [data-theme="light"] .lsw button{color:rgba(21,26,45,.4)} [data-theme="light"] .lsw button.on{color:var(--ink)} [data-theme="light"] .lsw i{background:rgba(21,26,45,.6)}
   [data-theme="light"] header.hero .logo .l{display:block} [data-theme="light"] header.hero .logo .d{display:none}
   [data-theme="light"] header.hero .ar{color:var(--ink)} [data-theme="light"] header.hero .en{color:var(--muted)}
   [data-theme="light"] header.hero .credit{color:var(--muted)} [data-theme="light"] header.hero .credit b{color:var(--ink)}
+  .fy-bins h3{margin:0 0 8px}
+  .fy-bin{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;color:var(--ink);font:inherit;text-align:start;cursor:pointer;position:relative}
+  .fy-bin:first-of-type{border-top:0}
+  .fy-bin span{font-size:14px;line-height:1.35;direction:ltr;unicode-bidi:isolate}
+  .fy-bin code{flex:none;direction:ltr;font:600 13.5px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.02em}
+  .fy-bin code b{color:var(--accent);font-weight:800}
+  .fy-bin.ok::after{content:"✓";position:absolute;inset-inline-end:0;top:-2px;font-size:11px;color:#2E9E5B;font-weight:800}
+  header.hero .kar{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;font-size:15px;font-weight:700;color:rgba(255,255,255,.78);margin-top:-2px}
+  [data-theme="light"] header.hero .kar{color:var(--ink);opacity:.8}
+  .mx tr.tot td.nm{background:var(--card)}
+  .mx td svg.off{width:11px;height:11px;opacity:.55;color:#151A2D}
+  .mxs{display:flex;align-items:center;gap:10px;margin:12px 6px 2px;font:700 11px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted)}
+  .mxs input{flex:1;accent-color:var(--accent);height:28px}
+  .ringsvg.pro .rl{fill:var(--muted);font-size:10.5px;font-weight:700}
+  .ringsvg.pro .rk{fill:var(--muted);font-size:13px;font-weight:700;letter-spacing:.02em}
+  .ringsvg.pro .rv{fill:var(--ink);font-weight:800;letter-spacing:-.02em}
+  .ringsvg.pro .ra{fill:var(--accent);font-size:14px;font-weight:700}
+  .rbar{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden;margin:16px 0 14px}
+  .rbar i{display:block;min-width:4px}
+  .rleg{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+  .rleg span{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);padding:10px 12px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+  .rleg span>i{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px var(--edge)}
+  .rleg b{margin-inline-start:auto;font-weight:800} .rleg em{font-style:normal;color:var(--muted);font-size:11.5px;min-width:30px;text-align:end}
+  .dinfo{display:flex;align-items:center;gap:10px;margin:6px auto 4px;padding:12px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--muted)}
+  .dinfo i{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px var(--edge)} .dinfo b{color:var(--ink);font-weight:800} .dinfo em{margin-inline-start:auto;font-style:normal;color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
@@ -327,7 +352,8 @@
     <div class="hs">
       <p class="ar">قسم إدارة مخاطر الاحتيال</p>
       <p class="en">Fraud Risk Management Team</p>
-      <div class="kicker">SHIFT ROSTER</div>
+      <div class="kicker">ROSTER &amp; FRM DESK</div>
+      <p class="kar">جدول المناوبات ومكتب الفريق</p>
       <div class="credit"><span data-t="created">Created by</span> <b data-t="author">Bader Al Ajmi</b></div>
     </div>
   </header>
@@ -360,12 +386,12 @@
 <script>
 (function(){ let t=null; try{t=localStorage.getItem("theme")}catch(e){} document.documentElement.dataset.theme=t||"dark"; })();
 const I18N={
- en:{created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster key legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Tap to choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
+ en:{created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster key legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
   light:"Light mode",dark:"Dark mode",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
   dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
   types:{M:"Morning",E:"Evening",N:"Night",OFF:"Off day","A/L":"Annual leave","S/L":"Sick leave","C/L":"Compensatory leave","H/L":"Holiday leave","Edu/L":"Education leave","M/L":"Marriage leave","F/L":"Funeral leave","T/L":"Training leave","Youth Day":"Youth Day"},
   times:{M:["7:00 AM – 3:00 PM","7:00 AM"],E:["3:00 PM – 11:00 PM","3:00 PM"],N:["11:00 PM – 7:00 AM","11:00 PM"]},rosters:{ho:"Head office",nafr:"NAFR-CBO"},other:"العربية"},
- ar:{created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"دليل رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اضغط لاختيار الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
+ ar:{created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"دليل رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اختر الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
   light:"الوضع الفاتح",dark:"الوضع الداكن",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
   dow:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],dowS:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],mon:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
   types:{M:"صباح",E:"مساء",N:"ليل",OFF:"إجازة أسبوعية","A/L":"إجازة سنوية","S/L":"إجازة مرضية","C/L":"إجازة تعويضية","H/L":"إجازة أعياد","Edu/L":"إجازة دراسية","M/L":"إجازة زواج","F/L":"إجازة وفاة","T/L":"إجازة تدريب","Youth Day":"إجازة الشباب"},
@@ -563,10 +589,10 @@ function matrix(m,d,t){ const n=dim(m), GS=Array.from({length:n},(_,i)=>dayGroup
   h+=`</tr></thead><tbody>`;
   m.staff.forEach(s=>{ h+=`<tr><td class="nm" data-emp="${s.name}">${shortName(s.name)}</td>`;
     s.days.forEach((c,i)=>{ const k=norm(c), ty=type(c);
-      h+=`<td class="${ty.dark?"dark":""} ${i+1===t?"t":""} ${i+1===d?"s":""}" style="background:${ty.color}">${ty.work?(ty.short||k):(k==="OFF"?"":`<svg viewBox="0 0 24 24">${iconOf(c)}</svg>`)}</td>`; });
+      h+=`<td class="${ty.dark?"dark":""} ${i+1===t?"t":""} ${i+1===d?"s":""}" style="background:${ty.color}">${ty.work?(ty.short||k):`<svg viewBox="0 0 24 24" ${k==="OFF"?'class="off"':""}>${iconOf(c)}</svg>`}</td>`; });
     h+=`</tr>`; });
   SHIFTS.forEach(k=>{ const ty=type(k); h+=`<tr class="tot"><td class="nm"><i style="background:${ty.color}"></i>${ty.label}</td>${GS.map(G=>`<td>${G.g[k].length}</td>`).join("")}</tr>`; });
-  return h+`</tbody></table></div></div>`; }
+  return h+`</tbody></table></div><div class="mxs"><span>1</span><input type="range" id="mxr" min="0" max="1000" value="0" aria-label="days"><span>${n}</span></div></div>`; }
 function renderTeam(){
   const m=cur(), t=todayIn(m), d=state.day||t||1, G=dayGroups(m,d);
   const present=SHIFTS.reduce((a,k)=>a+G.g[k].length,0);
@@ -614,20 +640,25 @@ function chart(m,s,t,sel,counts,work,off,lv){
   const n=s.days.length, sum=`<h2>${L("summary")(work,off,lv)}</h2>`;
   const tiles=`<div class="tiles">${counts.map(([k,v])=>`<div class="tile"><i style="background:${type(k).color}"></i><b>${v}</b><small>${type(k).label}</small></div>`).join("")}</div>`;
   if(VIZ==="5"){
-    const cx=160,cy=160,R1=112,R2=146,P=(r,a)=>[(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];
-    let g=`<svg class="ringsvg" viewBox="-18 -18 356 356">`;
-    s.days.forEach((c,i)=>{ const ty=type(c), a0=i/n*2*Math.PI-Math.PI/2+.012, a1=(i+1)/n*2*Math.PI-Math.PI/2-.012;
-      const [x1,y1]=P(R2,a0),[x2,y2]=P(R2,a1),[x3,y3]=P(R1,a1),[x4,y4]=P(R1,a0);
-      const hl=i+1===t?"stroke:var(--accent);stroke-width:3":(i+1===sel?"stroke:var(--ink);stroke-width:3":"stroke:var(--edge);stroke-width:1");
-      g+=`<path data-d="${i+1}" d="M${x1},${y1} A${R2},${R2} 0 0 1 ${x2},${y2} L${x3},${y3} A${R1},${R1} 0 0 0 ${x4},${y4}Z" style="fill:${ty.color};${hl};cursor:pointer"/>`;
-      if(i===0||(i+1)%5===0){ const [tx,ty2]=P(R2+12,(a0+a1)/2); g+=`<text x="${tx}" y="${(+ty2+4).toFixed(1)}" text-anchor="middle" style="fill:var(--muted);font-size:11px">${i+1}</text>`; } });
-    const d=sel||t;
-    if(d){ const ty=type(s.days[d-1]), big=ty.label.length>12?17:30;
-      g+=`<text x="160" y="${ty.time?136:146}" text-anchor="middle" style="fill:var(--muted);font-size:15px;font-weight:700">${d===t?L("today")+" "+d:fmtDay(m,d)}</text>
-        <text x="160" y="${ty.time?174:184}" text-anchor="middle" style="fill:var(--ink);font-size:${big}px;font-weight:800">${ty.label}</text>
-        ${ty.time?`<text x="160" y="202" text-anchor="middle" style="fill:var(--accent);font-size:14px;font-weight:700">${ty.time}</text>`:""}`; }
-    else g+=`<text x="160" y="170" text-anchor="middle" style="fill:var(--ink);font-size:46px;font-weight:800">${work}</text><text x="160" y="198" text-anchor="middle" style="fill:var(--muted);font-size:15px;font-weight:700">${L("workdays")}</text>`;
-    return g+`</svg>${sum}${tiles}`;
+    const cx=170,cy=170,RD=150,P=(r,a)=>[(cx+r*Math.cos(a)).toFixed(2),(cy+r*Math.sin(a)).toFixed(2)], ang=i=>(i+.5)/n*2*Math.PI-Math.PI/2, d=sel||t;
+    const dr=Math.min(13.5,Math.PI*RD/n-1.6);
+    let g=`<svg class="ringsvg pro dial" viewBox="0 0 340 340">`;
+    // inner activity rings: Morning, Evening, Night
+    const cnt=k=>s.days.filter(c=>{const ty=type(c); return (ty.base||norm(c))===k;}).length;
+    [["M",108],["E",88],["N",68]].forEach(([k,r])=>{ const ty=type(k), v=cnt(k), f=Math.min(.9999,v/n), a0=-Math.PI/2, a1=a0+f*2*Math.PI, [x1,y1]=P(r,a0),[x2,y2]=P(r,a1);
+      g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--edge)" stroke-width="14" opacity=".45"/>`;
+      if(v){ if(ty.dark) g+=`<path d="M${x1},${y1} A${r},${r} 0 ${f>.5?1:0} 1 ${x2},${y2}" fill="none" stroke="var(--muted)" stroke-width="16" stroke-linecap="round" opacity=".6"/>`;
+        g+=`<path d="M${x1},${y1} A${r},${r} 0 ${f>.5?1:0} 1 ${x2},${y2}" fill="none" stroke="${ty.color}" stroke-width="14" stroke-linecap="round"/>`; } });
+    g+=`<text x="${cx}" y="${cy+8}" text-anchor="middle" class="rv" style="font-size:30px">${work}</text><text x="${cx}" y="${cy+26}" text-anchor="middle" class="rk" style="font-size:10px">${L("workdays")}</text>`;
+    // outer day beads
+    s.days.forEach((c,i)=>{ const ty=type(c), off=norm(c)==="OFF", [x,y]=P(RD,ang(i)), on=i+1===d, td=i+1===t;
+      g+=`<g data-d="${i+1}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${on?dr+2.5:dr}" fill="${ty.color}" style="opacity:${off&&!on?.42:1}" stroke="${td?"var(--accent)":(ty.dark?"var(--muted)":"none")}" stroke-width="${td?2.6:1}"/>
+        <text x="${x}" y="${(+y+3.6).toFixed(1)}" text-anchor="middle" style="font-size:${on?11:10}px;font-weight:800;fill:${ty.dark?"#fff":"#151A2D"};pointer-events:none">${i+1}</text></g>`; });
+    g+=`</svg>`;
+    let info="";
+    if(d){ const ty=type(s.days[d-1]); info=`<div class="dinfo"><i style="background:${ty.color}"></i><span>${d===t?L("today")+" · ":""}${fmtDay(m,d)}</span><b>${ty.label}</b>${ty.time?`<em>${ty.time}</em>`:""}</div>`; }
+    const tot=n||1, leg=`<div class="rleg">${counts.map(([k,v])=>`<span><i style="background:${type(k).color}"></i>${type(k).label}<b>${v}</b><em>${Math.round(v/tot*100)}%</em></span>`).join("")}</div>`;
+    return g+info+sum+leg;
   }
   if(VIZ==="6"){
     let h=`<div class="cal icg">${dowRow([])}${blanks(m)}`;
@@ -670,6 +701,10 @@ function render(){
   document.querySelectorAll("[data-emp]").forEach(el=>el.onclick=()=>{ state.emp=el.dataset.emp; $("emp").value=state.emp; render(); scrollTo({top:0,behavior:"smooth"}); });
   document.querySelectorAll("[data-viz]").forEach(el=>el.onclick=()=>{ VIZ=el.dataset.viz; try{localStorage.setItem("frm_viz",VIZ)}catch(e){} render(); });
   document.querySelectorAll("[data-tviz]").forEach(el=>el.onclick=()=>{ TVIZ=el.dataset.tviz; try{localStorage.setItem("frm_tviz",TVIZ)}catch(e){} render(); });
+  { const x=$("mx"), r=$("mxr"); if(x&&r){ const rtl=getComputedStyle(x).direction==="rtl", max=()=>Math.max(1,x.scrollWidth-x.clientWidth);
+      const sync=()=>{ r.value=Math.round(Math.abs(x.scrollLeft)/max()*1000); };
+      r.oninput=()=>{ const v=r.value/1000*max(); x.scrollLeft=rtl?-v:v; };
+      x.addEventListener("scroll",sync,{passive:true}); setTimeout(sync,50); if(rtl) r.style.direction="rtl"; } }
   [["strip",".sd.on"],["mx","th.s"]].forEach(([id,q])=>{ const box=$(id), c=box&&box.querySelector(q); if(c){ const a=box.getBoundingClientRect(), b=c.getBoundingClientRect(); box.scrollBy({left:(b.left+b.width/2)-(a.left+a.width/2)}); } });
   if($("csvBtn")) $("csvBtn").onclick=downloadCSV;
   if($("wpBtn")) $("wpBtn").onclick=downloadWallpaper;
@@ -683,6 +718,7 @@ const FYI={shield:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-wid
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>',
  info:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+ hash:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 3L7 21M17 3l-2 18M4 8.5h17M3 15.5h17"/></svg>',
  card:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>'};
 const FY_CARDS=[
  {"name":"Zahiya Plus Signature","cat":"credit","sub":{"en":"Sohar International · Credit","ar":"صحار الدولي · ائتمان"},rows:[
@@ -842,6 +878,7 @@ function fyBlock(b){
   if(b.type==="swap") return `<div class="fy-card">${t}${(b.rows||[]).map(r=>`<div class="fy-sw"><div class="no"><em>✗ ${esc(tx(b.noL))}</em><span>${esc(tx(r.no))}</span></div><div class="yes"><em>✓ ${esc(tx(b.yesL))}</em><span>${esc(tx(r.yes))}</span></div></div>`).join("")}</div>`;
   if(b.type==="quote") return `<div class="fy-q ${b.tone==="bad"?"bad":"good"}"><small>${esc(tx(b.title))}</small><p>${esc(tx(b))}</p></div>`;
   if(b.type==="values") return `<div class="fy-card"><div class="fy-vt">${esc(tx(b.title))}</div><div class="fy-vals">${(b.items||[]).map(x=>`<span>${esc(tx(x))}</span>`).join("")}</div></div>`;
+  if(b.type==="bins") return `<div class="fy-card fy-bins">${t}${(b.rows||[]).map(r=>{ const m=String(r.b).match(/^(\d+)(.*)$/)||["",r.b,""]; return `<button type="button" class="fy-bin" data-fyb="${esc(m[1])}"><span>${esc(r.n)}</span><code><b>${esc(m[1])}</b>${esc(m[2])}</code></button>`; }).join("")}</div>`;
   if(b.type==="cards"){ fyCB=b; const vis=j=>fyCat==="all"||b.items[j].cat===fyCat;
     return `<p class="fy-sub">${L("pickCard")}</p><div class="fy-chips">${(b.cats||[]).map(c=>`<button type="button" class="${c.id===fyCat?"on":""}" data-fyc="${esc(c.id)}">${esc(tx(c))}</button>`).join("")}</div><div class="fy-pick" id="fyPick">${b.items.map((c,j)=>`<button type="button" class="fy-pk ${j===fyCard?"on":""} ${vis(j)?"":"hide"}" data-fyk="${j}"><i style="${spr(b,j)}"></i><small>${esc(c.name)}</small></button>`).join("")}</div><div class="fy-stage" id="fyStage">${cardInfo(b,fyCard)}</div>`; }
   return "";
@@ -869,7 +906,7 @@ function drawFY(){
   $("fyBody").scrollTop=0;
 }
 $("fyBtn").onclick=()=>{ fyPage=null; drawFY(); $("fyModal").classList.remove("hidden"); };
-$("fyBody").addEventListener("click",e=>{ const x=e.target.closest("[data-fyx]"); if(x){ $("fyModal").classList.add("hidden"); return; } const tb=e.target.closest("[data-fyt]"); if(tb){ fyTab=+tb.dataset.fyt; drawFY(); return; } const ck=e.target.closest("[data-fyk]"); if(ck){ fyPick(+ck.dataset.fyk); return; }
+$("fyBody").addEventListener("click",e=>{ const x=e.target.closest("[data-fyx]"); if(x){ $("fyModal").classList.add("hidden"); return; } const tb=e.target.closest("[data-fyt]"); if(tb){ fyTab=+tb.dataset.fyt; drawFY(); return; } const bn=e.target.closest("[data-fyb]"); if(bn){ const v=bn.dataset.fyb, done=()=>{ bn.classList.add("ok"); setTimeout(()=>bn.classList.remove("ok"),1200); }; try{ navigator.clipboard.writeText(v).then(done,done); }catch(_){ done(); } return; } const ck=e.target.closest("[data-fyk]"); if(ck){ fyPick(+ck.dataset.fyk); return; }
   const cc=e.target.closest("[data-fyc]"); if(cc&&fyCB){ fyCat=cc.dataset.fyc; const ok=j=>fyCat==="all"||fyCB.items[j].cat===fyCat;
     document.querySelectorAll("[data-fyc]").forEach(x=>x.classList.toggle("on",x===cc)); document.querySelectorAll("[data-fyk]").forEach(x=>x.classList.toggle("hide",!ok(+x.dataset.fyk)));
     if(!ok(fyCard)){ const f=fyCB.items.findIndex((c,j)=>ok(j)); if(f>=0) fyPick(f); } else fyCenter(); return; }
