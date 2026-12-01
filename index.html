@@ -404,7 +404,7 @@
     .fy-img{max-width:440px;margin-inline:auto}
     .mx th{min-width:26px;font-size:12px} .mx th small{font-size:10px}
     .mx td{width:26px;min-width:26px;height:28px;font-size:11px;border-radius:7px}
-    .mx .mxsp{display:none} .mx table{width:100%}
+    .mx table{min-width:100%}
     .mx td svg{width:15px;height:15px}
     .mx td.nm,.mx th.nm{font-size:13px}
   }
@@ -867,7 +867,7 @@ function render(){
   document.querySelectorAll("[data-viz]").forEach(el=>el.onclick=()=>{ VIZ=el.dataset.viz; try{localStorage.setItem("frm_viz",VIZ)}catch(e){} render(); });
   document.querySelectorAll("[data-tviz]").forEach(el=>el.onclick=()=>{ TVIZ=el.dataset.tviz; try{localStorage.setItem("frm_tviz",TVIZ)}catch(e){} render(); });
   { const x=$("mx"), tb=x&&x.querySelector("table"); if(tb){ const nm=tb.querySelector("td.nm,th.nm"), th=tb.querySelectorAll("thead th"), c=th[th.length-1];
-      if(nm&&c){ const pad=Math.max(0,x.clientWidth-nm.getBoundingClientRect().width-c.getBoundingClientRect().width-6); tb.querySelectorAll("tr").forEach((tr,i)=>{ const e=document.createElement(i===0?"th":"td"); e.className="mxsp"; e.setAttribute("aria-hidden","true"); if(i===0) e.innerHTML=`<div style="width:${pad}px"></div>`; tr.appendChild(e); }); } } }
+      if(nm&&c){ const fits=tb.scrollWidth<=x.clientWidth+2, pad=fits?0:Math.max(0,x.clientWidth-nm.getBoundingClientRect().width-c.getBoundingClientRect().width-6); const sl=x.parentNode.querySelector(".mxs"); if(sl) sl.style.display=fits?"none":""; tb.querySelectorAll("tr").forEach((tr,i)=>{ const e=document.createElement(i===0?"th":"td"); e.className="mxsp"; e.setAttribute("aria-hidden","true"); if(i===0) e.innerHTML=`<div style="width:${pad}px"></div>`; tr.appendChild(e); }); } } }
   { const x=$("mx"), r=$("mxr"); if(x&&r){ const rtl=getComputedStyle(x).direction==="rtl", max=()=>Math.max(1,x.scrollWidth-x.clientWidth);
       const sync=()=>{ r.value=Math.round(Math.abs(x.scrollLeft)/max()*1000); };
       r.oninput=()=>{ const v=r.value/1000*max(); x.scrollLeft=rtl?-v:v; };
