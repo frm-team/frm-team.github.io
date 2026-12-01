@@ -507,6 +507,18 @@
     h1{font-size:28px} h2{font-size:20px;margin-top:24px}
   }
   @media (max-width:360px){ header.hero .logo{width:62%} .seg button{font-size:12.5px} }
+  .mx td .mxl{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .mx td .mxl b{font-size:1em} .mx td .mxl small{font-size:.62em;font-weight:800;letter-spacing:.02em;margin-top:1px;opacity:.75}
+  .mx.mxloc td{width:30px;min-width:30px;height:30px}
+  .mx td .mxl svg.off{width:.95em;height:.95em;margin:0 auto}
+  .mx td .mxl small{color:#151A2D}
+  .mx td.dark .mxl small{color:#fff}
+  @media (max-width:699px){
+    .mx .nm{max-width:84px;min-width:84px;white-space:normal!important;line-height:1.2;font-size:11.5px!important;padding-inline-end:8px!important}
+    .mx td{width:30px;min-width:30px;height:32px;font-size:11px;border-radius:7px}
+    .mx td svg{width:13px;height:13px}
+    .mx tr.tot td{height:auto}
+  }
 </style>
 </head>
 <body>
@@ -749,12 +761,12 @@ function timeline(m,d,G){ const tm=L("times");
     <div class="ax"><span>${tm.M[1]}</span><span>${tm.E[1]}</span><span>${tm.N[1]}</span><span>${tm.M[1]}</span></div>
     <div class="cols">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="col"><h4><i style="background:${ty.color}"></i>${ty.label}</h4>${G.g[k].map(s=>{ const t2=type(s.days[d-1]); return `<p data-emp="${s.name}">${shortName(s.name)}${t2.sub?`<em>${t2.sub}</em>`:""}</p>`; }).join("")}</div>`; }).join("")}</div></div>`; }
 function matrix(m,d,t){ const n=dim(m), GS=Array.from({length:n},(_,i)=>dayGroups(m,i+1));
-  let h=`<div class="card mxc"><p class="hint">${L("swipe")}</p><div class="mx" id="mx"><table><thead><tr><th class="nm"></th>`;
+  let h=`<div class="card mxc"><p class="hint">${L("swipe")}</p><div class="mx ${m.staff.some(x=>x.days.some(c=>type(c).sub))?"mxloc":""}" id="mx"><table><thead><tr><th class="nm"></th>`;
   for(let i=1;i<=n;i++){ const dt=new Date(m.year,m.month-1,i); h+=`<th class="${i===t?"t":""} ${i===d?"s":""}" data-d="${i}"><small>${L("dowL")[dt.getDay()]}</small>${i}</th>`; }
   h+=`</tr></thead><tbody>`;
   m.staff.forEach(s=>{ h+=`<tr><td class="nm" data-emp="${s.name}">${shortName(s.name)}</td>`;
     s.days.forEach((c,i)=>{ const k=norm(c), ty=type(c);
-      h+=`<td class="${ty.dark?"dark":""} ${i+1===t?"t":""} ${i+1===d?"s":""}" style="background:${ty.color}">${ty.work?(ty.short||k):`<svg viewBox="0 0 24 24" ${k==="OFF"?'class="off"':""}>${iconOf(c)}</svg>`}</td>`; });
+      h+=`<td class="${ty.dark?"dark":""} ${i+1===t?"t":""} ${i+1===d?"s":""}" style="background:${ty.color}">${ty.work?(ty.sub?`<span class="mxl"><b>${ty.short||k}</b><small>${ty.sub}</small></span>`:(ty.short||k)):(k==="OFF"?`<span class="mxl"><svg viewBox="0 0 24 24" class="off">${iconOf(c)}</svg><small>Off</small></span>`:`<svg viewBox="0 0 24 24">${iconOf(c)}</svg>`)}</td>`; });
     h+=`</tr>`; });
   SHIFTS.forEach(k=>{ const ty=type(k); h+=`<tr class="tot"><td class="nm"><i style="background:${ty.color}"></i>${ty.label}</td>${GS.map(G=>`<td>${G.g[k].length}</td>`).join("")}</tr>`; });
   return h+`</tbody></table></div><div class="mxs"><span>1</span><input type="range" id="mxr" min="0" max="1000" value="0" aria-label="days"><span>${n}</span></div></div>`; }
