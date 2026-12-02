@@ -736,10 +736,11 @@ async function decrypt(pw){
 }
 async function unlock(pw,remember){
   try{ window.ROSTER=await decrypt(pw); }catch(err){ return false; }
+  window.__pw=pw;
   try{ remember?localStorage.setItem("frm_pw",pw):localStorage.removeItem("frm_pw"); }catch(e){}
   document.getElementById("lock").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
-  boot(); return true;
+  boot(); if(window.__admInit) window.__admInit(); return true;
 }
 document.getElementById("lockForm").addEventListener("submit", async ev=>{
   ev.preventDefault();
@@ -1411,5 +1412,133 @@ window.__rerender=()=>{ if(!$("keyModal").classList.contains("hidden")) drawKey(
 render();
 }
 </script>
+<style>
+#admFab{position:fixed;z-index:9000;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:12px 16px;border:0;border-radius:99px;background:#E2733A;color:#fff;font:700 14px Inter,"Noto Sans Arabic",sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer}
+#admFab svg{width:18px;height:18px}
+#adm{position:fixed;inset:0;z-index:9500;background:rgba(5,6,10,.6);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#adm[hidden]{display:none}
+.adm-p{width:min(760px,100%);max-height:92dvh;overflow:auto;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+@media (min-width:700px){ #adm{align-items:center} .adm-p{border-radius:22px} }
+.adm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.adm-h h2{margin:0;font-size:20px}.adm-h small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:2px}
+.adm-x{border:1.5px solid var(--line);background:transparent;color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer}
+.adm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.adm-row.one{grid-template-columns:1fr}
+.adm label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}
+.adm select,.adm input[type=password],.adm input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;box-sizing:border-box}
+.adm-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 12px}
+.adm-d{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);min-height:62px;text-align:center}
+.adm-d i{font-style:normal;font-size:10px;color:var(--muted)}.adm-d b{font-size:13px}
+.adm-d span{font:700 10px/1.2 ui-monospace,Menlo,monospace;direction:ltr;word-break:break-all}
+.adm-d.sel{border-color:#E2733A;box-shadow:0 0 0 3px rgba(226,115,58,.25)}
+.adm-d.chg{background:rgba(226,115,58,.14)}.adm-d.chg span{color:#E2733A}
+.adm-d.wk{opacity:.85}
+.adm-codes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.adm-c{all:unset;cursor:pointer;font:700 12.5px ui-monospace,Menlo,monospace;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);direction:ltr}
+.adm-c:active,.adm-c:hover{border-color:#E2733A;color:#E2733A}
+.adm-hint{font-size:12.5px;color:var(--muted);margin:4px 2px}
+.adm-chg{font-size:13px;line-height:1.7;background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0;max-height:160px;overflow:auto}
+.adm-chg:empty{display:none}
+.adm-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.adm-b{all:unset;cursor:pointer;text-align:center;padding:13px 18px;border-radius:14px;font-weight:800;font-size:15px;border:1.5px solid var(--line)}
+.adm-b.pri{background:#E2733A;color:#fff;border-color:#E2733A;flex:1}
+.adm-b[disabled]{opacity:.45;pointer-events:none}
+.adm-st{margin-top:10px;font-size:13.5px;font-weight:600;line-height:1.6}.adm-st.ok{color:#1F9D57}.adm-st.err{color:#E5484D}
+.adm-lnk{all:unset;cursor:pointer;color:var(--muted);font-size:12px;text-decoration:underline;margin-top:14px;display:inline-block}
+</style>
+<div id="adm" hidden class="adm"></div>
+<script>
+(function(){
+const OWNER="frm-team",REPO="frm-team.github.io",FILE="data.js",BR="main";
+const HO_CODES=["M","E","N","OFF","A/L","S/L","C/L","H/L","Edu/L","M/L","F/L","T/L","Youth Day"];
+const NF_CODES=["M-CBO","M-H.Office","E-CBO","E-H.Office","N-CBO","N-H.Office","OFF","A/L","S/L","C/L","H/L","Edu/L","M/L","F/L","T/L","Youth Day"];
+const AR=()=>document.documentElement.lang==="ar";
+const T=(a,e)=>AR()?a:e;
+const tok=()=>{ try{return localStorage.getItem("frm_gh_tok")||"";}catch(e){return "";} };
+let pend=[], sel=new Set(), st={r:0,m:0,s:0};
+const P=document.getElementById("adm");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const WD=[["أحد","Sun"],["إثنين","Mon"],["ثلاثاء","Tue"],["أربعاء","Wed"],["خميس","Thu"],["جمعة","Fri"],["سبت","Sat"]];
+function R(){ return (window.ROSTER&&window.ROSTER.rosters)||[]; }
+function fab(){ if(document.getElementById("admFab")) return; const b=document.createElement("button"); b.id="admFab"; b.type="button";
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span></span>';
+  b.onclick=()=>{ P.hidden=false; draw(); }; document.body.appendChild(b); lbl(); }
+function lbl(){ const b=document.getElementById("admFab"); if(b) b.querySelector("span").textContent=T("وضع الإدارة","Admin mode"); }
+window.__admInit=function(){ let q=false; try{ q=new URLSearchParams(location.search).has("admin"); }catch(e){} if(tok()||q) fab(); };
+function setup(){
+  P.innerHTML=`<div class="adm-p"><div class="adm-h"><div><h2>${T("تفعيل وضع الإدارة","Enable admin mode")}</h2><small>${T("مرة واحدة فقط على هذا الجهاز","One time only on this device")}</small></div><button class="adm-x" data-ax>✕</button></div>
+  <p class="adm-hint">${T("الصق مفتاح GitHub الخاص بك (Personal Access Token). يُحفظ على هذا الجهاز فقط ولا يُرفع إلى الموقع.","Paste your GitHub Personal Access Token. It is stored on this device only and is never uploaded to the site.")}</p>
+  <div class="adm-row one"><label>${T("المفتاح","Token")}<input id="aTok" type="password" autocomplete="off" placeholder="github_pat_..."></label></div>
+  <div class="adm-act"><button class="adm-b pri" id="aTokSave">${T("تحقق واحفظ","Verify and save")}</button></div><div class="adm-st" id="aSt"></div></div>`;
+  P.querySelector("#aTokSave").onclick=async()=>{ const v=P.querySelector("#aTok").value.trim(), s=P.querySelector("#aSt"); if(!v) return; s.className="adm-st"; s.textContent=T("جاري التحقق…","Checking…");
+    try{ const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`,{headers:{Authorization:"Bearer "+v,Accept:"application/vnd.github+json"}}); const j=await r.json();
+      if(!r.ok) throw new Error(j.message||r.status); if(!(j.permissions&&j.permissions.push)) throw new Error(T("المفتاح لا يملك صلاحية الكتابة على المستودع","Token has no write access to the repository"));
+      localStorage.setItem("frm_gh_tok",v); s.className="adm-st ok"; s.textContent=T("تم التفعيل ✓","Enabled ✓"); setTimeout(draw,600);
+    }catch(e){ s.className="adm-st err"; s.textContent=T("لم يتم التحقق: ","Verification failed: ")+e.message; } }; }
+function draw(){
+  if(!tok()) return setup();
+  const rs=R(); if(!rs.length){ P.innerHTML=""; return; }
+  st.r=Math.min(st.r,rs.length-1); const ro=rs[st.r]; st.m=Math.min(st.m,ro.months.length-1); const mo=ro.months[st.m]; st.s=Math.min(st.s,mo.staff.length-1); const sf=mo.staff[st.s];
+  const codes=ro.id==="nafr"?NF_CODES:HO_CODES; const nd=sf.days.length;
+  const first=new Date(mo.year,mo.month-1,1).getDay();
+  const mname=new Date(mo.year,mo.month-1,1).toLocaleDateString(AR()?"ar-OM":"en-GB",{month:"long",year:"numeric"});
+  const chgKey=d=>pend.some(p=>p.r===ro.id&&p.m===mo.key&&p.n===sf.name&&p.d===d);
+  P.innerHTML=`<div class="adm-p"><div class="adm-h"><div><h2>${T("محرر الجدول","Roster editor")}</h2><small>${T("التعديلات تُنشر للفريق بعد الحفظ","Changes go live for the team after saving")}</small></div><button class="adm-x" data-ax>✕</button></div>
+  <div class="adm-row"><label>${T("الجدول","Roster")}<select id="aR">${rs.map((x,i)=>`<option value="${i}" ${i===st.r?"selected":""}>${esc(x.id==="nafr"?"NAFR-CBO":x.name)}</option>`).join("")}</select></label>
+  <label>${T("الشهر","Month")}<select id="aM">${ro.months.map((x,i)=>`<option value="${i}" ${i===st.m?"selected":""}>${esc(new Date(x.year,x.month-1,1).toLocaleDateString(AR()?"ar-OM":"en-GB",{month:"long",year:"numeric"}))}</option>`).join("")}</select></label></div>
+  <div class="adm-row one"><label>${T("الموظف","Employee")}<select id="aS">${mo.staff.map((x,i)=>`<option value="${i}" ${i===st.s?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label></div>
+  <p class="adm-hint">${T("1) اختر يوماً أو أكثر.  2) اضغط الرمز الجديد.","1) Select one or more days.  2) Tap the new code.")}</p>
+  <div class="adm-days">${Array.from({length:nd},(_,i)=>{ const d=i+1, w=(first+i)%7; return `<button type="button" class="adm-d ${sel.has(d)?"sel":""} ${chgKey(d)?"chg":""}" data-ad="${d}"><i>${WD[w][AR()?0:1]}</i><b>${d}</b><span>${esc(sf.days[i]||"")}</span></button>`; }).join("")}</div>
+  <div class="adm-codes">${codes.map(c=>`<button type="button" class="adm-c" data-ac="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  <div class="adm-chg" id="aChg">${pend.map(p=>`<div dir="ltr" style="text-align:left">• ${esc(p.n)} · ${p.d}/${p.m.slice(5)}/${p.m.slice(0,4)} · ${esc(p.o)} → <b style="color:#E2733A">${esc(p.v)}</b></div>`).join("")}</div>
+  <div class="adm-act"><button class="adm-b pri" id="aSave" ${pend.length?"":"disabled"}>${T("حفظ ونشر","Save and publish")} ${pend.length?`(${pend.length})`:""}</button><button class="adm-b" id="aUndo" ${pend.length?"":"disabled"}>${T("تراجع عن الكل","Undo all")}</button></div>
+  <div class="adm-st" id="aSt"></div>
+  <button class="adm-lnk" id="aForget">${T("إزالة المفتاح من هذا الجهاز","Remove token from this device")}</button></div>`;
+  P.querySelector("#aR").onchange=e=>{ st={r:+e.target.value,m:0,s:0}; sel.clear(); draw(); };
+  P.querySelector("#aM").onchange=e=>{ st.m=+e.target.value; st.s=0; sel.clear(); draw(); };
+  P.querySelector("#aS").onchange=e=>{ st.s=+e.target.value; sel.clear(); draw(); };
+  P.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{ const d=+b.dataset.ad; sel.has(d)?sel.delete(d):sel.add(d); b.classList.toggle("sel"); });
+  P.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{ if(!sel.size){ const s=P.querySelector("#aSt"); s.className="adm-st err"; s.textContent=T("اختر يوماً أولاً","Select a day first"); return; }
+    const v=b.dataset.ac; [...sel].sort((a,b)=>a-b).forEach(d=>{ const old=sf.days[d-1]; if(old===v) return; const ex=pend.find(p=>p.r===ro.id&&p.m===mo.key&&p.n===sf.name&&p.d===d);
+      if(ex){ ex.v=v; if(ex.o===v) pend.splice(pend.indexOf(ex),1); } else pend.push({r:ro.id,m:mo.key,n:sf.name,d,o:old,v}); sf.days[d-1]=v; });
+    sel.clear(); if(window.__rerender) window.__rerender(); draw(); });
+  P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; if(window.__rerender) window.__rerender(); draw(); };
+  P.querySelector("#aForget").onclick=()=>{ if(!confirmBox()) return; try{localStorage.removeItem("frm_gh_tok")}catch(e){} P.hidden=true; const f=document.getElementById("admFab"); if(f) f.remove(); };
+  P.querySelector("#aSave").onclick=save;
+}
+function confirmBox(){ return true; }
+function find(obj,p){ const r=obj.rosters.find(x=>x.id===p.r); const m=r&&r.months.find(x=>x.key===p.m); return m&&m.staff.find(x=>x.name===p.n); }
+const u8b64=u=>{ let s=""; for(let i=0;i<u.length;i+=32768) s+=String.fromCharCode.apply(null,u.subarray(i,i+32768)); return btoa(s); };
+const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function save(){
+  const s=P.querySelector("#aSt"), btn=P.querySelector("#aSave"); btn.disabled=true; s.className="adm-st"; s.textContent=T("جاري التشفير والحفظ…","Encrypting and saving…");
+  try{
+    const pw=window.__pw; if(!pw) throw new Error(T("أعد فتح الصفحة وأدخل كلمة السر","Reload the page and enter the password"));
+    const e=window.ENC, base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+    const k0=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64u8(e.salt),iterations:e.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64u8(e.iv)},k0,b64u8(e.data));
+    const obj=JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    pend.forEach(p=>{ const sf=find(obj,p); if(!sf) throw new Error("not found: "+p.n); sf.days[p.d-1]=p.v; });
+    const gz=new Uint8Array(await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+    const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+    const k1=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt"]);
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k1,gz));
+    const ENC2={salt:u8b64(salt),iv:u8b64(iv),iter:310000,data:u8b64(ct)};
+    const file="window.ENC="+JSON.stringify(ENC2)+";\n";
+    const H={Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"};
+    const g=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BR}`,{headers:H,cache:"no-store"}); const gj=await g.json(); if(!g.ok) throw new Error(gj.message||g.status);
+    const msg="Roster update: "+[...new Set(pend.map(p=>p.n))].join(", ")+" ("+pend.length+" day"+(pend.length>1?"s":"")+")";
+    const put=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:msg,content:btoa(file),sha:gj.sha,branch:BR})});
+    const pj=await put.json(); if(!put.ok) throw new Error(pj.message||put.status);
+    window.ENC=ENC2; pend=[]; draw(); const s2=P.querySelector("#aSt"); s2.className="adm-st ok";
+    s2.textContent=T("تم الحفظ والنشر ✓ سيظهر التحديث للفريق خلال دقيقة إلى دقيقتين.","Saved and published ✓ The team will see it within 1 to 2 minutes.");
+  }catch(err){ s.className="adm-st err"; s.textContent=T("لم يتم الحفظ: ","Not saved: ")+err.message; btn.disabled=false; }
+}
+P.addEventListener("click",e=>{ if(e.target===P||e.target.closest("[data-ax]")) P.hidden=true; });
+document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(()=>{ lbl(); if(!P.hidden) draw(); },0); });
+if(window.ROSTER) window.__admInit();
+})();
+</script>
+
 </body>
 </html>
