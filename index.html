@@ -608,6 +608,27 @@
   .mcc-d>div{display:flex;flex-direction:column;gap:3px;padding-top:10px}.mcc-d small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.02em}.mcc-d span{font-size:13.5px;line-height:1.6}
   .mcc-d .why{background:rgba(226,115,58,.10);border-radius:10px;padding:10px 12px;margin-top:8px}.mcc-d .why small{color:#E2733A}
   @media (max-width:420px){ .mcc-kp b{font-size:17px} .mcc-kp span{font-size:10px} .mcc-b{font-size:10px;padding:4px 7px} }
+  .xban{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:190px;margin:0 0 18px;padding:26px 30px;border-radius:18px;overflow:hidden;border:1.5px solid rgba(226,115,58,.55);background:linear-gradient(120deg,rgba(226,115,58,.26),var(--bg) 62%);color:var(--ink);transition:transform .2s,box-shadow .2s}
+  .xban:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .xban-t{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;min-width:0}
+  .xban-t .x1{font:700 11px ui-monospace,Menlo,monospace;color:#E2733A;letter-spacing:.06em}
+  .xban-t .x2{font-size:23px;font-weight:700}.xban-t .x3{font-size:13.5px;color:var(--muted)}
+  .xban-t .x4{margin-top:10px;background:#E2733A;color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:99px}
+  .xban-f{position:relative;flex:none;width:250px;height:140px}.xban-f i{position:absolute;width:150px;aspect-ratio:52/33;border-radius:9px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .fo-hc small.lbl,.xban-t .x1{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;font:inherit!important;letter-spacing:0!important;margin-bottom:4px}
+  .lbl .lc,.xban-t .x1 .lc{direction:ltr;unicode-bidi:isolate;font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#E2733A;background:rgba(226,115,58,.12);border:1px solid rgba(226,115,58,.35);padding:4px 7px;border-radius:6px}
+  .lbl .lt,.xban-t .x1 .lt{font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--muted)}
+  .mcc-b.bH{background:#D93A3A!important;color:#fff!important}
+  .mcc-b.bM{background:rgba(234,179,8,.18)!important;color:#C99400!important;border:1px solid rgba(234,179,8,.45)}
+  .mcc-b.bL{background:rgba(34,160,90,.16)!important;color:#1F9D57!important;border:1px solid rgba(34,160,90,.4)}
+  [data-theme="dark"] .mcc-b.bM{color:#F2C94C!important}[data-theme="dark"] .mcc-b.bL{color:#4ADE80!important}
+  .mcc-kp.kH b{color:#E5484D!important}.mcc-kp.kM b{color:#E5B30B!important}.mcc-kp.kL b{color:#22A55B!important}
+  .mcc-r.rH{border-color:rgba(217,58,58,.55)!important;border-inline-start:4px solid #D93A3A!important;background:linear-gradient(90deg,rgba(217,58,58,.10),rgba(217,58,58,.03))!important}
+  .mcc-r.rH .mcc-code{background:#D93A3A!important;color:#fff!important}
+  .mcc-r.rM{border-inline-start:4px solid #E5B30B!important}
+  .mcc-r.rL{border-inline-start:4px solid #22A55B}
+  .mcc-d .why{background:rgba(217,58,58,.10)!important}.mcc-d .why small{color:#E5484D!important}
+  .mcc-kp.kH.on{border-color:#D93A3A}.mcc-kp.kM.on{border-color:#E5B30B}.mcc-kp.kL.on{border-color:#22A55B}
   .ft-wrap{overflow:auto!important;max-height:min(74vh,760px);-webkit-overflow-scrolling:touch;overscroll-behavior:auto}
   .ft thead th{position:sticky;top:0;z-index:2;background-color:var(--card);background-image:linear-gradient(rgba(226,115,58,.12),rgba(226,115,58,.12));box-shadow:inset 0 -1.5px 0 rgba(226,115,58,.55)}
   .fo .ft thead th{background:var(--th);box-shadow:inset 0 -1.5px 0 var(--a2,#E2733A)}
@@ -1287,7 +1308,8 @@ function foRender(SECS,sec){
   const nav=NAV.map(([g,its])=>{ const v=its.filter(([id])=>has(id)); return v.length?`<div class="fo-g">${ft(g)}</div>`+v.map(([id,ic,t])=>`<button type="button" class="fo-it ${(sec?sec.id:"")===id?"on":""}" data-fy="${id}"><span>${fi(ic)}</span>${esc(t||ttl(id))}</button>`).join(""):""; }).join("");
   let main;
   if(!sec){ const items=[["cards","card","ref"],["bins","hash","ref"],["fees","receipt","ref"],["mcc","mcc","ref"],["online","online","cg"],["apple","wallet","cg"],["samsung","wallet2","cg"],["subs","repeat","cg"],["claims","claim","pr"],["dos","head","gl"]].filter(([id])=>has(id));
-    main=`<div class="fo-doc"><div class="fo-dh"><div><div class="fo-ref">FRM</div><h1>${L("forYou")}</h1><div class="fo-en">${esc(L("fySub"))}</div></div></div><div class="fo-dc"><div class="fo-home">${items.map(([id,ic,ty])=>{ const s=SECS.find(x=>x.id===id); return `<button type="button" class="fo-hc" data-fy="${id}"><span class="ic">${fi(ic)}</span><span class="tx"><small>${FO_REF[id]} · ${ft(ty)}</small><b>${esc(ttl(id))}</b><em>${esc(id==="cards"?tx(s.sub):tx(s.sub))}</em></span></button>`; }).join("")}</div></div>${foFoot("FRM")}</div>`; }
+    main=`<div class="fo-doc"><div class="fo-dh"><div><div class="fo-ref">FRM</div><h1>${L("forYou")}</h1><div class="fo-en">${esc(L("fySub"))}</div></div></div><div class="fo-dc">${(()=>{ const hs=SECS.find(x=>x.id==="cards"&&x.hero); if(!hs) return ""; const cb=(hs.blocks||[]).find(x=>x.type==="cards"); const fan=cb?[[6,-14,0,26],[1,-4,40,12],[0,6,80,0]].map(([k,r,l,t])=>`<i style="${spr(cb,k)};transform:rotate(${r}deg);left:${l}px;top:${t}px"></i>`).join(""):"";
+      return `<button type="button" class="xban" data-fy="cards"><div class="xban-t"><div class="x1"><span class="lc">${FO_REF.cards}</span><span class="lt">${ft("ref")}</span></div><div class="x2">${esc(ft("cards"))}</div><div class="x3">${esc(tx(hs.sub))}</div><div class="x4">${L("viewCards")} ${LANG==="ar"?"‹":"›"}</div></div><div class="xban-f">${fan}</div></button>`; })()}<div class="fo-home">${items.filter(([id])=>id!=="cards").map(([id,ic,ty])=>{ const s=SECS.find(x=>x.id===id); return `<button type="button" class="fo-hc" data-fy="${id}"><span class="ic">${fi(ic)}</span><span class="tx"><small class="lbl"><span class="lc">${FO_REF[id]}</span><span class="lt">${ft(ty)}</span></small><b>${esc(ttl(id))}</b><em>${esc(id==="cards"?tx(s.sub):tx(s.sub))}</em></span></button>`; }).join("")}</div></div>${foFoot("FRM")}</div>`; }
   else if(sec.id==="cards") main=`<div class="fo-doc fo-cd">${foCards(sec)}</div>`;
   else { const ty={bins:"ref",fees:"ref",mcc:"ref",online:"cg",apple:"cg",samsung:"cg",subs:"cg",claims:"pr",dos:"gl"}[sec.id]||"gl", R=FO_REF[sec.id]||"FRM";
     const body=(sec.id==="apple"||sec.id==="samsung"||sec.id==="subs")?foWallet(sec):sec.id==="fees"?foFees(sec):sec.id==="online"?foOnline(sec):sec.id==="claims"?foClaims(sec):sec.id==="dos"?foDos(sec):sec.id==="bins"?foBins(sec):(sec.blocks||[]).map(fyBlock).join("");
@@ -1297,14 +1319,14 @@ function foRender(SECS,sec){
    <div class="fo-body"><nav class="fo-nav">${nav}<p class="fo-lock">🔒 ${L("fyLock")}</p></nav><div class="fo-main">${main}</div></div></div>`; }
 function foFoot(R){ return `<div class="fo-ftr"><span>${ft("bank")} · ${ft("unit")}</span><span>${R} · ${ft("ver")}</span><span>${ft("conf")}</span></div>`; }
 function mccBlk(b){ const ar=LANG==="ar", rows=b.rows||[], c={H:0,M:0,L:0}; rows.forEach(r=>c[r[3]]++);
-  const RL={H:["عالية الخطورة","High risk"],M:["متوسطة","Medium"],L:["منخفضة","Low"]}, rl=k=>RL[k][ar?0:1];
+  const RL={H:["عالية الخطورة","High risk"],M:["متوسطة الخطورة","Medium risk"],L:["منخفضة الخطورة","Low risk"]}, rl=k=>RL[k][ar?0:1];
   const lab=(a,e)=>ar?a:e;
   return `<div class="mcc">`+
    `<div class="mcc-k">${[["all",rows.length,lab("كل الرموز","All codes")],["H",c.H,rl("H")],["M",c.M,lab("متوسطة الخطورة","Medium risk")],["L",c.L,lab("منخفضة الخطورة","Low risk")]].map(k=>`<button type="button" class="mcc-kp k${k[0]} ${k[0]==="all"?"on":""}" data-mcf="${k[0]}"><b>${k[1]}</b><span>${k[2]}</span></button>`).join("")}</div>`+
    `<label class="mcc-s"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><input id="mccQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="${lab("ابحث برمز MCC أو اسم النشاط، مثل 4829 أو كازينو","Search by MCC or business, e.g. 4829 or casino")}"></label>`+
    `<p class="mcc-c" id="mccC"></p><p class="mcc-tip">${lab("اضغط على أي رمز لعرض الفئة والغرض وسبب الخطورة.","Tap any code to see its category, purpose and risk reason.")}</p>`+
    `<div class="mcc-l">${rows.map(r=>{ const ct=b.cats[r[5]]||["",""], nt=b.notes[r[8]]||["",""];
-     return `<details class="mcc-r r${r[3]}" data-mr="${r[3]}" data-mq="${esc(fyN(r[0]+" "+r[1]+" "+r[2]+" "+ct[0]+" "+ct[1]))}"><summary><span class="mcc-code">${esc(r[0])}</span><span class="mcc-n"><b>${esc(ar?r[2]:r[1])}</b><small>${esc(ar?r[1]:r[2])}</small></span><span class="mcc-b b${r[3]}">${r[3]==="H"?"⚠ ":""}${rl(r[3])}</span></summary>`+
+     return `<details class="mcc-r r${r[3]}" data-mr="${r[3]}" data-mq="${esc(fyN(r[0]+" "+r[1]+" "+r[2]+" "+ct[0]+" "+ct[1]))}"><summary><span class="mcc-code">${esc(r[0])}</span><span class="mcc-n"><b>${esc(ar?r[2]:r[1])}</b><small>${esc(ar?r[1]:r[2])}</small></span><span class="mcc-b b${r[3]}">${r[3]==="H"?"⚠ ":r[3]==="M"?"● ":"✓ "}${rl(r[3])}</span></summary>`+
        `<div class="mcc-d"><div><small>${lab("الفئة","Category")}</small><span>${esc(ar?ct[1]:ct[0])}</span></div><div><small>${lab("الغرض","Purpose")}</small><span>${esc(ar?r[7]:r[6])}</span></div>`+
        `<div class="${r[3]==="H"?"why":""}"><small>${r[3]==="H"?lab("لماذا يُعد خطيراً؟","Why is it high risk?"):lab("ملاحظات","Notes")}</small><span>${esc(ar?nt[1]:nt[0])}</span></div>`+
        `<div><small>${lab("المصدر","Source")}</small><span>${r[4]==="V"?lab("موثّق (Visa / ISO 18245)","Verified (Visa / ISO 18245)"):lab("من ملف التجار (VRM)","From the VRM merchants file")}</span></div></div></details>`; }).join("")}</div>`+
