@@ -483,6 +483,20 @@
   .fo-strip{flex:1;display:flex;gap:10px;overflow-x:auto;padding:8px 4px;scrollbar-width:none}.fo-strip::-webkit-scrollbar{display:none}
   .fo-th{flex:none;width:104px;padding:0;border:0;background:none;cursor:pointer;opacity:.72;filter:saturate(.75);transition:opacity .2s,transform .2s}.fo-th i{display:block;aspect-ratio:52/33;border-radius:9px}
   .fo-th:hover{opacity:.85}.fo-th.on{opacity:1;filter:none;transform:scale(1.12)}.fo-th.on i{box-shadow:0 0 0 2px var(--a)}
+  .wsh-hint{font-size:12.5px;color:var(--muted);margin:2px 2px 10px}
+  .wsh{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .wsh-c{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .wsh-ph{all:unset;cursor:zoom-in;position:relative;display:block;width:100%;aspect-ratio:244/528;border-radius:24px;border:6px solid #121214;background:#000;overflow:hidden;box-shadow:0 0 0 1px rgba(128,128,128,.35),0 10px 22px rgba(0,0,0,.18);box-sizing:border-box;transition:transform .2s}
+  .wsh-ph:hover{transform:translateY(-3px)}
+  .wsh-ph i,.wsh-big i{position:absolute;inset:0}
+  .wsh-c figcaption{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5;font-weight:600}
+  .wsh-n{flex:none;width:24px;height:24px;border-radius:50%;background:#E2733A;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .wsh-zoom{position:fixed;inset:0;z-index:9999;background:rgba(5,6,10,.86);display:grid;place-items:center;cursor:zoom-out;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .wsh-big{position:relative;height:min(88vh,760px);aspect-ratio:244/528;max-width:92vw;border-radius:34px;border:8px solid #121214;overflow:hidden;background:#000;box-shadow:0 0 0 1px #444}
+  .wsh-x{position:fixed;top:14px;inset-inline-end:18px;color:#fff;font-size:34px;line-height:1}
+  @media (min-width:700px){ .wsh{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(var(--t),minmax(0,1fr));overflow:visible;gap:22px 18px} .wsh-c{max-width:240px;width:100%;justify-self:center} }
+  @media (min-width:1100px){ .wsh{grid-template-columns:repeat(var(--n),minmax(0,200px));justify-content:start} }
+  .wh-d{display:none} @media (min-width:700px){ .wh-m{display:none} .wh-d{display:inline} }
   @media print{ body.fo-printing *{visibility:hidden} body.fo-printing .fo-doc, body.fo-printing .fo-doc *{visibility:visible} body.fo-printing .fo-doc{position:fixed;inset:0;border:0;box-shadow:none} body.fo-printing .fo-ac{display:none} }
   @media (min-width:700px) and (max-width:1099px){
     .wrap{max-width:760px;padding-left:28px;padding-right:28px}
@@ -1093,11 +1107,22 @@ let fyPage=null, fyTab=0, fyCard=0, fyCat="all", fyCB=null, fyT=0;
 const spr=(b,i)=>`background-image:url('cards2.jpg');background-size:${b.cols*100}% ${b.rows*100}%;background-position:${(i%b.cols)*100/(b.cols-1)}% ${Math.floor(i/b.cols)*100/(b.rows-1)}%`;
 const tx = o => o==null ? "" : (typeof o==="string" ? o : (o[LANG]||o.en||""));
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wPos=(sh,k)=>`background-size:${sh.cols*100}% ${sh.rows*100}%;background-position:${(k%sh.cols)*100/(sh.cols-1)}% ${Math.floor(k/sh.cols)*100/(sh.rows-1)}%`;
+function wImg(sh){ const src=String(sh.src||""); if(!src.startsWith("asset:")) return {c:"",st:`background-image:url('${src}');`};
+  const n=src.slice(6).replace(/[^a-z0-9_-]/gi,""), A=((window.ROSTER&&window.ROSTER.foryou)||{}).assets||{};
+  if(!document.getElementById("as-"+n)&&A[n]){ const t=document.createElement("style"); t.id="as-"+n; t.textContent=`.as-${n}{background-image:url("${A[n]}")}`; document.head.appendChild(t); }
+  return {c:"as-"+n,st:""}; }
+function wShots(b){ const sh=b.shots, L=b[LANG]||b.en||[], im=wImg(sh);
+  return `<p class="wsh-hint"><span class="wh-m">${LANG==="ar"?"اسحب لرؤية باقي الخطوات، واضغط على الصورة لتكبيرها":"Swipe to see all steps. Tap a screen to enlarge it"}</span><span class="wh-d">${LANG==="ar"?"اضغط على أي شاشة لتكبيرها":"Click any screen to enlarge it"}</span></p><div class="wsh" style="--n:${L.length};--t:${L.length===4?4:3}">${L.map((x,i)=>`<figure class="wsh-c"><button type="button" class="wsh-ph" data-wz="${esc(im.st+wPos(sh,sh.i[i]))}" data-wc="${im.c}" aria-label="${i+1}"><i class="${im.c}" style="${im.st}${wPos(sh,sh.i[i])}"></i></button><figcaption><span class="wsh-n">${i+1}</span><span>${esc(x)}</span></figcaption></figure>`).join("")}</div>`; }
+document.addEventListener("click",e=>{ const z=e.target.closest(".wsh-zoom"); if(z){ z.remove(); return; } const p=e.target.closest(".wsh-ph"); if(!p) return;
+  const o=document.createElement("div"); o.className="wsh-zoom"; o.innerHTML=`<div class="wsh-big"><i class="${p.dataset.wc||""}" style="${p.dataset.wz}"></i></div><span class="wsh-x">×</span>`; document.body.appendChild(o); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const z=document.querySelector(".wsh-zoom"); if(z) z.remove(); } });
 function fyBlock(b){
   const t=b.title?`<h3>${esc(tx(b.title))}</h3>`:"";
   if(b.type==="p") return `<p class="fy-p">${esc(tx(b))}</p>`;
   if(b.type==="path") return `<div class="fy-path"><small>${esc(tx(b.label||{}))}</small><div>${(b.parts||[]).map(x=>`<span>${esc(typeof x==="string"?x:tx(x))}</span>`).join(`<i>›</i>`)}</div></div>`;
   if(b.type==="notes") return `<div class="fy-notes"><b>${esc(tx(b.title||{}))}</b>${(b.items||[]).map(x=>`<p>${esc(tx(x))}</p>`).join("")}</div>`;
+  if(b.type==="steps"&&b.shots) return `<div class="fy-card">${t}${wShots(b)}</div>`;
   if(b.type==="steps") return `<div class="fy-card">${t}${(b[LANG]||b.en||[]).map((x,i)=>`<div class="fy-st"><span class="fy-n">${i+1}</span><span>${esc(x)}</span></div>`).join("")}</div>`;
   if(b.type==="box") return `<div class="fy-card">${t}<div>${esc(tx(b))}</div>${b.tag?`<span class="fy-tag">${esc(b.tag)}</span>`:""}${b.after?`<div>${esc(tx(b.after))}</div>`:""}</div>`;
   if(b.type==="note") return `<div class="fy-note"><b>⚠️ ${esc(tx(b.title))}</b><p>${esc(tx(b))}</p></div>`;
@@ -1175,7 +1200,7 @@ function foFees(sec){ const B=sec.blocks||[], tb=B.find(b=>b.type==="tabs"); let
 function foWallet(sec){ const B=sec.blocks||[], tb=B.find(b=>b.type==="tabs"), nt=B.find(b=>b.type==="notes"); let h="";
   if(tb){ const ti=Math.min(fyTab,tb.tabs.length-1), T=tb.tabs[ti];
     h+=`<div class="fo-tabs">${tb.tabs.map((t,i)=>`<button type="button" class="${i===ti?"on":""}" data-fyt="${i}">${i+1}. ${esc(tx(t.title))}</button>`).join("")}</div>`;
-    (T.blocks||[]).forEach(b=>{ if(b.type==="steps"){ h+=foSec(1,esc(tx(b.title)))+`<table class="fo-tb"><tr><th style="width:80px">${ft("step")}</th><th>${LANG==="ar"?"الإجراء":"Action"}</th></tr>${(b[LANG]||b.en).map((x,i)=>`<tr><td class="n">1.${i+1}</td><td><b>${esc(x)}</b></td></tr>`).join("")}</table>`; }
+    (T.blocks||[]).forEach(b=>{ if(b.type==="steps"&&b.shots){ h+=foSec(1,esc(tx(b.title)))+wShots(b); } else if(b.type==="steps"){ h+=foSec(1,esc(tx(b.title)))+`<table class="fo-tb"><tr><th style="width:80px">${ft("step")}</th><th>${LANG==="ar"?"الإجراء":"Action"}</th></tr>${(b[LANG]||b.en).map((x,i)=>`<tr><td class="n">1.${i+1}</td><td><b>${esc(x)}</b></td></tr>`).join("")}</table>`; }
       else if(b.type==="path"){ h+=`<div style="margin-top:20px">${foSec(2,esc(tx(b.label)))}</div>${fyBlock(b)}`; } }); }
   if(nt) h+=`<div style="margin-top:22px">${foSec(tb&&tb.tabs[Math.min(fyTab,tb.tabs.length-1)].blocks.some(b=>b.type==="path")?3:2,esc(tx(nt.title)))}</div><div class="fo-cl"><span>${fi("alert")}</span><div>${nt.items.map(x=>`<p style="margin:0 0 6px">${esc(tx(x))}</p>`).join("")}</div></div>`;
   return h; }
