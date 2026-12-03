@@ -1223,9 +1223,9 @@ const FY_CARDS=[
  {"name": "Corporate Prepaid", "cat": "corp", "sub": {"en": "Wholesale Banking · Corporate", "ar": "الخدمات المصرفية التجارية · شركات"}, "rows": [{"en": ["Minimum salary", "None"], "ar": ["أقل راتب", "لا يوجد"]}, {"en": ["Annual fee", "OMR 0"], "ar": ["الرسوم السنوية", "0 ريال"]}, {"en": ["Interest rate", "Zero"], "ar": ["الفائدة", "صفر"]}], "notes": [], "kf": 3},
  ];
 const FY_PUBLIC=[Object.assign({"id":"cards","hero":true,"icon":"card","color":"#E2733A","title":{"en":"Sohar International Cards","ar":"بطاقات صحار الدولي"},"sub":{"en":"27 cards: benefits, fees and eligibility","ar":"27 بطاقة: المزايا والرسوم والشروط"}},{blocks:[Object.assign({"type":"cards","sprite":"cards2.jpg","cols":3,"rows":9,"cats":[{"id":"all","en":"All","ar":"الكل"},{"id":"credit","en":"Credit","ar":"ائتمان"},{"id":"debit","en":"Debit","ar":"خصم"},{"id":"prepaid","en":"Prepaid","ar":"مسبقة الدفع"},{"id":"islamic","en":"Islamic","ar":"الإسلامي"},{"id":"corp","en":"Corporate","ar":"شركات"}],"foot":{"en":"Figures are taken from the banks' websites and may change. Customer service: 24730000","ar":"الأرقام من صفحات البنك وقد تتغير. خدمة العملاء: 24730000"}},{items:FY_CARDS})]})];
-const FYG_DEF=[["know","معلومات","Knowledge",["cards","fees"],'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/>'],
- ["vrm","رموز VRM","VRM Codes",["auth","pos","eci","vaa","mcc"],'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 10.5h6M9 14h4"/>'],
+const FYG_DEF=[["vrm","رموز VRM","VRM Codes",["auth","pos","eci","vaa","mcc"],'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 10.5h6M9 14h4"/>'],
  ["steps","خطوات","Steps",["online","apple","samsung","subs","claims"],'<circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.4 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.6"/>'],
+ ["know","معلومات","Knowledge",["cards","fees"],'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/>'],
  ["guide","دليل إرشادي","Guideline",["dos"],'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/>']];
 let FYG=null;
 const fygOf=id=>{ const g=FYG_DEF.find(x=>x[3].includes(id)); return g?g[0]:null; };
