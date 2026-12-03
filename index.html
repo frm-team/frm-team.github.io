@@ -1563,8 +1563,8 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[
 function draw(){ const T=document.getElementById("tkT"), lb=document.getElementById("tkL"); if(!T) return;
   const ar=document.documentElement.lang==="ar"; lb.textContent=ar?"مرحباً بكم":"Welcome";
   let list=M[ar?"ar":"en"].map(m=>`<span class="tk-m" dir="${ar?"rtl":"ltr"}"><span class="tk-c">${esc(m[0])}</span><span>${esc(m[1])}</span></span>`);
-  if(!ar) list=list.reverse();
-  const one=list.join(""); T.innerHTML=one+one; T.classList.toggle("r",!ar);
+  if(ar) list=list.reverse();
+  const one=list.join(""); T.innerHTML=one+one; T.classList.toggle("r",ar);
   (function fit(){ const w=T.scrollWidth/2; if(!w){ return setTimeout(fit,300); } T.style.setProperty("--d",Math.max(30,w/55)+"s"); T.style.animation="none"; void T.offsetWidth; T.style.animation=""; })(); }
 const tk=document.getElementById("tk"); if(tk) tk.addEventListener("click",()=>tk.classList.toggle("p"));
 document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(draw,0); });
