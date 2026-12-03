@@ -641,6 +641,21 @@
   .fo-en.tg{font:700 13px ui-monospace,Menlo,monospace;color:#E2733A;letter-spacing:.03em;direction:ltr;unicode-bidi:isolate}
   .fo-tg{display:block;font-style:normal;font:600 10.5px ui-monospace,Menlo,monospace;color:#E2733A;opacity:.85;margin-top:2px;direction:ltr;unicode-bidi:isolate}
   .fo-itx{font-style:normal;display:flex;flex-direction:column;align-items:flex-start}
+  .tk{display:flex;align-items:stretch;height:46px;margin:14px 0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;direction:ltr}
+  [dir=rtl] .tk{flex-direction:row-reverse}
+  .tk-l{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:linear-gradient(135deg,#E2733A,#C95F2A);color:#fff;font-weight:800;font-size:13.5px;position:relative;z-index:2;box-shadow:0 0 18px rgba(0,0,0,.3)}
+  [dir=rtl] .tk-l{direction:rtl}
+  .tk-i{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center}.tk-i svg{width:17px;height:17px}
+  .tk-w{flex:1;overflow:hidden;position:relative;display:flex;align-items:center;cursor:default}
+  .tk-t{display:inline-flex;white-space:nowrap;will-change:transform;animation:tkL var(--d,120s) linear infinite}
+  .tk-t.r{animation-name:tkR}
+  .tk-w:hover .tk-t,.tk.p .tk-t{animation-play-state:paused}
+  @keyframes tkL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes tkR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .tk-m{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);padding:0 22px;border-inline-end:1px solid var(--line)}
+  .tk-c{font-size:11.5px;font-weight:800;color:#E2733A;border:1px solid rgba(226,115,58,.5);background:rgba(226,115,58,.1);border-radius:6px;padding:3px 8px}
+  @media (prefers-reduced-motion:reduce){ .tk-t{animation-duration:400s} }
+  @media (min-width:1100px){ .tk{grid-column:1;grid-row:2;margin:18px 0 0} .controls{grid-row:3!important} .wrap>footer{grid-row:4!important} main#view{grid-row:1 / span 5!important} }
   .ft-wrap{overflow:auto!important;max-height:min(74vh,760px);-webkit-overflow-scrolling:touch;overscroll-behavior:auto}
   .ft thead th{position:sticky;top:0;z-index:2;background-color:var(--card);background-image:linear-gradient(rgba(226,115,58,.12),rgba(226,115,58,.12));box-shadow:inset 0 -1.5px 0 rgba(226,115,58,.55)}
   .fo .ft thead th{background:var(--th);box-shadow:inset 0 -1.5px 0 var(--a2,#E2733A)}
@@ -686,6 +701,7 @@
     </form>
   </div>
   <div id="app" class="hidden">
+  <div class="tk" id="tk" aria-label="Announcements"><div class="tk-l"><span class="tk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.7c0 4.7-3.2 8.4-7.5 9.7-4.3-1.3-7.5-5-7.5-9.7V5.8z"/><path d="M8.6 12.2l2.3 2.3 4.6-4.8"/></svg></span><b id="tkL"></b></div><div class="tk-w"><div class="tk-t" id="tkT"></div></div></div>
   <div class="controls">
     <div class="row"><label data-t="roster">Roster</label><div class="seg" id="seg"></div></div>
     <div class="row"><label for="emp" data-t="employee">Employee</label>
@@ -1540,5 +1556,20 @@ if(window.ROSTER) window.__admInit();
 })();
 </script>
 
+<script>
+(function(){
+const M={"ar": [["رسالتنا", "ندعم الخط الأول (العمليات البنكية) في حماية عملائنا والبنك، من خلال اكتشاف الاحتيال ومنعه والتعامل معه بسرعة ودقة ونزاهة."], ["حماية العملاء", "صون أموال العملاء وبياناتهم وثقتهم."], ["منع الاحتيال", "الكشف الاستباقي عن العمليات الاحتيالية وإيقافها."], ["الحد من المخاطر", "تقليل الخسائر المالية والسمعية للبنك."], ["التعاون", "العمل مع الفرق الداخلية والبنوك المحلية والدولية لتعزيز الحماية."], ["آداب الهاتف", "التأكد من توفر جميع البيانات والمستندات قبل إجراء المكالمة."], ["آداب الهاتف", "التحية المهنية والتعريف بالاسم والقسم بشكل واضح."], ["آداب الهاتف", "التحدث بوضوح باستخدام لغة مهنية وتجنب العبارات العامية أو غير الدقيقة."], ["آداب الهاتف", "الحفاظ على نبرة إيجابية ومحترمة طوال المكالمة."], ["آداب الهاتف", "الاستماع باهتمام دون مقاطعة مع تدوين الملاحظات عند الحاجة."], ["آداب الهاتف", "الإجابة على الاستفسارات بوضوح، وتأكيد التفاصيل، وتقديم الحلول أو الخطوات التالية."], ["آداب الهاتف", "جعل المكالمة مركزة ومباشرة وتجنب الإطالة غير الضرورية."], ["آداب الهاتف", "الحفاظ على سرية المعلومات البنكية أو الحساسة أثناء المكالمة وبعدها."], ["آداب الهاتف", "تلخيص النقاط الأساسية، وإبداء الشكر، وإنهاء المكالمة باحترافية وأدب."]], "en": [["Our Mission", "We are the second line of defence, supporting the first line (business operations) in protecting our customers and the bank by detecting, preventing, and responding to fraud with speed, accuracy, and integrity."], ["Customer Protection", "Safeguarding customers' funds, data, and trust."], ["Fraud Prevention", "Proactively identifying and blocking fraudulent transactions."], ["Risk Mitigation", "Minimising financial and reputational losses for the bank."], ["Collaboration", "Working with internal teams and external banks to strengthen defences."], ["Phone etiquette", "Availability of all required data and documents before making a call."], ["Phone etiquette", "A professional greeting and clear introduction of name and department."], ["Phone etiquette", "Clear speech, use of professional language, and avoidance of slang or ambiguous terms."], ["Phone etiquette", "Maintaining a positive and respectful tone throughout the conversation."], ["Phone etiquette", "Active listening without interruption and documenting notes when necessary."], ["Phone etiquette", "Addressing inquiries with clarity, confirming details, and providing solutions or next steps."], ["Phone etiquette", "Keeping the conversation focused and concise, avoiding unnecessary prolongation."], ["Phone etiquette", "Safeguarding banking or sensitive information during and after the call."], ["Phone etiquette", "Summarizing key points, expressing appreciation, and closing the call politely."]]};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function draw(){ const T=document.getElementById("tkT"), lb=document.getElementById("tkL"); if(!T) return;
+  const ar=document.documentElement.lang==="ar"; lb.textContent=ar?"مرحباً بكم":"Welcome";
+  let list=M[ar?"ar":"en"].map(m=>`<span class="tk-m" dir="${ar?"rtl":"ltr"}"><span class="tk-c">${esc(m[0])}</span><span>${esc(m[1])}</span></span>`);
+  if(!ar) list=list.reverse();
+  const one=list.join(""); T.innerHTML=one+one; T.classList.toggle("r",!ar);
+  (function fit(){ const w=T.scrollWidth/2; if(!w){ return setTimeout(fit,300); } T.style.setProperty("--d",Math.max(30,w/55)+"s"); T.style.animation="none"; void T.offsetWidth; T.style.animation=""; })(); }
+const tk=document.getElementById("tk"); if(tk) tk.addEventListener("click",()=>tk.classList.toggle("p"));
+document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(draw,0); });
+draw();
+})();
+</script>
 </body>
 </html>
