@@ -655,7 +655,7 @@
   .tk-m{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);padding:0 22px;border-inline-end:1px solid var(--line)}
   .tk-c{font-size:11.5px;font-weight:800;color:#E2733A;border:1px solid rgba(226,115,58,.5);background:rgba(226,115,58,.1);border-radius:6px;padding:3px 8px}
   @media (prefers-reduced-motion:reduce){ .tk-t{animation-duration:400s} }
-  @media (min-width:1100px){ .tk{grid-column:1;grid-row:2;margin:18px 0 0} .controls{grid-row:3!important} .wrap>footer{grid-row:4!important} main#view{grid-row:1 / span 5!important} }
+  @media (min-width:1100px){ .tk{grid-column:2;grid-row:1;align-self:start;margin:4px 0 0;min-width:0;position:relative;z-index:3} main#view{padding-top:56px!important} }
   .ft-wrap{overflow:auto!important;max-height:min(74vh,760px);-webkit-overflow-scrolling:touch;overscroll-behavior:auto}
   .ft thead th{position:sticky;top:0;z-index:2;background-color:var(--card);background-image:linear-gradient(rgba(226,115,58,.12),rgba(226,115,58,.12));box-shadow:inset 0 -1.5px 0 rgba(226,115,58,.55)}
   .fo .ft thead th{background:var(--th);box-shadow:inset 0 -1.5px 0 var(--a2,#E2733A)}
@@ -1567,6 +1567,10 @@ function draw(){ const T=document.getElementById("tkT"), lb=document.getElementB
   const one=list.join(""); T.innerHTML=one+one; T.classList.toggle("r",ar);
   (function fit(){ const w=T.scrollWidth/2; if(!w){ return setTimeout(fit,300); } T.style.setProperty("--d",Math.max(30,w/55)+"s"); T.style.animation="none"; void T.offsetWidth; T.style.animation=""; })(); }
 const tk=document.getElementById("tk"); if(tk) tk.addEventListener("click",()=>tk.classList.toggle("p"));
+function place(){ const t=document.getElementById("tk"), v=document.getElementById("view"), app=document.getElementById("app"); if(!t||!v) return;
+  if(window.innerWidth>=700){ if(t.nextElementSibling!==v) v.parentNode.insertBefore(t,v); }
+  else if(app.firstElementChild!==t) app.insertBefore(t,app.firstElementChild); }
+place(); let pt; window.addEventListener("resize",()=>{ clearTimeout(pt); pt=setTimeout(place,150); });
 document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(draw,0); });
 draw();
 })();
