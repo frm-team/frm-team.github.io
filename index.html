@@ -1640,17 +1640,22 @@ render();
 .adm-tabs{display:flex;gap:6px;margin:10px 0 6px;background:var(--bg);padding:4px;border-radius:14px}
 .adm-tb{all:unset;flex:1;text-align:center;cursor:pointer;padding:9px 6px;border-radius:11px;font-weight:800;font-size:13px;color:var(--muted)}
 .adm-tb.on{background:#E2733A;color:#fff}
-.adm textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:58px;line-height:1.55}
-.adm-card{display:block;position:relative;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0;background:var(--bg)}
-.adm-card.av{border-color:rgba(226,115,58,.55)}
-.adm-card .adm-row{margin:8px 0}
-.adm-ch{display:flex;align-items:center;gap:8px}
-.adm-ch>b{width:26px;height:26px;border-radius:50%;background:#E2733A;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
-.adm-ch select{flex:1;font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.adm-ch>span{flex:1}
-.adm-mv{display:flex;gap:4px}
-.adm-mv button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px}
+.adm-card{display:block;position:relative;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 4px;margin:12px 0;background:var(--bg);overflow:hidden}
+.adm-card.adm-avd{border-color:rgba(226,115,58,.6)}
+.adm-ch{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.adm-no{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#E2733A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.adm .adm-sel{flex:1 1 auto;min-width:110px;width:auto;font-size:14px;padding:8px 10px;border-radius:10px;-webkit-appearance:menulist;appearance:auto}
+.adm-sp{flex:1 1 auto}
+.adm-mv{display:flex;gap:4px;flex:0 0 auto}
+.adm-mv button{-webkit-appearance:none;appearance:none;margin:0;padding:0;font:inherit;cursor:pointer;width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
 .adm-mv button[disabled]{opacity:.3;pointer-events:none}.adm-mv .del{color:#E5484D}
+.adm label.af{display:block;margin:0 0 10px;font-size:12px;font-weight:700;color:var(--muted)}
+.adm label.af>span{display:block;margin-bottom:5px}
+.adm label.af input,.adm label.af textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
+.adm label.af textarea{resize:vertical;min-height:76px;line-height:1.55}
+.af-row{display:flex;flex-wrap:wrap;gap:0 10px}.af-row>label.af{flex:1 1 140px;min-width:0}
+.af-col{display:block}
+.adm-adds{margin:6px 0 8px}.adm-adds .adm-b{flex:1;font-size:14px;padding:11px 10px}
 .adm-grp{border-top:2px solid rgba(226,115,58,.5);padding-top:8px;margin-top:14px}
 .adm-add{display:block;width:100%;box-sizing:border-box;font-size:13.5px;padding:10px;margin:6px 0 4px}
 .adm-lnk{all:unset;cursor:pointer;color:var(--muted);font-size:12px;text-decoration:underline;margin-top:14px;display:inline-block}
@@ -1698,7 +1703,7 @@ function wire(){
 function refreshSave(){ const b=P.querySelector("#aSave"), u=P.querySelector("#aUndo"), n=dirtyN(); if(b){ b.disabled=!n; b.textContent=T("حفظ ونشر","Save and publish")+(n?` (${n})`:""); } if(u) u.disabled=!n;
   P.querySelectorAll("[data-tab]").forEach(x=>{ const k=x.dataset.tab, d=k==="tk"?dTK:k==="ph"?dPH:pend.length; x.textContent=x.textContent.replace(/ •$/,"")+(d?" •":""); }); }
 const head=(a,e,sa,se)=>`<div class="adm-p"><div class="adm-h"><div><h2>${T(a,e)}</h2><small>${T(sa,se)}</small></div><button class="adm-x" data-ax>✕</button></div>${tabs()}${bar()}`;
-const fld=(lab,val,key,ta,dir)=>`<label>${lab}${ta?`<textarea rows="3" data-f="${key}" dir="${dir}">${esc(val||"")}</textarea>`:`<input type="text" data-f="${key}" dir="${dir}" value="${esc(val||"")}">`}</label>`;
+const fld=(lab,val,key,ta,dir)=>`<label class="af"><span>${lab}</span>${ta?`<textarea rows="3" data-f="${key}" dir="${dir}">${esc(val||"")}</textarea>`:`<input type="text" data-f="${key}" dir="${dir}" value="${esc(val||"")}">`}</label>`;
 const mvb=(i,n,k)=>`<div class="adm-mv"><button type="button" data-${k}="up" data-i="${i}" ${i?"":"disabled"} aria-label="up">▲</button><button type="button" data-${k}="dn" data-i="${i}" ${i<n-1?"":"disabled"} aria-label="down">▼</button><button type="button" class="del" data-${k}="del" data-i="${i}" aria-label="delete">🗑</button></div>`;
 function setPath(o,path,v){ const k=path.split("."); let x=o; for(let i=0;i<k.length-1;i++){ x=x[k[i]]=(x[k[i]]||{}); } x[k[k.length-1]]=v; }
 const stale=()=>head("تحديث مطلوب","Refresh needed","","")+`<p class="adm-hint" style="font-size:14px;line-height:1.8">${T("هذا الجهاز يعرض نسخة قديمة من البيانات. أغلق الصفحة وافتحها من جديد، ثم ادخل وضع الإدارة.","This device has an old copy of the data. Close and reopen the page, then open admin mode.")}</p>`+foot();
@@ -1706,15 +1711,17 @@ function drawTK(){
   if(!TK&&!(window.ROSTER&&window.ROSTER.ticker)){ P.innerHTML=stale(); return wire(); }
   if(!TK) TK=clone((window.ROSTER&&window.ROSTER.ticker)||{items:[]}); const it=TK.items;
   P.innerHTML=head("محرر الشريط المتحرك","Ticker editor","عدّل الجمل، أضف أو احذف، ورتّبها بالأسهم","Edit, add or delete lines, and reorder with the arrows")+`
+  <div class="adm-act adm-adds"><button class="adm-b" data-addm>+ ${T("جملة بعنوان","Labelled line")}</button><button class="adm-b" data-adda>+ ${T("نقطة تجنّب","Avoid point")}</button></div>
   <p class="adm-hint">${T("كل جملة لها نسخة عربية وإنجليزية. نوع \"تجنّب\" يظهر بعنوان برتقالي ثابت.","Each line has an Arabic and an English version. The \"Avoid\" type shows a fixed orange label.")}</p>
-  ${it.map((x,i)=>`<div class="adm-card ${x.type==="avoid"?"av":""}"><div class="adm-ch"><b>${i+1}</b><select data-f="${i}.type"><option value="msg" ${x.type!=="avoid"?"selected":""}>${T("عنوان مخصص","Custom label")}</option><option value="avoid" ${x.type==="avoid"?"selected":""}>${T("تجنّب","Avoid")}</option></select>${mvb(i,it.length,"tk")}</div>
-   ${x.type!=="avoid"?`<div class="adm-row">${fld(T("العنوان (عربي)","Label (Arabic)"),x.ar.l,i+".ar.l",0,"rtl")}${fld(T("العنوان (إنجليزي)","Label (English)"),x.en.l,i+".en.l",0,"ltr")}</div>`:""}
-   <div class="adm-row one">${fld(T("النص (عربي)","Text (Arabic)"),x.ar.t,i+".ar.t",1,"rtl")}${fld(T("النص (إنجليزي)","Text (English)"),x.en.t,i+".en.t",1,"ltr")}</div></div>`).join("")}
-  <div class="adm-act"><button class="adm-b" id="aAddM">+ ${T("جملة بعنوان","Labelled line")}</button><button class="adm-b" id="aAddA">+ ${T("نقطة تجنّب","Avoid point")}</button></div>`+foot();
+  ${it.map((x,i)=>`<div class="adm-card ${x.type==="avoid"?"adm-avd":""}"><div class="adm-ch"><span class="adm-no">${i+1}</span><select class="adm-sel" data-f="${i}.type"><option value="msg" ${x.type!=="avoid"?"selected":""}>${T("عنوان مخصص","Custom label")}</option><option value="avoid" ${x.type==="avoid"?"selected":""}>${T("تجنّب","Avoid")}</option></select>${mvb(i,it.length,"tk")}</div>
+   ${x.type!=="avoid"?`<div class="af-row">${fld(T("العنوان (عربي)","Label (Arabic)"),x.ar.l,i+".ar.l",0,"rtl")}${fld(T("العنوان (إنجليزي)","Label (English)"),x.en.l,i+".en.l",0,"ltr")}</div>`:""}
+   <div class="af-col">${fld(T("النص (عربي)","Text (Arabic)"),x.ar.t,i+".ar.t",1,"rtl")}${fld(T("النص (إنجليزي)","Text (English)"),x.en.t,i+".en.t",1,"ltr")}</div></div>`).join("")}
+  <div class="adm-act adm-adds"><button class="adm-b" data-addm>+ ${T("جملة بعنوان","Labelled line")}</button><button class="adm-b" data-adda>+ ${T("نقطة تجنّب","Avoid point")}</button></div>`+foot();
   P.querySelectorAll("[data-f]").forEach(el=>{ const ev=el.tagName==="SELECT"?"change":"input"; el.addEventListener(ev,()=>{ const k=el.dataset.f, i=+k.split(".")[0]; setPath(it[i],k.split(".").slice(1).join("."),el.value); dTK=true; if(ev==="change") drawTK(); else refreshSave(); }); });
   P.querySelectorAll("[data-tk]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, a=b.dataset.tk; if(a==="del"){ if(!confirm(T("حذف هذه الجملة؟","Delete this line?"))) return; it.splice(i,1); } else { const j=a==="up"?i-1:i+1; [it[i],it[j]]=[it[j],it[i]]; } dTK=true; drawTK(); });
-  P.querySelector("#aAddM").onclick=()=>{ it.push({type:"msg",ar:{l:"",t:""},en:{l:"",t:""}}); dTK=true; drawTK(); P.querySelector(".adm-p").scrollTop=1e6; };
-  P.querySelector("#aAddA").onclick=()=>{ it.push({type:"avoid",ar:{l:"تجنّب",t:""},en:{l:"Avoid",t:""}}); dTK=true; drawTK(); P.querySelector(".adm-p").scrollTop=1e6; };
+  const goEnd=()=>{ const c=P.querySelectorAll(".adm-card"), l=c[c.length-1]; if(l){ l.scrollIntoView({block:"center"}); const f=l.querySelector("textarea"); if(f) setTimeout(()=>f.focus(),250); } };
+  P.querySelectorAll("[data-addm]").forEach(b=>b.onclick=()=>{ it.push({type:"msg",ar:{l:"",t:""},en:{l:"",t:""}}); dTK=true; drawTK(); goEnd(); });
+  P.querySelectorAll("[data-adda]").forEach(b=>b.onclick=()=>{ it.push({type:"avoid",ar:{l:"تجنّب",t:""},en:{l:"Avoid",t:""}}); dTK=true; drawTK(); goEnd(); });
   wire(); }
 const numsTxt=(ns,x)=>(ns||[]).filter(n=>x?n.x:n.n).map(n=>x?n.x:n.n).join(", ");
 const toNums=(a,b)=>[...String(a||"").split(/[,،\s]+/).filter(Boolean).map(n=>({n:n.replace(/[^\d+]/g,"")})).filter(n=>n.n),...String(b||"").split(/[,،\s]+/).filter(Boolean).map(x=>({x:x.replace(/[^\d]/g,"")})).filter(x=>x.x)];
@@ -1723,10 +1730,10 @@ function drawPH(){
   if(!PH) PH=clone((window.ROSTER&&window.ROSTER.phones)||{groups:[]}); const G=PH.groups;
   P.innerHTML=head("محرر أرقام الطوارئ","Emergency contacts editor","عدّل الأسماء والأرقام، أضف أو احذف","Edit names and numbers, add or delete")+`
   <p class="adm-hint">${T("افصل بين الأرقام بفاصلة. الأرقام المباشرة تصير قابلة للاتصال، والتحويلات تظهر بالرمادي.","Separate numbers with commas. Direct numbers become tap-to-call; extensions show in grey.")}</p>
-  ${G.map((g,gi)=>`<div class="adm-grp"><div class="adm-row">${fld(T("اسم الفئة (عربي)","Category (Arabic)"),g.title.ar,"g"+gi+".title.ar",0,"rtl")}${fld(T("اسم الفئة (إنجليزي)","Category (English)"),g.title.en,"g"+gi+".title.en",0,"ltr")}</div>
-   ${(g.items||[]).map((it,ii)=>`<div class="adm-card"><div class="adm-ch"><b>${ii+1}</b><span></span>${mvb(ii,g.items.length,"ph"+gi)}</div>
-    <div class="adm-row">${fld(T("الاسم (عربي)","Name (Arabic)"),it.title.ar,`i${gi}.${ii}.title.ar`,0,"rtl")}${fld(T("الاسم (إنجليزي)","Name (English)"),it.title.en,`i${gi}.${ii}.title.en`,0,"ltr")}</div>
-    <div class="adm-row">${fld(T("أرقام مباشرة","Direct numbers"),numsTxt(it.nums,0),`n${gi}.${ii}`,0,"ltr")}${fld(T("تحويلات","Extensions"),numsTxt(it.nums,1),`x${gi}.${ii}`,0,"ltr")}</div></div>`).join("")}
+  ${G.map((g,gi)=>`<div class="adm-grp"><div class="af-row">${fld(T("اسم الفئة (عربي)","Category (Arabic)"),g.title.ar,"g"+gi+".title.ar",0,"rtl")}${fld(T("اسم الفئة (إنجليزي)","Category (English)"),g.title.en,"g"+gi+".title.en",0,"ltr")}</div>
+   ${(g.items||[]).map((it,ii)=>`<div class="adm-card"><div class="adm-ch"><span class="adm-no">${ii+1}</span><span class="adm-sp"></span>${mvb(ii,g.items.length,"ph"+gi)}</div>
+    <div class="af-row">${fld(T("الاسم (عربي)","Name (Arabic)"),it.title.ar,`i${gi}.${ii}.title.ar`,0,"rtl")}${fld(T("الاسم (إنجليزي)","Name (English)"),it.title.en,`i${gi}.${ii}.title.en`,0,"ltr")}</div>
+    <div class="af-row">${fld(T("أرقام مباشرة","Direct numbers"),numsTxt(it.nums,0),`n${gi}.${ii}`,0,"ltr")}${fld(T("تحويلات","Extensions"),numsTxt(it.nums,1),`x${gi}.${ii}`,0,"ltr")}</div></div>`).join("")}
    <button class="adm-b adm-add" data-addi="${gi}">+ ${T("إضافة رقم في هذه الفئة","Add a contact to this category")}</button></div>`).join("")}`+foot();
   P.querySelectorAll("[data-f]").forEach(el=>el.addEventListener("input",()=>{ const k=el.dataset.f, t=k[0], r=k.slice(1).split(".");
     if(t==="g") setPath(G[+r[0]],r.slice(1).join("."),el.value);
