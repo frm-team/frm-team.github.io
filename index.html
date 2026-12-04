@@ -877,7 +877,10 @@ function applyLang(){ setTimeout(()=>{ if(typeof drawKG==="function") drawKG(); 
 document.getElementById("langSw").addEventListener("click",e=>{ const b=e.target.closest("button[data-lg]"); if(!b||b.dataset.lg===LANG) return; LANG=b.dataset.lg; try{localStorage.setItem("frm_lang",LANG)}catch(e){} applyLang(); });
 applyLang();
 function b64(s){ return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); }
+async function freshENC(){ try{ const c=new AbortController(); const t=setTimeout(()=>c.abort(),6000);
+  const r=await fetch("data.js",{cache:"no-cache",signal:c.signal}); clearTimeout(t); if(!r.ok) return; const x=await r.text(); const m=x.match(/window\.ENC\s*=\s*(\{[\s\S]*\})\s*;?\s*$/); if(m) window.ENC=JSON.parse(m[1]); }catch(e){} }
 async function decrypt(pw){
+  await freshENC();
   const e=window.ENC, base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
   const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(e.salt),iterations:e.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
   const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(e.iv)},key,b64(e.data));
@@ -1633,12 +1636,12 @@ render();
 .adm-b.pri{background:#E2733A;color:#fff;border-color:#E2733A;flex:1}
 .adm-b[disabled]{opacity:.45;pointer-events:none}
 .adm-st{margin-top:10px;font-size:13.5px;font-weight:600;line-height:1.6}.adm-st.ok{color:#1F9D57}.adm-st.err{color:#E5484D}
-.adm-sv{position:sticky;bottom:-22px;background:var(--card);padding:10px 0 12px;margin-bottom:0;z-index:2;box-shadow:0 -10px 14px -8px rgba(0,0,0,.35)}
+.adm-sv{margin:8px 0 4px}
 .adm-tabs{display:flex;gap:6px;margin:10px 0 6px;background:var(--bg);padding:4px;border-radius:14px}
 .adm-tb{all:unset;flex:1;text-align:center;cursor:pointer;padding:9px 6px;border-radius:11px;font-weight:800;font-size:13px;color:var(--muted)}
 .adm-tb.on{background:#E2733A;color:#fff}
 .adm textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:58px;line-height:1.55}
-.adm-card{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.adm-card{display:block;position:relative;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0;background:var(--bg)}
 .adm-card.av{border-color:rgba(226,115,58,.55)}
 .adm-card .adm-row{margin:8px 0}
 .adm-ch{display:flex;align-items:center;gap:8px}
@@ -1685,8 +1688,8 @@ function setup(){
 function tabs(){ const n=(k,a,e,d)=>`<button type="button" class="adm-tb ${tab===k?"on":""}" data-tab="${k}">${T(a,e)}${d?" •":""}</button>`;
   return `<div class="adm-tabs">${n("roster","الجدول","Roster",pend.length)}${n("tk","الشريط المتحرك","Ticker",dTK)}${n("ph","أرقام الطوارئ","Emergency contacts",dPH)}</div>`; }
 function dirtyN(){ return pend.length+(dTK?1:0)+(dPH?1:0); }
-function foot(){ const n=dirtyN(); return `<div class="adm-act adm-sv"><button class="adm-b pri" id="aSave" ${n?"":"disabled"}>${T("حفظ ونشر","Save and publish")}${n?` (${n})`:""}</button><button class="adm-b" id="aUndo" ${n?"":"disabled"}>${T("تراجع عن الكل","Undo all")}</button></div>
-  <div class="adm-st" id="aSt"></div><button class="adm-lnk" id="aForget">${T("إزالة المفتاح من هذا الجهاز","Remove token from this device")}</button></div>`; }
+function bar(){ const n=dirtyN(); return `<div class="adm-act adm-sv"><button class="adm-b pri" id="aSave" ${n?"":"disabled"}>${T("حفظ ونشر","Save and publish")}${n?` (${n})`:""}</button><button class="adm-b" id="aUndo" ${n?"":"disabled"}>${T("تراجع عن الكل","Undo all")}</button></div><div class="adm-st" id="aSt"></div>`; }
+function foot(){ return `<button class="adm-lnk" id="aForget">${T("إزالة المفتاح من هذا الجهاز","Remove token from this device")}</button></div>`; }
 function wire(){
   P.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; draw(); });
   P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; TK=null; PH=null; dTK=dPH=false; if(window.__rerender) window.__rerender(); draw(); };
@@ -1694,11 +1697,13 @@ function wire(){
   P.querySelector("#aSave").onclick=save; }
 function refreshSave(){ const b=P.querySelector("#aSave"), u=P.querySelector("#aUndo"), n=dirtyN(); if(b){ b.disabled=!n; b.textContent=T("حفظ ونشر","Save and publish")+(n?` (${n})`:""); } if(u) u.disabled=!n;
   P.querySelectorAll("[data-tab]").forEach(x=>{ const k=x.dataset.tab, d=k==="tk"?dTK:k==="ph"?dPH:pend.length; x.textContent=x.textContent.replace(/ •$/,"")+(d?" •":""); }); }
-const head=(a,e,sa,se)=>`<div class="adm-p"><div class="adm-h"><div><h2>${T(a,e)}</h2><small>${T(sa,se)}</small></div><button class="adm-x" data-ax>✕</button></div>${tabs()}`;
+const head=(a,e,sa,se)=>`<div class="adm-p"><div class="adm-h"><div><h2>${T(a,e)}</h2><small>${T(sa,se)}</small></div><button class="adm-x" data-ax>✕</button></div>${tabs()}${bar()}`;
 const fld=(lab,val,key,ta,dir)=>`<label>${lab}${ta?`<textarea rows="3" data-f="${key}" dir="${dir}">${esc(val||"")}</textarea>`:`<input type="text" data-f="${key}" dir="${dir}" value="${esc(val||"")}">`}</label>`;
 const mvb=(i,n,k)=>`<div class="adm-mv"><button type="button" data-${k}="up" data-i="${i}" ${i?"":"disabled"} aria-label="up">▲</button><button type="button" data-${k}="dn" data-i="${i}" ${i<n-1?"":"disabled"} aria-label="down">▼</button><button type="button" class="del" data-${k}="del" data-i="${i}" aria-label="delete">🗑</button></div>`;
 function setPath(o,path,v){ const k=path.split("."); let x=o; for(let i=0;i<k.length-1;i++){ x=x[k[i]]=(x[k[i]]||{}); } x[k[k.length-1]]=v; }
+const stale=()=>head("تحديث مطلوب","Refresh needed","","")+`<p class="adm-hint" style="font-size:14px;line-height:1.8">${T("هذا الجهاز يعرض نسخة قديمة من البيانات. أغلق الصفحة وافتحها من جديد، ثم ادخل وضع الإدارة.","This device has an old copy of the data. Close and reopen the page, then open admin mode.")}</p>`+foot();
 function drawTK(){
+  if(!TK&&!(window.ROSTER&&window.ROSTER.ticker)){ P.innerHTML=stale(); return wire(); }
   if(!TK) TK=clone((window.ROSTER&&window.ROSTER.ticker)||{items:[]}); const it=TK.items;
   P.innerHTML=head("محرر الشريط المتحرك","Ticker editor","عدّل الجمل، أضف أو احذف، ورتّبها بالأسهم","Edit, add or delete lines, and reorder with the arrows")+`
   <p class="adm-hint">${T("كل جملة لها نسخة عربية وإنجليزية. نوع \"تجنّب\" يظهر بعنوان برتقالي ثابت.","Each line has an Arabic and an English version. The \"Avoid\" type shows a fixed orange label.")}</p>
@@ -1714,6 +1719,7 @@ function drawTK(){
 const numsTxt=(ns,x)=>(ns||[]).filter(n=>x?n.x:n.n).map(n=>x?n.x:n.n).join(", ");
 const toNums=(a,b)=>[...String(a||"").split(/[,،\s]+/).filter(Boolean).map(n=>({n:n.replace(/[^\d+]/g,"")})).filter(n=>n.n),...String(b||"").split(/[,،\s]+/).filter(Boolean).map(x=>({x:x.replace(/[^\d]/g,"")})).filter(x=>x.x)];
 function drawPH(){
+  if(!PH&&!(window.ROSTER&&window.ROSTER.phones)){ P.innerHTML=stale(); return wire(); }
   if(!PH) PH=clone((window.ROSTER&&window.ROSTER.phones)||{groups:[]}); const G=PH.groups;
   P.innerHTML=head("محرر أرقام الطوارئ","Emergency contacts editor","عدّل الأسماء والأرقام، أضف أو احذف","Edit names and numbers, add or delete")+`
   <p class="adm-hint">${T("افصل بين الأرقام بفاصلة. الأرقام المباشرة تصير قابلة للاتصال، والتحويلات تظهر بالرمادي.","Separate numbers with commas. Direct numbers become tap-to-call; extensions show in grey.")}</p>
