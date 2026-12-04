@@ -117,6 +117,31 @@
   .btns{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
   .btns .ghost{justify-self:auto}
   .ghost.key{display:flex;align-items:center;gap:8px}
+  .bx{--o:#E5793E;padding:4px 0 10px}
+  .bx-hero{cursor:pointer;display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(229,121,62,.16),rgba(229,121,62,0) 60%),var(--card);border:1.5px solid rgba(229,121,62,.6);border-radius:22px;padding:14px;margin-bottom:20px}
+  .bx-hp{flex:none;width:132px;aspect-ratio:4/4.6;border-radius:16px;overflow:hidden;background:#cfd0d4}
+  .bx-hp img,.bx-p img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+  .bx-ht{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .bx-ht small{color:var(--o);font-weight:800;font-size:13px}
+  .bx-ht b{font-size:19px;font-weight:800;line-height:1.35;color:var(--ink)}
+  .bx-ht em{font-style:normal;color:var(--muted);font-size:12.5px}
+  .bx-more{all:unset;cursor:pointer;align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:8px;background:var(--o);color:#fff;font-weight:800;font-size:13px;padding:7px 14px 7px 8px;border-radius:999px}
+  [dir="rtl"] .bx-more{padding:7px 8px 7px 14px}
+  .bx-more span{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--o);display:grid;place-items:center;font-size:17px;line-height:1}
+  .bx-sec{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin:0 0 12px;color:var(--ink)}
+  .bx-sec i{font-style:normal;font-size:12px;background:rgba(229,121,62,.18);color:var(--o);border-radius:999px;padding:1px 9px}
+  .bx-sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(229,121,62,.7),transparent)}
+  [dir="rtl"] .bx-sec::after{background:linear-gradient(270deg,rgba(229,121,62,.7),transparent)}
+  .bx-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .bx-c{cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s;display:flex;flex-direction:column}
+  .bx-c:hover{transform:translateY(-2px);border-color:rgba(229,121,62,.7)}
+  .bx-p{position:relative;aspect-ratio:4/4.3;background:#cfd0d4}
+  .bx-pl{all:unset;cursor:pointer;position:absolute;bottom:-15px;inset-inline-end:12px;width:32px;height:32px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font:800 21px/1 system-ui,sans-serif;border:3px solid var(--card);box-shadow:0 4px 10px rgba(229,121,62,.45);padding-bottom:1px;z-index:1}
+  .bx-t{padding:12px 11px 12px;display:flex;flex-direction:column;gap:3px}
+  .bx-t b{font-size:13.5px;font-weight:800;line-height:1.4;color:var(--ink);padding-inline-end:28px}
+  .bx-t small{color:var(--o);font-weight:700;font-size:11.5px;line-height:1.45}
+  @media (min-width:700px){ .bx-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .bx-hp{width:170px} .bx-ht b{font-size:22px} .bx-hero{padding:18px;gap:24px} }
+  @media (min-width:1200px){ .bx-g.six{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px} }
   .bd{--o:#E5793E;display:flex;flex-direction:column;align-items:center;padding:6px 0 10px}
   .bd-row{display:flex;justify-content:center;width:100%}
   .bd-c{display:flex;flex-direction:column;align-items:center;text-align:center;width:150px;position:relative}
@@ -1401,10 +1426,12 @@ function fyBlock(b){ if(b.type==="mcc") return mccBlk(b); if(b.type==="codes") r
   if(b.type==="values") return `<div class="fy-card"><div class="fy-vt">${esc(tx(b.title))}</div><div class="fy-vals">${(b.items||[]).map(x=>`<span>${esc(tx(x))}</span>`).join("")}</div></div>`;
   if(b.type==="ftable"){ const H=b.head[LANG]||b.head.en, nc=H.length;
     return `${nc>2?`<p class="ft-hint">${LANG==="ar"?"اسحب الجدول يميناً ويساراً ولأعلى وأسفل، وتبقى العناوين ظاهرة. اضغط على أي خانة لتمييزها مع صفها.":"Swipe the table in any direction, the headings stay visible. Tap any cell to highlight it and its row."}</p>`:""}<div class="ft-wrap"><table class="ft ft${nc}"><thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>r.sub?`<tr class="ft-sub"><td colspan="${nc}"><span>${esc(tx(r.sub))}</span></td></tr>`:`<tr>${(r[LANG]||r.en).map((c,i)=>`<td data-l="${esc(H[i])}">${esc(c).replace(/\n/g,"<br>")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
-  if(b.type==="board"){ const M=b.members||[], C=b.cols||[2,3,5]; window.__BOARD=window.__BOARD||{}; M.forEach(m=>window.__BOARD[m.id]=m);
-    const card=(m,k)=>`<div class="bd-c ${m.lvl}${k!=null&&k<C[1]?" ra":""}${k!=null&&k<C[2]?" rb":""}"><div class="bd-ph"><img src="${esc(m.img||"")}" alt="" loading="lazy"><button type="button" class="bd-pl" data-bio="${esc(m.id)}" aria-label="+">+</button></div><b>${esc(tx(m.name))}</b><small>${esc(tx(m.role))}</small></div>`;
-    const ch=M.filter(m=>m.lvl==="chair"), dp=M.filter(m=>m.lvl==="deputy"), mb=M.filter(m=>m.lvl==="member");
-    return `<div class="bd">${ch.map(m=>`<div class="bd-row">${card(m)}</div>`).join("")}${dp.length?`<div class="bd-v"></div><div class="bd-row">${dp.map(m=>card(m)).join("")}</div>`:""}${mb.length?`<div class="bd-v"></div><div class="bd-grid" style="--c1:${C[0]};--c2:${Math.min(C[1],mb.length)};--c3:${Math.min(C[2],mb.length)}">${mb.map(card).join("")}</div>`:""}</div>`; }
+  if(b.type==="board"){ const M=b.members||[]; window.__BOARD=window.__BOARD||{}; M.forEach(m=>window.__BOARD[m.id]=m); const ar=LANG==="ar";
+    const ch=M.filter(m=>m.lvl==="chair"), rest=M.filter(m=>m.lvl!=="chair");
+    const hero=m=>`<div class="bx-hero" data-bio="${esc(m.id)}"><div class="bx-hp"><img src="${esc(m.img||"")}" alt="" loading="lazy"></div><div class="bx-ht"><small>${esc(tx(m.role))}</small><b>${esc(tx(m.name))}</b><em><bdi>${esc(ar?m.name.en:m.name.ar)}</bdi></em><button type="button" class="bx-more" data-bio="${esc(m.id)}"><span>+</span>${ar?"اقرأ النبذة":"Read profile"}</button></div></div>`;
+    const card=m=>`<div class="bx-c" data-bio="${esc(m.id)}"><div class="bx-p"><img src="${esc(m.img||"")}" alt="" loading="lazy"><button type="button" class="bx-pl" data-bio="${esc(m.id)}" aria-label="+">+</button></div><div class="bx-t"><b>${esc(tx(m.name))}</b><small>${esc(tx(m.role))}</small></div></div>`;
+    const lab=ar?(b.cols&&b.cols[2]===6?"فريق الإدارة التنفيذية":"أعضاء مجلس الإدارة"):(b.cols&&b.cols[2]===6?"Executive management team":"Board members");
+    return `<div class="bx">${ch.map(hero).join("")}${rest.length?`<div class="bx-sec">${lab} <i>${rest.length}</i></div><div class="bx-g ${rest.length%6===0?"six":""}">${rest.map(card).join("")}</div>`:""}</div>`; }
   if(b.type==="yt"){ const ids=(b.ids||[b.id]).map(x=>String(x||"").replace(/[^\w-]/g,"")).filter(Boolean); return `<div class="yts">${ids.map((id,i)=>`<div class="ytc"><div class="yt ${b.vertical?"v":""}"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="video ${i+1}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${(b.titles||[])[i]?`<b class="yt-h">${esc(tx(b.titles[i]))}</b>`:""}<a class="yt-l" href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">${LANG==="ar"?"إذا لم يظهر الفيديو، افتحه في يوتيوب ‹":"If it does not load, open it on YouTube ›"}</a></div>`).join("")}</div>`; }
   if(b.type==="hub"){ const SS=window.__SECS||[]; return `<div class="fy-grid fy-hub">${(b.items||[]).map(id=>SS.find(x=>x.id===id)).filter(Boolean).map(s=>`<button type="button" class="fy-tile" data-fy="${esc(s.id)}"><span class="fy-ti" style="background:${esc(s.color||"#3B4256")}">${FYI[s.icon]||FYI.info}</span><span class="fy-tt"><b>${esc(tx(s.title))}</b><small>${esc(tx(s.sub))}</small></span><span class="fy-go">${LANG==="ar"?"‹":"›"}</span></button>`).join("")}</div>`; }
   if(b.type==="h") return `<h3 class="fy-h">${esc(tx(b))}</h3>`;
