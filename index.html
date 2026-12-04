@@ -155,6 +155,20 @@
   #bdPop p{font-size:15px;line-height:1.85;margin:0 0 10px;color:var(--ink)}
   #bdPop .bp-x{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
   #bdPop .bp-h{padding-inline-end:40px}
+  #bdPop .bp-big{display:none}
+  @media (min-width:900px){
+    #bdPop .bp{max-width:1080px;width:92vw;height:min(640px,86vh);max-height:none;padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(300px,40%) 1fr;direction:ltr;border-radius:26px}
+    #bdPop .bp-big{display:block;position:relative;background:#cfd0d4;overflow:hidden}
+    #bdPop .bp-big img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+    #bdPop .bp-big::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:#E5793E}
+    #bdPop .bp-body{direction:inherit;overflow-y:auto;padding:30px 34px 30px;position:relative}
+    #bdPop .bp[dir=rtl] .bp-body{direction:rtl} #bdPop .bp[dir=ltr] .bp-body{direction:ltr}
+    #bdPop .bp-h img{display:none}
+    #bdPop .bp-h b{font-size:24px}
+    #bdPop .bp-h small{font-size:15px}
+    #bdPop .bp-h{border-bottom:2px solid rgba(229,121,62,.5);padding-bottom:14px;margin-bottom:16px}
+    #bdPop p{font-size:15.5px}
+  }
   .ghost.tel{display:flex;align-items:center;gap:8px}
   @media (max-width:699px){ .btns{display:grid;grid-template-columns:1fr 1fr auto;gap:8px} .btns .ghost.key,.btns .ghost.tel{justify-content:center;white-space:normal;line-height:1.25;text-align:center;padding:10px 10px;min-height:52px;font-size:14.5px} }.ghost.tel svg{width:16px;height:16px;color:var(--accent)}
   .tl-in{color:var(--muted);font-size:15px;line-height:1.7;margin:4px 0 14px}
@@ -1552,7 +1566,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("fyModal").clas
 function bdOpen(id){ const m=(window.__BOARD||{})[id]; if(!m) return; let P=document.getElementById("bdPop");
   if(!P){ P=document.createElement("div"); P.id="bdPop"; P.className="hidden"; document.body.appendChild(P); P.addEventListener("click",e=>{ if(e.target===P||e.target.closest(".bp-x")) P.classList.add("hidden"); }); }
   const ar=LANG==="ar", oth=ar?m.name.en:m.name.ar;
-  P.innerHTML=`<div class="bp" dir="${ar?"rtl":"ltr"}"><button type="button" class="bp-x" aria-label="close">×</button><div class="bp-h"><img src="${esc(m.img||"")}" alt=""><div><b>${esc(tx(m.name))}</b><small>${esc(tx(m.role))}</small><em><bdi>${esc(oth)}</bdi></em></div></div>${((m.bio||{})[ar?"ar":"en"]||[]).map(t=>`<p>${esc(t)}</p>`).join("")}</div>`;
+  P.innerHTML=`<div class="bp" dir="${ar?"rtl":"ltr"}"><div class="bp-big"><img src="${esc(m.img||"")}" alt=""></div><div class="bp-body"><button type="button" class="bp-x" aria-label="close">×</button><div class="bp-h"><img src="${esc(m.img||"")}" alt=""><div><b>${esc(tx(m.name))}</b><small>${esc(tx(m.role))}</small><em><bdi>${esc(oth)}</bdi></em></div></div>${((m.bio||{})[ar?"ar":"en"]||[]).map(t=>`<p>${esc(t)}</p>`).join("")}</div></div>`;
   P.classList.remove("hidden"); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-bio]"); if(b){ e.preventDefault(); e.stopPropagation(); bdOpen(b.dataset.bio); } },true);
 function drawTel(){ const P=(window.ROSTER&&window.ROSTER.phones)||{groups:[]}, ar=LANG==="ar", T=o=>o?(ar?o.ar:o.en)||"":"", O=o=>o?(ar?o.en:o.ar)||"":"";
