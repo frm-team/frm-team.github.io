@@ -890,7 +890,7 @@ async function unlock(pw,remember){
   try{ remember?localStorage.setItem("frm_pw",pw):localStorage.removeItem("frm_pw"); }catch(e){}
   document.getElementById("lock").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
-  boot(); if(window.__admInit) window.__admInit(); return true;
+  boot(); if(window.__tkDraw) window.__tkDraw(); if(window.__admInit) window.__admInit(); return true;
 }
 document.getElementById("lockForm").addEventListener("submit", async ev=>{
   ev.preventDefault();
@@ -1633,6 +1633,23 @@ render();
 .adm-b.pri{background:#E2733A;color:#fff;border-color:#E2733A;flex:1}
 .adm-b[disabled]{opacity:.45;pointer-events:none}
 .adm-st{margin-top:10px;font-size:13.5px;font-weight:600;line-height:1.6}.adm-st.ok{color:#1F9D57}.adm-st.err{color:#E5484D}
+.adm-sv{position:sticky;bottom:-22px;background:var(--card);padding:10px 0 12px;margin-bottom:0;z-index:2;box-shadow:0 -10px 14px -8px rgba(0,0,0,.35)}
+.adm-tabs{display:flex;gap:6px;margin:10px 0 6px;background:var(--bg);padding:4px;border-radius:14px}
+.adm-tb{all:unset;flex:1;text-align:center;cursor:pointer;padding:9px 6px;border-radius:11px;font-weight:800;font-size:13px;color:var(--muted)}
+.adm-tb.on{background:#E2733A;color:#fff}
+.adm textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:58px;line-height:1.55}
+.adm-card{border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.adm-card.av{border-color:rgba(226,115,58,.55)}
+.adm-card .adm-row{margin:8px 0}
+.adm-ch{display:flex;align-items:center;gap:8px}
+.adm-ch>b{width:26px;height:26px;border-radius:50%;background:#E2733A;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.adm-ch select{flex:1;font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.adm-ch>span{flex:1}
+.adm-mv{display:flex;gap:4px}
+.adm-mv button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px}
+.adm-mv button[disabled]{opacity:.3;pointer-events:none}.adm-mv .del{color:#E5484D}
+.adm-grp{border-top:2px solid rgba(226,115,58,.5);padding-top:8px;margin-top:14px}
+.adm-add{display:block;width:100%;box-sizing:border-box;font-size:13.5px;padding:10px;margin:6px 0 4px}
 .adm-lnk{all:unset;cursor:pointer;color:var(--muted);font-size:12px;text-decoration:underline;margin-top:14px;display:inline-block}
 </style>
 <div id="adm" hidden class="adm"></div>
@@ -1644,7 +1661,8 @@ const NF_CODES=["M-CBO","M-H.Office","E-CBO","E-H.Office","N-CBO","N-H.Office","
 const AR=()=>document.documentElement.lang==="ar";
 const T=(a,e)=>AR()?a:e;
 const tok=()=>{ try{return localStorage.getItem("frm_gh_tok")||"";}catch(e){return "";} };
-let pend=[], sel=new Set(), st={r:0,m:0,s:0};
+let pend=[], sel=new Set(), st={r:0,m:0,s:0}, tab="roster", TK=null, PH=null, dTK=false, dPH=false;
+const clone=o=>JSON.parse(JSON.stringify(o||null));
 const P=document.getElementById("adm");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WD=[["أحد","Sun"],["إثنين","Mon"],["ثلاثاء","Tue"],["أربعاء","Wed"],["خميس","Thu"],["جمعة","Fri"],["سبت","Sat"]];
@@ -1664,15 +1682,64 @@ function setup(){
       if(!r.ok) throw new Error(j.message||r.status); if(!(j.permissions&&j.permissions.push)) throw new Error(T("المفتاح لا يملك صلاحية الكتابة على المستودع","Token has no write access to the repository"));
       localStorage.setItem("frm_gh_tok",v); s.className="adm-st ok"; s.textContent=T("تم التفعيل ✓","Enabled ✓"); setTimeout(draw,600);
     }catch(e){ s.className="adm-st err"; s.textContent=T("لم يتم التحقق: ","Verification failed: ")+e.message; } }; }
+function tabs(){ const n=(k,a,e,d)=>`<button type="button" class="adm-tb ${tab===k?"on":""}" data-tab="${k}">${T(a,e)}${d?" •":""}</button>`;
+  return `<div class="adm-tabs">${n("roster","الجدول","Roster",pend.length)}${n("tk","الشريط المتحرك","Ticker",dTK)}${n("ph","أرقام الطوارئ","Emergency contacts",dPH)}</div>`; }
+function dirtyN(){ return pend.length+(dTK?1:0)+(dPH?1:0); }
+function foot(){ const n=dirtyN(); return `<div class="adm-act adm-sv"><button class="adm-b pri" id="aSave" ${n?"":"disabled"}>${T("حفظ ونشر","Save and publish")}${n?` (${n})`:""}</button><button class="adm-b" id="aUndo" ${n?"":"disabled"}>${T("تراجع عن الكل","Undo all")}</button></div>
+  <div class="adm-st" id="aSt"></div><button class="adm-lnk" id="aForget">${T("إزالة المفتاح من هذا الجهاز","Remove token from this device")}</button></div>`; }
+function wire(){
+  P.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; draw(); });
+  P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; TK=null; PH=null; dTK=dPH=false; if(window.__rerender) window.__rerender(); draw(); };
+  P.querySelector("#aForget").onclick=()=>{ try{localStorage.removeItem("frm_gh_tok")}catch(e){} P.hidden=true; const f=document.getElementById("admFab"); if(f) f.remove(); };
+  P.querySelector("#aSave").onclick=save; }
+function refreshSave(){ const b=P.querySelector("#aSave"), u=P.querySelector("#aUndo"), n=dirtyN(); if(b){ b.disabled=!n; b.textContent=T("حفظ ونشر","Save and publish")+(n?` (${n})`:""); } if(u) u.disabled=!n;
+  P.querySelectorAll("[data-tab]").forEach(x=>{ const k=x.dataset.tab, d=k==="tk"?dTK:k==="ph"?dPH:pend.length; x.textContent=x.textContent.replace(/ •$/,"")+(d?" •":""); }); }
+const head=(a,e,sa,se)=>`<div class="adm-p"><div class="adm-h"><div><h2>${T(a,e)}</h2><small>${T(sa,se)}</small></div><button class="adm-x" data-ax>✕</button></div>${tabs()}`;
+const fld=(lab,val,key,ta,dir)=>`<label>${lab}${ta?`<textarea rows="3" data-f="${key}" dir="${dir}">${esc(val||"")}</textarea>`:`<input type="text" data-f="${key}" dir="${dir}" value="${esc(val||"")}">`}</label>`;
+const mvb=(i,n,k)=>`<div class="adm-mv"><button type="button" data-${k}="up" data-i="${i}" ${i?"":"disabled"} aria-label="up">▲</button><button type="button" data-${k}="dn" data-i="${i}" ${i<n-1?"":"disabled"} aria-label="down">▼</button><button type="button" class="del" data-${k}="del" data-i="${i}" aria-label="delete">🗑</button></div>`;
+function setPath(o,path,v){ const k=path.split("."); let x=o; for(let i=0;i<k.length-1;i++){ x=x[k[i]]=(x[k[i]]||{}); } x[k[k.length-1]]=v; }
+function drawTK(){
+  if(!TK) TK=clone((window.ROSTER&&window.ROSTER.ticker)||{items:[]}); const it=TK.items;
+  P.innerHTML=head("محرر الشريط المتحرك","Ticker editor","عدّل الجمل، أضف أو احذف، ورتّبها بالأسهم","Edit, add or delete lines, and reorder with the arrows")+`
+  <p class="adm-hint">${T("كل جملة لها نسخة عربية وإنجليزية. نوع \"تجنّب\" يظهر بعنوان برتقالي ثابت.","Each line has an Arabic and an English version. The \"Avoid\" type shows a fixed orange label.")}</p>
+  ${it.map((x,i)=>`<div class="adm-card ${x.type==="avoid"?"av":""}"><div class="adm-ch"><b>${i+1}</b><select data-f="${i}.type"><option value="msg" ${x.type!=="avoid"?"selected":""}>${T("عنوان مخصص","Custom label")}</option><option value="avoid" ${x.type==="avoid"?"selected":""}>${T("تجنّب","Avoid")}</option></select>${mvb(i,it.length,"tk")}</div>
+   ${x.type!=="avoid"?`<div class="adm-row">${fld(T("العنوان (عربي)","Label (Arabic)"),x.ar.l,i+".ar.l",0,"rtl")}${fld(T("العنوان (إنجليزي)","Label (English)"),x.en.l,i+".en.l",0,"ltr")}</div>`:""}
+   <div class="adm-row one">${fld(T("النص (عربي)","Text (Arabic)"),x.ar.t,i+".ar.t",1,"rtl")}${fld(T("النص (إنجليزي)","Text (English)"),x.en.t,i+".en.t",1,"ltr")}</div></div>`).join("")}
+  <div class="adm-act"><button class="adm-b" id="aAddM">+ ${T("جملة بعنوان","Labelled line")}</button><button class="adm-b" id="aAddA">+ ${T("نقطة تجنّب","Avoid point")}</button></div>`+foot();
+  P.querySelectorAll("[data-f]").forEach(el=>{ const ev=el.tagName==="SELECT"?"change":"input"; el.addEventListener(ev,()=>{ const k=el.dataset.f, i=+k.split(".")[0]; setPath(it[i],k.split(".").slice(1).join("."),el.value); dTK=true; if(ev==="change") drawTK(); else refreshSave(); }); });
+  P.querySelectorAll("[data-tk]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, a=b.dataset.tk; if(a==="del"){ if(!confirm(T("حذف هذه الجملة؟","Delete this line?"))) return; it.splice(i,1); } else { const j=a==="up"?i-1:i+1; [it[i],it[j]]=[it[j],it[i]]; } dTK=true; drawTK(); });
+  P.querySelector("#aAddM").onclick=()=>{ it.push({type:"msg",ar:{l:"",t:""},en:{l:"",t:""}}); dTK=true; drawTK(); P.querySelector(".adm-p").scrollTop=1e6; };
+  P.querySelector("#aAddA").onclick=()=>{ it.push({type:"avoid",ar:{l:"تجنّب",t:""},en:{l:"Avoid",t:""}}); dTK=true; drawTK(); P.querySelector(".adm-p").scrollTop=1e6; };
+  wire(); }
+const numsTxt=(ns,x)=>(ns||[]).filter(n=>x?n.x:n.n).map(n=>x?n.x:n.n).join(", ");
+const toNums=(a,b)=>[...String(a||"").split(/[,،\s]+/).filter(Boolean).map(n=>({n:n.replace(/[^\d+]/g,"")})).filter(n=>n.n),...String(b||"").split(/[,،\s]+/).filter(Boolean).map(x=>({x:x.replace(/[^\d]/g,"")})).filter(x=>x.x)];
+function drawPH(){
+  if(!PH) PH=clone((window.ROSTER&&window.ROSTER.phones)||{groups:[]}); const G=PH.groups;
+  P.innerHTML=head("محرر أرقام الطوارئ","Emergency contacts editor","عدّل الأسماء والأرقام، أضف أو احذف","Edit names and numbers, add or delete")+`
+  <p class="adm-hint">${T("افصل بين الأرقام بفاصلة. الأرقام المباشرة تصير قابلة للاتصال، والتحويلات تظهر بالرمادي.","Separate numbers with commas. Direct numbers become tap-to-call; extensions show in grey.")}</p>
+  ${G.map((g,gi)=>`<div class="adm-grp"><div class="adm-row">${fld(T("اسم الفئة (عربي)","Category (Arabic)"),g.title.ar,"g"+gi+".title.ar",0,"rtl")}${fld(T("اسم الفئة (إنجليزي)","Category (English)"),g.title.en,"g"+gi+".title.en",0,"ltr")}</div>
+   ${(g.items||[]).map((it,ii)=>`<div class="adm-card"><div class="adm-ch"><b>${ii+1}</b><span></span>${mvb(ii,g.items.length,"ph"+gi)}</div>
+    <div class="adm-row">${fld(T("الاسم (عربي)","Name (Arabic)"),it.title.ar,`i${gi}.${ii}.title.ar`,0,"rtl")}${fld(T("الاسم (إنجليزي)","Name (English)"),it.title.en,`i${gi}.${ii}.title.en`,0,"ltr")}</div>
+    <div class="adm-row">${fld(T("أرقام مباشرة","Direct numbers"),numsTxt(it.nums,0),`n${gi}.${ii}`,0,"ltr")}${fld(T("تحويلات","Extensions"),numsTxt(it.nums,1),`x${gi}.${ii}`,0,"ltr")}</div></div>`).join("")}
+   <button class="adm-b adm-add" data-addi="${gi}">+ ${T("إضافة رقم في هذه الفئة","Add a contact to this category")}</button></div>`).join("")}`+foot();
+  P.querySelectorAll("[data-f]").forEach(el=>el.addEventListener("input",()=>{ const k=el.dataset.f, t=k[0], r=k.slice(1).split(".");
+    if(t==="g") setPath(G[+r[0]],r.slice(1).join("."),el.value);
+    else if(t==="i") setPath(G[+r[0]].items[+r[1]],r.slice(2).join("."),el.value);
+    else { const it=G[+r[0]].items[+r[1]], n=P.querySelector(`[data-f="n${r[0]}.${r[1]}"]`).value, x=P.querySelector(`[data-f="x${r[0]}.${r[1]}"]`).value; it.nums=toNums(n,x); }
+    dPH=true; refreshSave(); }));
+  G.forEach((g,gi)=>P.querySelectorAll(`[data-ph${gi}]`).forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, a=b.getAttribute("data-ph"+gi), L=g.items; if(a==="del"){ if(!confirm(T("حذف هذا الرقم؟","Delete this contact?"))) return; L.splice(i,1); } else { const j=a==="up"?i-1:i+1; [L[i],L[j]]=[L[j],L[i]]; } dPH=true; drawPH(); }));
+  P.querySelectorAll("[data-addi]").forEach(b=>b.onclick=()=>{ G[+b.dataset.addi].items.push({title:{ar:"",en:""},nums:[]}); dPH=true; drawPH(); });
+  wire(); }
 function draw(){
   if(!tok()) return setup();
+  if(tab==="tk") return drawTK(); if(tab==="ph") return drawPH();
   const rs=R(); if(!rs.length){ P.innerHTML=""; return; }
   st.r=Math.min(st.r,rs.length-1); const ro=rs[st.r]; st.m=Math.min(st.m,ro.months.length-1); const mo=ro.months[st.m]; st.s=Math.min(st.s,mo.staff.length-1); const sf=mo.staff[st.s];
   const codes=ro.id==="nafr"?NF_CODES:HO_CODES; const nd=sf.days.length;
   const first=new Date(mo.year,mo.month-1,1).getDay();
   const mname=new Date(mo.year,mo.month-1,1).toLocaleDateString(AR()?"ar-OM":"en-GB",{month:"long",year:"numeric"});
   const chgKey=d=>pend.some(p=>p.r===ro.id&&p.m===mo.key&&p.n===sf.name&&p.d===d);
-  P.innerHTML=`<div class="adm-p"><div class="adm-h"><div><h2>${T("محرر الجدول","Roster editor")}</h2><small>${T("التعديلات تُنشر للفريق بعد الحفظ","Changes go live for the team after saving")}</small></div><button class="adm-x" data-ax>✕</button></div>
+  P.innerHTML=head("محرر الجدول","Roster editor","التعديلات تُنشر للفريق بعد الحفظ","Changes go live for the team after saving")+`
   <div class="adm-row"><label>${T("الجدول","Roster")}<select id="aR">${rs.map((x,i)=>`<option value="${i}" ${i===st.r?"selected":""}>${esc(x.id==="nafr"?"NAFR-CBO":x.name)}</option>`).join("")}</select></label>
   <label>${T("الشهر","Month")}<select id="aM">${ro.months.map((x,i)=>`<option value="${i}" ${i===st.m?"selected":""}>${esc(new Date(x.year,x.month-1,1).toLocaleDateString(AR()?"ar-OM":"en-GB",{month:"long",year:"numeric"}))}</option>`).join("")}</select></label></div>
   <div class="adm-row one"><label>${T("الموظف","Employee")}<select id="aS">${mo.staff.map((x,i)=>`<option value="${i}" ${i===st.s?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label></div>
@@ -1680,9 +1747,7 @@ function draw(){
   <div class="adm-days">${Array.from({length:nd},(_,i)=>{ const d=i+1, w=(first+i)%7; return `<button type="button" class="adm-d ${sel.has(d)?"sel":""} ${chgKey(d)?"chg":""}" data-ad="${d}"><i>${WD[w][AR()?0:1]}</i><b>${d}</b><span>${esc(sf.days[i]||"")}</span></button>`; }).join("")}</div>
   <div class="adm-codes">${codes.map(c=>`<button type="button" class="adm-c" data-ac="${esc(c)}">${esc(c)}</button>`).join("")}</div>
   <div class="adm-chg" id="aChg">${pend.map(p=>`<div dir="ltr" style="text-align:left">• ${esc(p.n)} · ${p.d}/${p.m.slice(5)}/${p.m.slice(0,4)} · ${esc(p.o)} → <b style="color:#E2733A">${esc(p.v)}</b></div>`).join("")}</div>
-  <div class="adm-act"><button class="adm-b pri" id="aSave" ${pend.length?"":"disabled"}>${T("حفظ ونشر","Save and publish")} ${pend.length?`(${pend.length})`:""}</button><button class="adm-b" id="aUndo" ${pend.length?"":"disabled"}>${T("تراجع عن الكل","Undo all")}</button></div>
-  <div class="adm-st" id="aSt"></div>
-  <button class="adm-lnk" id="aForget">${T("إزالة المفتاح من هذا الجهاز","Remove token from this device")}</button></div>`;
+`+foot();
   P.querySelector("#aR").onchange=e=>{ st={r:+e.target.value,m:0,s:0}; sel.clear(); draw(); };
   P.querySelector("#aM").onchange=e=>{ st.m=+e.target.value; st.s=0; sel.clear(); draw(); };
   P.querySelector("#aS").onchange=e=>{ st.s=+e.target.value; sel.clear(); draw(); };
@@ -1691,9 +1756,7 @@ function draw(){
     const v=b.dataset.ac; [...sel].sort((a,b)=>a-b).forEach(d=>{ const old=sf.days[d-1]; if(old===v) return; const ex=pend.find(p=>p.r===ro.id&&p.m===mo.key&&p.n===sf.name&&p.d===d);
       if(ex){ ex.v=v; if(ex.o===v) pend.splice(pend.indexOf(ex),1); } else pend.push({r:ro.id,m:mo.key,n:sf.name,d,o:old,v}); sf.days[d-1]=v; });
     sel.clear(); if(window.__rerender) window.__rerender(); draw(); });
-  P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; if(window.__rerender) window.__rerender(); draw(); };
-  P.querySelector("#aForget").onclick=()=>{ if(!confirmBox()) return; try{localStorage.removeItem("frm_gh_tok")}catch(e){} P.hidden=true; const f=document.getElementById("admFab"); if(f) f.remove(); };
-  P.querySelector("#aSave").onclick=save;
+  wire();
 }
 function confirmBox(){ return true; }
 function find(obj,p){ const r=obj.rosters.find(x=>x.id===p.r); const m=r&&r.months.find(x=>x.key===p.m); return m&&m.staff.find(x=>x.name===p.n); }
@@ -1708,6 +1771,8 @@ async function save(){
     const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64u8(e.iv)},k0,b64u8(e.data));
     const obj=JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
     pend.forEach(p=>{ const sf=find(obj,p); if(!sf) throw new Error("not found: "+p.n); sf.days[p.d-1]=p.v; });
+    if(dTK){ TK.items=TK.items.filter(x=>((x.ar||{}).t||"").trim()||((x.en||{}).t||"").trim()); obj.ticker=clone(TK); }
+    if(dPH){ PH.groups.forEach(g=>g.items=g.items.filter(x=>(x.title.ar||x.title.en||"").trim()||(x.nums||[]).length)); obj.phones=clone(PH); }
     const gz=new Uint8Array(await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
     const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
     const k1=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt"]);
@@ -1716,10 +1781,10 @@ async function save(){
     const file="window.ENC="+JSON.stringify(ENC2)+";\n";
     const H={Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"};
     const g=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BR}`,{headers:H,cache:"no-store"}); const gj=await g.json(); if(!g.ok) throw new Error(gj.message||g.status);
-    const msg="Roster update: "+[...new Set(pend.map(p=>p.n))].join(", ")+" ("+pend.length+" day"+(pend.length>1?"s":"")+")";
+    const parts=[]; if(pend.length) parts.push("Roster update: "+[...new Set(pend.map(p=>p.n))].join(", ")+" ("+pend.length+" day"+(pend.length>1?"s":"")+")"); if(dTK) parts.push("Ticker update"); if(dPH) parts.push("Emergency contacts update"); const msg=parts.join(" + ");
     const put=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:msg,content:btoa(file),sha:gj.sha,branch:BR})});
     const pj=await put.json(); if(!put.ok) throw new Error(pj.message||put.status);
-    window.ENC=ENC2; pend=[]; draw(); const s2=P.querySelector("#aSt"); s2.className="adm-st ok";
+    window.ENC=ENC2; if(dTK) window.ROSTER.ticker=clone(TK); if(dPH) window.ROSTER.phones=clone(PH); pend=[]; TK=null; PH=null; dTK=dPH=false; if(window.__tkDraw) window.__tkDraw(); draw(); const s2=P.querySelector("#aSt"); s2.className="adm-st ok";
     s2.textContent=T("تم الحفظ والنشر ✓ سيظهر التحديث للفريق خلال دقيقة إلى دقيقتين.","Saved and published ✓ The team will see it within 1 to 2 minutes.");
   }catch(err){ s.className="adm-st err"; s.textContent=T("لم يتم الحفظ: ","Not saved: ")+err.message; btn.disabled=false; }
 }
@@ -1731,16 +1796,16 @@ if(window.ROSTER) window.__admInit();
 
 <script>
 (function(){
-const M={"ar": [["رسالتنا", "ندعم الخط الأول (العمليات البنكية) في حماية عملائنا والبنك، من خلال اكتشاف الاحتيال ومنعه والتعامل معه بسرعة ودقة ونزاهة."], ["حماية العملاء", "صون أموال العملاء وبياناتهم وثقتهم."], ["منع الاحتيال", "الكشف الاستباقي عن العمليات الاحتيالية وإيقافها."], ["الحد من المخاطر", "تقليل الخسائر المالية والسمعية للبنك."], ["التعاون", "العمل مع الفرق الداخلية والبنوك المحلية والدولية لتعزيز الحماية."], ["آداب الهاتف", "التأكد من توفر جميع البيانات والمستندات قبل إجراء المكالمة."], ["آداب الهاتف", "التحية المهنية والتعريف بالاسم والقسم بشكل واضح."], ["آداب الهاتف", "التحدث بوضوح باستخدام لغة مهنية وتجنب العبارات العامية أو غير الدقيقة."], ["آداب الهاتف", "الحفاظ على نبرة إيجابية ومحترمة طوال المكالمة."], ["آداب الهاتف", "الاستماع باهتمام دون مقاطعة مع تدوين الملاحظات عند الحاجة."], ["آداب الهاتف", "الإجابة على الاستفسارات بوضوح، وتأكيد التفاصيل، وتقديم الحلول أو الخطوات التالية."], ["آداب الهاتف", "جعل المكالمة مركزة ومباشرة وتجنب الإطالة غير الضرورية."], ["آداب الهاتف", "الحفاظ على سرية المعلومات البنكية أو الحساسة أثناء المكالمة وبعدها."], ["آداب الهاتف", "تلخيص النقاط الأساسية، وإبداء الشكر، وإنهاء المكالمة باحترافية وأدب."]], "en": [["Our Mission", "We are the second line of defence, supporting the first line (business operations) in protecting our customers and the bank by detecting, preventing, and responding to fraud with speed, accuracy, and integrity."], ["Customer Protection", "Safeguarding customers' funds, data, and trust."], ["Fraud Prevention", "Proactively identifying and blocking fraudulent transactions."], ["Risk Mitigation", "Minimising financial and reputational losses for the bank."], ["Collaboration", "Working with internal teams and external banks to strengthen defences."], ["Phone etiquette", "Availability of all required data and documents before making a call."], ["Phone etiquette", "A professional greeting and clear introduction of name and department."], ["Phone etiquette", "Clear speech, use of professional language, and avoidance of slang or ambiguous terms."], ["Phone etiquette", "Maintaining a positive and respectful tone throughout the conversation."], ["Phone etiquette", "Active listening without interruption and documenting notes when necessary."], ["Phone etiquette", "Addressing inquiries with clarity, confirming details, and providing solutions or next steps."], ["Phone etiquette", "Keeping the conversation focused and concise, avoiding unnecessary prolongation."], ["Phone etiquette", "Safeguarding banking or sensitive information during and after the call."], ["Phone etiquette", "Summarizing key points, expressing appreciation, and closing the call politely."]]};
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const AV={"ar": ["مشاركة اسم المستخدم وكلمة المرور لبرامج المؤسسة مع زملاء العمل.", "مشاركة بيانات العملاء مع الأهل أو الأقارب أو الأصدقاء أو زملاء العمل.", "النقر على الروابط غير الموثوقة في البريد الإلكتروني، لأنها تسبب انتهاك البيانات والثغرات الأمنية.", "مشاركة بطاقات الدخول للمؤسسة أو انتحال شخصية موظف لتسجيل الدخول والخروج.", "استخدام البريد الإلكتروني الخاص بالمؤسسة للمراسلات الخارجية.", "ترك جهازك مفتوحاً بدون قفل، لأن ذلك يعرّضه لمخاطر كبيرة.", "ترك ملاحظات العملاء التي تحتوي على أرقام الحسابات أو الهواتف أو الإيداعات أو السحوبات على الطاولة."], "en": ["sharing usernames and passwords for bank systems with colleagues.", "sharing customer data with family, relatives, friends or colleagues.", "clicking untrusted links in emails, as they lead to data breaches and security vulnerabilities.", "sharing building access cards or impersonating an employee to sign in and out.", "using the corporate email for external communications.", "leaving your device unlocked, which exposes it to significant risk.", "leaving customer notes with account numbers, phone numbers, deposits or withdrawals on the desk."]};
 function run(T){ (function fit(){ const w=T.scrollWidth/2; if(!w){ return setTimeout(fit,300); } T.style.setProperty("--d",Math.max(30,w/55)+"s"); T.style.animation="none"; void T.offsetWidth; T.style.animation=""; })(); }
 function draw(){ const T=document.getElementById("tkT"), lb=document.getElementById("tkL"); if(!T) return;
   const ar=document.documentElement.lang==="ar"; lb.textContent=ar?"مرحباً بكم":"Welcome";
-  let list=M[ar?"ar":"en"].map(m=>`<span class="tk-m" dir="${ar?"rtl":"ltr"}"><span class="tk-c">${esc(m[0])}</span><span>${esc(m[1])}</span></span>`).concat(AV[ar?"ar":"en"].map(t=>`<span class="tk-m" dir="${ar?"rtl":"ltr"}"><span class="tk-c tk-av">${ar?"تجنّب":"Avoid"}</span><span>${esc(t)}</span></span>`));
+  const IT=(((window.ROSTER||{}).ticker||{}).items||[]).filter(x=>x&&x[ar?"ar":"en"]&&(x[ar?"ar":"en"].t||"").trim()); if(!IT.length){ T.innerHTML=""; return; }
+  let list=IT.map(x=>{ const v=x[ar?"ar":"en"], av=x.type==="avoid"; return `<span class="tk-m" dir="${ar?"rtl":"ltr"}"><span class="tk-c${av?" tk-av":""}">${esc(av?(ar?"تجنّب":"Avoid"):(v.l||""))}</span><span>${esc(v.t)}</span></span>`; });
   if(ar) list=list.reverse();
   const one=list.join(""); T.innerHTML=one+one; T.classList.toggle("r",ar);
   (function fit(){ const w=T.scrollWidth/2; if(!w){ return setTimeout(fit,300); } T.style.setProperty("--d",Math.max(30,w/55)+"s"); T.style.animation="none"; void T.offsetWidth; T.style.animation=""; })(); }
+window.__tkDraw=draw;
 const tk=document.getElementById("tk"); if(tk) tk.addEventListener("click",()=>tk.classList.toggle("p"));
 function place(){ const t=document.getElementById("tks"), v=document.getElementById("view"), app=document.getElementById("app"); if(!t||!v) return;
   if(window.innerWidth>=700){ if(t.nextElementSibling!==v) v.parentNode.insertBefore(t,v); }
