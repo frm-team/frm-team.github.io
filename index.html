@@ -117,6 +117,30 @@
   .btns{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
   .btns .ghost{justify-self:auto}
   .ghost.key{display:flex;align-items:center;gap:8px}
+  .ghost.tel{display:flex;align-items:center;gap:8px}
+  @media (max-width:699px){ .btns{display:grid;grid-template-columns:1fr 1fr auto;gap:8px} .btns .ghost.key,.btns .ghost.tel{justify-content:center;white-space:normal;line-height:1.25;text-align:center;padding:10px 10px;min-height:52px;font-size:14.5px} }.ghost.tel svg{width:16px;height:16px;color:var(--accent)}
+  .tl-in{color:var(--muted);font-size:15px;line-height:1.7;margin:4px 0 14px}
+  .tl-g{margin:0 0 18px}.tl-gh{display:flex;align-items:center;gap:10px;margin:0 0 4px}.tl-gh .ic{width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;flex:none}.tl-gh .ic svg{width:18px;height:18px}
+  .tl-gh b{font-size:17px;font-weight:800}.tl-gh small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+  .tl-n{color:var(--muted);font-size:13.5px;margin:2px 0 8px;line-height:1.6}
+  .tl-c{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+  .tl-c b{font-size:15px;font-weight:800;display:block}.tl-c p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+  .tl-ns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tl-ns a,.tl-ns span{display:inline-flex;align-items:center;gap:7px;border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;text-decoration:none;direction:ltr;font-variant-numeric:tabular-nums}
+  .tl-ns a{background:var(--accent);color:#fff}.tl-ns a svg{width:14px;height:14px}
+  .tl-ns span{background:var(--card);border:1.5px solid var(--line);color:var(--ink,inherit)}.tl-ns span i{font-style:normal;color:var(--muted);font-weight:700;font-size:12px}
+  @media (min-width:700px){
+    #telModal .sheet{max-width:1240px;width:96vw;border-radius:26px;max-height:94vh;padding:20px 22px 22px}
+    #telModal{align-items:center}
+    #telList{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 16px;align-items:start}
+    #telList .tl-in{grid-column:1/-1;margin:0 0 10px}
+    #telList .tl-g{margin:0}
+    #telList .tl-c{margin:7px 0;padding:10px 12px}
+    #telList .tl-c p{font-size:12.5px;line-height:1.5}
+    #telList .tl-ns{margin-top:8px;gap:6px}
+    #telList .tl-ns a,#telList .tl-ns span{padding:7px 10px;font-size:14px}
+    #telList .tl-n{font-size:12.5px;min-height:38px}
+  }
   .ghost.key::before{content:"";width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--M) 0 33%,var(--E) 33% 66%,var(--N) 66%);box-shadow:inset 0 0 0 1.5px var(--edge)}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
   .sheet{background:var(--card);border:1.5px solid var(--line);border-radius:26px 26px 0 0;width:100%;max-width:560px;max-height:86vh;overflow-y:auto;padding:22px 20px 34px}
@@ -724,12 +748,13 @@
       <div class="combo"><select class="field" id="emp"></select></div></div>
     <button class="ghost hidden" id="allBtn" data-t="allteam">All team</button>
     <div class="row"><label for="month" data-t="month">Month</label><select class="field" id="month"></select></div>
-    <div class="btns"><button class="ghost fyb" id="fyBtn" type="button" hidden style="display:none"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.6 6.2 20l1.6-6.6L2.6 8.9l6.8-.6z"/></svg><span data-t="forYou">For you</span></button><button class="ghost key" id="keyBtn" type="button" data-t="legend">Roster key legend</button><button class="ghost theme" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
+    <div class="btns"><button class="ghost fyb" id="fyBtn" type="button" hidden style="display:none"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.6 6.2 20l1.6-6.6L2.6 8.9l6.8-.6z"/></svg><span data-t="forYou">For you</span></button><button class="ghost key" id="keyBtn" type="button" data-t="legend">Roster key legend</button><button class="ghost tel" id="telBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span data-t="phones">Emergency contacts</span></button><button class="ghost theme" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
   <div class="kg" id="kgBox"></div>
   </div>
   <main id="view"></main>
   </div>
   <div class="modal hidden" id="fyModal"><div class="sheet fys" id="fyBody"></div></div>
+  <div class="modal hidden" id="telModal"><div class="sheet"><div class="sheet-h"><h3 data-t="phones">Emergency contacts</h3><button class="ghost" id="telClose" type="button" data-t="close">Close</button></div><div id="telList"></div></div></div>
   <div class="modal hidden" id="keyModal"><div class="sheet"><div class="sheet-h"><h3 data-t="legend">Roster key legend</h3><button class="ghost" id="keyClose" type="button" data-t="close">Close</button></div><div id="keyList"></div></div></div>
   <footer data-t="internal">Internal use only</footer>
 </div>
@@ -737,12 +762,12 @@
 <script>
 (function(){ let t=null; try{t=localStorage.getItem("theme")}catch(e){} document.documentElement.dataset.theme=t||"dark"; })();
 const I18N={
- en:{created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster key legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
+ en:{phones:"Emergency contacts",phonesSub:"Important contact numbers",ext:"Ext.",created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster key legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
   light:"Light mode",dark:"Dark mode",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
   dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
   types:{M:"Morning",E:"Evening",N:"Night",OFF:"Off day","A/L":"Annual leave","S/L":"Sick leave","C/L":"Compensatory leave","H/L":"Holiday leave","Edu/L":"Education leave","M/L":"Marriage leave","F/L":"Funeral leave","T/L":"Training leave","Youth Day":"Youth Day"},
   times:{M:["7:00 AM – 3:00 PM","7:00 AM"],E:["3:00 PM – 11:00 PM","3:00 PM"],N:["11:00 PM – 7:00 AM","11:00 PM"]},rosters:{ho:"Head office",nafr:"NAFR-CBO"},other:"العربية"},
- ar:{created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"دليل رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اختر الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
+ ar:{phones:"دليل أرقام الطوارئ",phonesSub:"أرقام التواصل المهمة",ext:"تحويلة",created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"دليل رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اختر الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
   light:"الوضع الفاتح",dark:"الوضع الداكن",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
   dow:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],dowS:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],mon:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
   types:{M:"صباح",E:"مساء",N:"ليل",OFF:"إجازة أسبوعية","A/L":"إجازة سنوية","S/L":"إجازة مرضية","C/L":"إجازة تعويضية","H/L":"إجازة أعياد","Edu/L":"إجازة دراسية","M/L":"إجازة زواج","F/L":"إجازة وفاة","T/L":"إجازة تدريب","Youth Day":"إجازة الشباب"},
@@ -1455,11 +1480,19 @@ $("fyBody").addEventListener("click",e=>{ const ftr=e.target.closest(".ft tbody 
   const b=e.target.closest("[data-fy]"); if(b){ fyPage=b.dataset.fy||null; fyTab=0; fyCard=0; fyCat="all"; fyBF="all"; drawFY(); } });
 $("fyModal").addEventListener("click",e=>{ if(e.target.id==="fyModal") $("fyModal").classList.add("hidden"); });
 window.matchMedia("(min-width:1100px)").addEventListener("change",()=>{ if(!$("fyModal").classList.contains("hidden")) drawFY(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("fyModal").classList.add("hidden"); $("keyModal").classList.add("hidden"); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("fyModal").classList.add("hidden"); $("keyModal").classList.add("hidden"); $("telModal").classList.add("hidden"); } });
+function drawTel(){ const P=(window.ROSTER&&window.ROSTER.phones)||{groups:[]}, ar=LANG==="ar", T=o=>o?(ar?o.ar:o.en)||"":"", O=o=>o?(ar?o.en:o.ar)||"":"";
+  const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r="1" fill="#fff"/></svg>',bolt:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h6.5L10 22l9-12h-6.5z"/></svg>'};
+  const ph='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
+  const fmt=n=>n.length===8?n.slice(0,4)+" "+n.slice(4):n;
+  $("telList").innerHTML=(P.intro?`<p class="tl-in">${esc(T(P.intro))}</p>`:"")+(P.groups||[]).map(g=>`<section class="tl-g"><div class="tl-gh"><span class="ic">${IC[g.icon]||IC.clock}</span><div><b>${esc(T(g.title))}</b><small><bdi>${esc(O(g.title))}</bdi></small></div></div>${g.note?`<p class="tl-n">${esc(T(g.note))}</p>`:""}<div class="tl-gi">${(g.items||[]).map(it=>`<div class="tl-c"><b>${esc(T(it.title))}</b>${it.desc?`<p>${esc(T(it.desc))}</p>`:""}<div class="tl-ns">${(it.nums||[]).map(x=>x.n?`<a href="tel:+968${esc(x.n)}">${ph}${esc(fmt(x.n))}</a>`:`<span><i>${L("ext")}</i>${esc(x.x)}</span>`).join("")}</div></div>`).join("")}</div></section>`).join(""); }
+$("telBtn").onclick=()=>{ drawTel(); $("telModal").classList.remove("hidden"); };
+$("telClose").onclick=()=>$("telModal").classList.add("hidden");
+$("telModal").addEventListener("click",e=>{ if(e.target.id==="telModal") $("telModal").classList.add("hidden"); });
 $("keyBtn").onclick=()=>{ drawKey(); $("keyModal").classList.remove("hidden"); };
 $("keyClose").onclick=()=>$("keyModal").classList.add("hidden");
 $("keyModal").addEventListener("click",e=>{ if(e.target.id==="keyModal") $("keyModal").classList.add("hidden"); });
-window.__rerender=()=>{ if(!$("keyModal").classList.contains("hidden")) drawKey(); if(!$("fyModal").classList.contains("hidden")) drawFY(); drawSeg(); initMonths(true); setTheme(document.documentElement.dataset.theme); fillNames(); render(); };
+window.__rerender=()=>{ if(!$("keyModal").classList.contains("hidden")) drawKey(); if(!$("telModal").classList.contains("hidden")) drawTel(); if(!$("fyModal").classList.contains("hidden")) drawFY(); drawSeg(); initMonths(true); setTheme(document.documentElement.dataset.theme); fillNames(); render(); };
 render();
 }
 </script>
