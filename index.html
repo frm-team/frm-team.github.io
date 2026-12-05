@@ -849,6 +849,29 @@
   .fy-notes p{margin:6px 0;font-size:14px;line-height:1.65;padding-inline-start:16px;position:relative}
   .fy-notes p::before{content:"";position:absolute;inset-inline-start:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
   .fo .fy-path{background:var(--th);box-shadow:inset 0 0 0 1px var(--ln)}
+  /* orange edges */
+  header.hero{border:1.5px solid rgba(226,115,58,.55)!important}
+  .seg,#emp,#month,#allBtn,.kg-t{border:1.5px solid rgba(226,115,58,.55)!important;box-shadow:0 6px 18px -12px rgba(226,115,58,.55)}
+  .kg-t:hover,#allBtn:hover{border-color:#E5793E!important}
+  #emp:focus,#month:focus{border-color:#E5793E!important}
+  #keyBtn,#telBtn,#themeBtn{position:relative;overflow:hidden;border:1.5px solid rgba(226,115,58,.6)!important;background:linear-gradient(135deg,rgba(226,115,58,.12),rgba(226,115,58,0) 60%),var(--card);box-shadow:0 6px 18px -10px rgba(226,115,58,.6)}
+  #keyBtn::after,#telBtn::after,#themeBtn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:shSweep 4.5s ease-in-out infinite;pointer-events:none}
+  #telBtn::after{animation-delay:.5s} #themeBtn::after{animation-delay:1s}
+  @media (prefers-reduced-motion:reduce){ #keyBtn::after,#telBtn::after,#themeBtn::after{animation:none;display:none} }
+  .combo:has(#emp){position:relative}
+  .combo:has(#emp)::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:200% 0;animation:shGlide 4.5s ease-in-out infinite;animation-delay:1.5s}
+  @keyframes shGlide{0%,60%{background-position:200% 0}100%{background-position:-100% 0}}
+  #allBtn{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(226,115,58,.12),rgba(226,115,58,0) 60%),var(--card)}
+  #allBtn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:shSweep 4.5s ease-in-out infinite;animation-delay:2s;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){ .combo:has(#emp)::after,#allBtn::after{animation:none;display:none} }
+  @media (max-width:699px){ .combo:has(#emp)::after{border-radius:14px} }
+  .lsw i,[data-theme="light"] .lsw i{width:5px;background:linear-gradient(180deg,#F08A3E,#E2733A 55%,#C95F2A);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);border-radius:1px}
+  #pw{border:1.5px solid rgba(226,115,58,.55)!important;box-shadow:0 6px 18px -12px rgba(226,115,58,.55)}
+  #pw:focus{border-color:#E5793E!important}
+  .lk-cr{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+  .lk-cr b{color:#E5793E;font-weight:800}
+  .lk-en{display:none} [lang="en"] .lk-ar{display:none} [lang="en"] .lk-en{display:inline}
+  body:has(#lock.hidden) .lk-cr{display:none}
 </style>
 </head>
 <body>
@@ -890,7 +913,7 @@
   <div class="modal hidden" id="fyModal"><div class="sheet fys" id="fyBody"></div></div>
   <div class="modal hidden" id="telModal"><div class="sheet"><div class="sheet-h"><h3 data-t="phones">Emergency contacts</h3><button class="ghost" id="telClose" type="button" data-t="close">Close</button></div><div id="telList"></div></div></div>
   <div class="modal hidden" id="keyModal"><div class="sheet"><div class="sheet-h"><h3 data-t="legend">Roster key legend</h3><button class="ghost" id="keyClose" type="button" data-t="close">Close</button></div><div id="keyList"></div></div></div>
-  <footer data-t="internal">Internal use only</footer>
+  <footer><span data-t="internal">Internal use only</span><span class="lk-cr"><span class="lk-ar">إعداد: <b>بدر العجمي</b></span><span class="lk-en">Created by <b>Bader Al Ajmi</b></span></span></footer>
 </div>
 <script src="data.js"></script>
 <script>
