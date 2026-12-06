@@ -1851,7 +1851,7 @@ $("fyBody").addEventListener("click",e=>{ const ftr=e.target.closest(".ft tbody 
   const cc=e.target.closest("[data-fyc]"); if(cc&&fyCB){ fyCat=cc.dataset.fyc; const ok=j=>fyCat==="all"||fyCB.items[j].cat===fyCat;
     document.querySelectorAll("[data-fyc]").forEach(x=>x.classList.toggle("on",x===cc)); document.querySelectorAll("[data-fyk]").forEach(x=>x.classList.toggle("hide",!ok(+x.dataset.fyk)));
     if(!ok(fyCard)){ const f=fyCB.items.findIndex((c,j)=>ok(j)); if(f>=0) fyPick(f); } else fyCenter(); return; }
-  const b=e.target.closest("[data-fy]"); if(b){ if(!b.dataset.fy&&(fyDesk()||window.__fyDirect)){ $("fyModal").classList.add("hidden"); return; } fyPage=b.dataset.fy||null; fyTab=0; fyCard=0; fyCat="all"; fyBF="all"; drawFY(); } });
+  const b=e.target.closest("[data-fy]"); if(b){ if(!b.dataset.fy&&window.__fyDirect){ $("fyModal").classList.add("hidden"); return; } fyPage=b.dataset.fy||null; fyTab=0; fyCard=0; fyCat="all"; fyBF="all"; drawFY(); } });
 $("fyModal").addEventListener("click",e=>{ if(e.target.id==="fyModal") $("fyModal").classList.add("hidden"); });
 window.matchMedia("(min-width:1100px)").addEventListener("change",()=>{ if(!$("fyModal").classList.contains("hidden")) drawFY(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("fyModal").classList.add("hidden"); $("keyModal").classList.add("hidden"); $("telModal").classList.add("hidden"); const bp=document.getElementById("bdPop"); if(bp) bp.classList.add("hidden"); } });
@@ -2053,7 +2053,7 @@ function drawPH(){
   wire(); }
 function staffNames(){ const out=[]; R().forEach(r=>{ const m=r.months[r.months.length-1]; (m&&m.staff||[]).forEach(x=>{ if(!out.includes(x.name)) out.push(x.name); }); }); return out; }
 const waNorm=v=>{ let d=String(v||"").replace(/[^\d]/g,""); if(d.length===8) d="968"+d; return d; };
-const WA_DEF={ar:"السلام عليكم،\n\nتم تحديث جدول مناوباتك لشهر {month}:\n\n{changes}\n\nللاطلاع على جدولك الكامل:\nhttps://frm-team.github.io\n\nقسم إدارة مخاطر الاحتيال",en:"Hello {name},\n\nYour {month} roster has been updated:\n\n{changes}\n\nView your full roster:\nhttps://frm-team.github.io\n\nFraud Risk Management"};
+const WA_DEF={ar:"",en:"Hello {name},\n\nYour {month} roster has been updated:\n\n{changes}\n\nView your full roster:\nhttps://frm-team.github.io\n\nFraud Risk Management"};
 function waLoad(){ const c=(window.ROSTER&&window.ROSTER.contacts)||{}, t=(window.ROSTER&&window.ROSTER.waTpl)||{}; const names=staffNames(); const L=names.map(n=>({n,p:String(c[n]||"").replace(/^968/,"")})); Object.keys(c).forEach(k=>{ if(!names.includes(k)) L.push({n:k,p:String(c[k]).replace(/^968/,"")}); }); return {list:L,tpl:{ar:t.ar!=null?t.ar:WA_DEF.ar,en:t.en!=null?t.en:WA_DEF.en}}; }
 function waDump(w){ const o={}; w.list.forEach(x=>{ const n=String(x.n||"").trim(), v=waNorm(x.p); if(n&&v) o[n]=v; }); return o; }
 function drawWA(){
