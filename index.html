@@ -801,6 +801,11 @@
   .yt-h{display:block;text-align:center;font-size:15px;font-weight:800;line-height:1.45;color:var(--ink);margin:4px 0 4px;justify-content:center}
   .yt-p{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
   .yt-p img{width:100%;height:100%;object-fit:cover;display:block}
+  .yt-ld{position:absolute;inset:0;background:#000 center/cover no-repeat;display:grid;place-items:center;z-index:1}
+  .yt-ld::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .yt-ld i{position:relative;width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#E2733A;animation:ytSpin .8s linear infinite}
+  @keyframes ytSpin{to{transform:rotate(360deg)}}
+  .yt iframe{transition:opacity .25s}
   .yt-b{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(226,115,58,.92);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .2s}
   .yt-b svg{width:30px;height:30px;margin-inline-start:4px}
   [dir="rtl"] .yt-b svg{margin-inline-start:0;margin-inline-end:-4px}
@@ -1720,7 +1725,7 @@ function drawFY(){
   mccApply(); cdsAll(); const q=$("fyQ"); if(q){ q.addEventListener("input",()=>fySearch(q.value)); $("fyQx").onclick=()=>{ q.value=""; fySearch(""); q.focus(); }; fySearch(""); }
 }
 $("fyBtn").onclick=()=>{ FYG=null; fyPage=null; window.__fyDirect=false; drawFY(); $("fyModal").classList.remove("hidden"); };
-document.addEventListener("click",e=>{ const g=e.target.closest("[data-kg]"); if(!g) return; FYG=g.dataset.kg; fyPage=g.dataset.open||null; window.__fyDirect=!!g.dataset.open; drawFY(); $("fyModal").classList.remove("hidden"); });
+document.addEventListener("click",e=>{ const g=e.target.closest("[data-kg]"); if(!g) return; FYG=g.dataset.kg; fyPage=g.dataset.open||null; window.__fyDirect=!!g.dataset.open; if(g.dataset.kg==="aware"&&window.__ytWarm) window.__ytWarm(); drawFY(); $("fyModal").classList.remove("hidden"); });
 document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(drawKG,0); });
 $("fyBody").addEventListener("click",e=>{ const ftr=e.target.closest(".ft tbody tr:not(.ft-sub)"); if(ftr){ const td=e.target.closest("td"), on=td&&td.classList.contains("hc"); ftr.closest("tbody").querySelectorAll("tr.hl").forEach(x=>x.classList.remove("hl")); ftr.closest("tbody").querySelectorAll("td.hc").forEach(x=>x.classList.remove("hc")); if(!on){ ftr.classList.add("hl"); if(td) td.classList.add("hc"); } } const x=e.target.closest("[data-fyx]"); if(x){ $("fyModal").classList.add("hidden"); return; } const bf=e.target.closest("[data-fbf]"); if(bf){ fyBF=bf.dataset.fbf; drawFY(); return; }
   const pr=e.target.closest("[data-fyprint]"); if(pr){ document.body.classList.add("fo-printing"); window.print(); setTimeout(()=>document.body.classList.remove("fo-printing"),500); return; }
@@ -1738,8 +1743,13 @@ function bdOpen(id){ const m=(window.__BOARD||{})[id]; if(!m) return; let P=docu
   const ar=LANG==="ar", oth=ar?m.name.en:m.name.ar;
   P.innerHTML=`<div class="bp" dir="${ar?"rtl":"ltr"}"><div class="bp-big"><img src="${esc(m.img||"")}" alt=""></div><div class="bp-body"><button type="button" class="bp-x" aria-label="close">×</button><div class="bp-h"><img src="${esc(m.img||"")}" alt=""><div><b>${esc(tx(m.name))}</b><small>${esc(tx(m.role))}</small><em><bdi>${esc(oth)}</bdi></em></div></div>${((m.bio||{})[ar?"ar":"en"]||[]).map(t=>`<p>${esc(t)}</p>`).join("")}</div></div>`;
   P.classList.remove("hidden"); }
-document.addEventListener("click",e=>{ const y=e.target.closest(".yt-p[data-yt]"); if(!y) return; e.preventDefault(); const id=y.dataset.yt;
-  y.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="video" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; },true);
+(function(){ let warm=false; const W=()=>{ if(warm) return; warm=true; ["https://www.youtube-nocookie.com","https://www.youtube.com","https://i.ytimg.com","https://www.google.com","https://static.doubleclick.net","https://jnn-pa.googleapis.com"].forEach(h=>{ const l=document.createElement("link"); l.rel="preconnect"; l.href=h; l.crossOrigin=""; document.head.appendChild(l); }); };
+  ["pointerover","touchstart","pointerdown","focusin"].forEach(t=>document.addEventListener(t,e=>{ if(e.target.closest&&e.target.closest(".yt-p[data-yt]")) W(); },{passive:true,capture:true}));
+  window.__ytWarm=W; })();
+document.addEventListener("click",e=>{ const y=e.target.closest(".yt-p[data-yt]"); if(!y) return; e.preventDefault(); const id=y.dataset.yt, box=y.parentElement; if(window.__ytWarm) window.__ytWarm();
+  const im=y.querySelector("img"), bg=im?im.src:"";
+  box.innerHTML=`<div class="yt-ld"${bg?` style="background-image:url('${bg.replace(/'/g,"%27")}')"`:""}><i></i></div><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="video" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="opacity:0"></iframe>`;
+  const fr=box.querySelector("iframe"), ld=box.querySelector(".yt-ld"); const show=()=>{ fr.style.opacity="1"; if(ld) ld.remove(); }; fr.addEventListener("load",show,{once:true}); setTimeout(show,6000); },true);
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-bio]"); if(b){ e.preventDefault(); e.stopPropagation(); bdOpen(b.dataset.bio); } },true);
 function drawTel(){ const P=(window.ROSTER&&window.ROSTER.phones)||{groups:[]}, ar=LANG==="ar", T=o=>o?(ar?o.ar:o.en)||"":"", O=o=>o?(ar?o.en:o.ar)||"":"";
   const IC={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r="1" fill="#fff"/></svg>',bolt:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h6.5L10 22l9-12h-6.5z"/></svg>'};
