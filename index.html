@@ -408,6 +408,9 @@
   .lock-t{font-size:28px;font-weight:800}
   .lock-p{color:var(--muted);font-size:16px;margin:8px 0 24px}
   #lockForm{display:grid;gap:14px}
+  .pw-saved{display:flex;align-items:center;justify-content:center;gap:7px;margin:-4px 0 0;font-size:13px;font-weight:600;color:#E5793E;text-align:center;line-height:1.5}
+  .pw-saved svg{width:16px;height:16px;flex:none}
+  .pw-saved.hidden{display:none}
   .rem{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-size:14px}
   .lock-btn{justify-content:center;padding:15px}
   .err{color:#E73221;font-weight:700}
@@ -1062,6 +1065,7 @@
     <p class="lock-p" data-t="enterpw">Enter the team password to view the roster.</p>
     <form id="lockForm" autocomplete="off">
       <div class="pw-w"><input class="field" id="pw" type="password" placeholder="Password" data-tp="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" class="pw-eye" id="pwEye" aria-label="Show password"><svg class="e1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="e2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <div class="pw-saved hidden" id="pwSaved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="pwSaved">Password saved on this device. Tap Unlock to continue.</span></div>
       <label class="rem"><input type="checkbox" id="remember" checked> <span data-t="remember">Remember on this device</span></label>
       <button class="cta lock-btn" type="submit" data-t="unlock">Unlock</button>
       <div class="err hidden" id="err" data-t="wrong">Wrong password. Try again.</div>
@@ -1084,18 +1088,18 @@
   <div class="modal hidden" id="fyModal"><div class="sheet fys" id="fyBody"></div></div>
   <div class="modal hidden" id="telModal"><div class="sheet"><div class="sheet-h"><h3 data-t="phones">Emergency Contacts</h3><button class="ghost" id="telClose" type="button" data-t="close">Close</button></div><div id="telList"></div></div></div>
   <div class="modal hidden" id="keyModal"><div class="sheet"><div class="sheet-h"><h3 data-t="legend">Roster Legend</h3><button class="ghost" id="keyClose" type="button" data-t="close">Close</button></div><div id="keyList"></div></div></div>
-  <footer><span data-t="internal">Internal use only</span><span class="lk-cr"><span class="lk-ar">إعداد: <b>بدر العجمي</b></span><span class="lk-en">Created by <b>Bader Al Ajmi</b></span></span></footer>
+  <footer><span data-t="internal">Internal use only</span></footer>
 </div>
 <script src="data.js"></script>
 <script>
 (function(){ let t=null; try{t=localStorage.getItem("theme")}catch(e){} document.documentElement.dataset.theme=t||"dark"; })();
 const I18N={
- en:{phones:"Emergency Contacts",phonesSub:"Important contact numbers",ext:"Ext.",created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster Legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
+ en:{phones:"Emergency Contacts",phonesSub:"Important contact numbers",ext:"Ext.",created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster Legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",pwSaved:"Password saved on this device. Tap Unlock to continue.",pwDots:"••••••••",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
   light:"Light mode",dark:"Dark mode",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
   dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
   types:{M:"Morning",E:"Evening",N:"Night",OFF:"Off day","A/L":"Annual leave","S/L":"Sick leave","C/L":"Compensatory leave","H/L":"Holiday leave","Edu/L":"Education leave","M/L":"Marriage leave","F/L":"Funeral leave","T/L":"Training leave","Youth Day":"Youth Day"},
   times:{M:["7:00 AM – 3:00 PM","7:00 AM"],E:["3:00 PM – 11:00 PM","3:00 PM"],N:["11:00 PM – 7:00 AM","11:00 PM"]},rosters:{ho:"Head office",nafr:"NAFR-CBO"},other:"العربية"},
- ar:{phones:"أرقام الطوارئ",phonesSub:"أرقام التواصل المهمة",ext:"تحويلة",created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اختر الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
+ ar:{phones:"أرقام الطوارئ",phonesSub:"أرقام التواصل المهمة",ext:"تحويلة",created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",pwSaved:"كلمة المرور محفوظة على هذا الجهاز. اضغط دخول للمتابعة.",pwDots:"••••••••",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اختر الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
   light:"الوضع الفاتح",dark:"الوضع الداكن",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
   dow:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],dowS:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],mon:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
   types:{M:"صباح",E:"مساء",N:"ليل",OFF:"إجازة أسبوعية","A/L":"إجازة سنوية","S/L":"إجازة مرضية","C/L":"إجازة تعويضية","H/L":"إجازة أعياد","Edu/L":"إجازة دراسية","M/L":"إجازة زواج","F/L":"إجازة وفاة","T/L":"إجازة تدريب","Youth Day":"إجازة الشباب"},
@@ -1150,15 +1154,24 @@ async function unlock(pw,remember){
   document.getElementById("app").classList.remove("hidden");
   boot(); if(window.__tkDraw) window.__tkDraw(); if(window.__admInit) window.__admInit(); return true;
 }
+window.__unlock=unlock;
+let SAVED_PW=null; try{ SAVED_PW=localStorage.getItem("frm_pw"); }catch(e){}
+function savedUI(){ const f=document.getElementById("pw"), h=document.getElementById("pwSaved");
+  if(SAVED_PW){ f.dataset.tp="pwDots"; f.placeholder=L("pwDots"); h.classList.remove("hidden"); document.getElementById("remember").checked=true; }
+  else { f.dataset.tp="password"; f.placeholder=L("password"); h.classList.add("hidden"); } }
+savedUI(); window.__savedUI=savedUI;
+document.getElementById("pw").addEventListener("input",e=>{ document.getElementById("pwSaved").classList.toggle("hidden", !SAVED_PW || !!e.target.value); });
 document.getElementById("lockForm").addEventListener("submit", async ev=>{
   ev.preventDefault();
   const er=document.getElementById("err");
   if(!(window.crypto&&crypto.subtle)){ er.textContent=LANG==="ar"?"المتصفح لا يدعم فتح الصفحة. افتح الرابط في Safari أو Chrome وحدّث الجهاز.":"This browser cannot open the page. Open the link in Safari or Chrome and update the device."; er.classList.remove("hidden"); return; }
-  const ok=await unlock(document.getElementById("pw").value, document.getElementById("remember").checked);
+  const typed=document.getElementById("pw").value, useSaved=!typed && !!SAVED_PW, pv=useSaved?SAVED_PW:typed;
+  const ok=await unlock(pv, document.getElementById("remember").checked);
+  if(!ok && useSaved){ try{localStorage.removeItem("frm_pw")}catch(e){} SAVED_PW=null; savedUI(); }
   er.textContent=(LANG==="ar"?"كلمة المرور غير صحيحة، حاول مرة أخرى.":"Wrong password. Try again.");
   er.classList.toggle("hidden", ok);
+  if(ok && window.__bioAfter) setTimeout(()=>window.__bioAfter(pv,true),400);
 });
-(async()=>{ let pw=null; try{pw=localStorage.getItem("frm_pw")}catch(e){} if(pw && !(await unlock(pw,true))){ try{localStorage.removeItem("frm_pw")}catch(e){} } })();
 function boot(){ setTimeout(()=>{ if(window.drawKG) window.drawKG(); },0);
 const TYPES = {
   M:   {label:"Morning", color:"var(--M)", work:true, h:.70},
@@ -2222,5 +2235,89 @@ draw();
 <script>(function(){ const b=document.getElementById("pwEye"), i=document.getElementById("pw"); if(!b||!i) return;
  b.addEventListener("click",()=>{ const sh=i.type==="password"; i.type=sh?"text":"password"; b.classList.toggle("on",sh); b.setAttribute("aria-label",sh?"Hide password":"Show password"); i.focus(); }); })();
 if(window.drawKG) window.drawKG();</script>
+<style>
+.bio-btn{display:none;width:100%;box-sizing:border-box;align-items:center;justify-content:center;gap:10px;height:54px;margin:0 0 6px;border-radius:14px;border:1.5px solid #E2733A;background:transparent;color:#E2733A;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.bio-btn.on{display:flex}.bio-btn svg{width:26px;height:26px}
+.bio-or{display:none;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;margin:14px 0}.bio-or.on{display:flex}.bio-or:before,.bio-or:after{content:"";flex:1;height:1px;background:var(--line)}
+.bio-msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+#bioSheet{position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#bioSheet[hidden]{display:none}
+.bio-p{width:min(520px,100%);background:var(--card);color:var(--ink);border-radius:26px 26px 0 0;padding:24px 22px calc(26px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.bio-ic{width:86px;height:86px;margin:0 auto 14px;border-radius:24px;background:rgba(226,115,58,.12);color:#E2733A;display:grid;place-items:center}.bio-ic svg{width:52px;height:52px}
+.bio-p h3{margin:0 0 8px;font-size:19px}.bio-p p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.6}
+.bio-go{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;height:52px;line-height:52px;border-radius:14px;background:#E2733A;color:#fff;font-weight:800;font-size:15.5px}
+.bio-no{all:unset;cursor:pointer;display:inline-block;margin-top:14px;color:var(--muted);font-weight:700;font-size:14px}
+</style>
+<div id="bioSheet" hidden><div class="bio-p"><div class="bio-ic" id="bioIc"></div><h3 id="bioT"></h3><p id="bioD"></p><button class="bio-go" id="bioGo"></button><button class="bio-no" id="bioNo"></button><div class="bio-msg" id="bioM"></div></div></div>
+<script>
+(function(){
+const FACE='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V9a5 5 0 0 1 5-5h5M34 4h5a5 5 0 0 1 5 5v5M44 34v5a5 5 0 0 1-5 5h-5M14 44H9a5 5 0 0 1-5-5v-5"/><path d="M16 17v4M32 17v4M24 17v10h-3M17 33c4 3.5 10 3.5 14 0"/></svg>';
+const FP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5v2M3.5 14v-2A8.5 8.5 0 0 1 7 5.2"/><path d="M7 19.5c1.2-2.4 1.8-5 1.8-7.5a3.2 3.2 0 0 1 6.4 0c0 2.2-.3 4.4-1 6.5"/><path d="M12 12c0 3.6-.8 6.7-2.5 9M16.8 19c.7-2 1-4.2 1-6.5"/></svg>';
+const KEY="frm_bio";
+const ua=navigator.userAgent||"";
+const touch=(navigator.maxTouchPoints||0)>1 && (/iPhone|iPad|iPod|Android|Mobile/i.test(ua) || /Macintosh/.test(ua));
+const apple=/iPhone|iPad|iPod|Macintosh/.test(ua);
+const ok=touch && window.PublicKeyCredential && navigator.credentials && window.isSecureContext;
+const AR=()=>document.documentElement.lang==="ar", T=(a,e)=>AR()?a:e;
+const NAME=()=>apple?T("Face ID أو Touch ID","Face ID or Touch ID"):T("البصمة","fingerprint or face");
+const ICON=()=>apple?FACE:FP;
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const e64=u=>btoa(String.fromCharCode.apply(null,new Uint8Array(u))), d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const get=()=>{ try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;} };
+const del=()=>{ try{localStorage.removeItem(KEY);}catch(e){} };
+window.__bioOn=()=>ok&&!!get();
+async function prfKey(cid,salt){
+  const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:cid}],userVerification:"required",timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+  const r=a.getClientExtensionResults(); const out=r&&r.prf&&r.prf.results&&r.prf.results.first; if(!out) throw new Error("noprf");
+  return crypto.subtle.importKey("raw",out,"AES-GCM",false,["encrypt","decrypt"]);
+}
+function idb(){ return new Promise((ok,no)=>{ const q=indexedDB.open("frm_bio",1); q.onupgradeneeded=()=>q.result.createObjectStore("k"); q.onsuccess=()=>ok(q.result); q.onerror=()=>no(q.error); }); }
+async function idbPut(k){ const d=await idb(); return new Promise((ok,no)=>{ const t=d.transaction("k","readwrite"); t.objectStore("k").put(k,"key"); t.oncomplete=()=>ok(); t.onerror=()=>no(t.error); }); }
+async function idbGet(){ const d=await idb(); return new Promise((ok,no)=>{ const q=d.transaction("k").objectStore("k").get("key"); q.onsuccess=()=>ok(q.result); q.onerror=()=>no(q.error); }); }
+async function gateKey(cid){ await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:cid}],userVerification:"required",timeout:60000}}); const k=await idbGet(); if(!k) throw new Error("nokey"); return k; }
+async function enroll(pw){
+  const salt=rnd(32);
+  const c=await navigator.credentials.create({publicKey:{rp:{name:"FRM Roster"},user:{id:rnd(16),name:"frm-team",displayName:"FRM Team"},challenge:rnd(32),
+    pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+  const r=c.getClientExtensionResults(); let key=null, mode="p";
+  if(r&&r.prf&&(r.prf.enabled||r.prf.results)){ const f=r.prf.results&&r.prf.results.first;
+    try{ key=f?await crypto.subtle.importKey("raw",f,"AES-GCM",false,["encrypt"]):await prfKey(c.rawId,salt); }catch(e){ if(e&&e.name==="NotAllowedError") throw e; key=null; } }
+  if(!key){ mode="g"; key=await crypto.subtle.generateKey({name:"AES-GCM",length:256},false,["encrypt","decrypt"]); await idbPut(key); }
+  const iv=rnd(12), ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(pw));
+  localStorage.setItem(KEY,JSON.stringify({id:e64(c.rawId),salt:e64(salt),iv:e64(iv),ct:e64(ct),m:mode}));
+  try{localStorage.removeItem("frm_pw");}catch(e){}
+}
+async function bioUnlock(){
+  const b=get(), m=document.getElementById("bioLm"); if(!b) return; m.textContent="";
+  try{ const k=b.m==="g"?await gateKey(d64(b.id)):await prfKey(d64(b.id),d64(b.salt)); const pw=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:d64(b.iv)},k,d64(b.ct)));
+    window.__bioSkip=true; const okk=await window.__unlock(pw,false); window.__bioSkip=false;
+    if(!okk){ del(); paint(); m.textContent=T("تغيّرت كلمة السر. أدخل كلمة السر الجديدة ثم فعّل "+NAME()+" من جديد.","The password has changed. Enter the new password, then enable "+NAME()+" again."); }
+  }catch(e){ if(e&&e.name==="NotAllowedError"){ m.textContent=T("تم الإلغاء. يمكنك الدخول بكلمة السر.","Cancelled. You can use the password."); } else { del(); paint(); m.textContent=T("تعذّر استخدام "+NAME()+" على هذا الجهاز. استخدم كلمة السر.","Could not use "+NAME()+" on this device. Use the password."); } }
+}
+function paint(){
+  const f=document.getElementById("lockForm"); if(!f) return;
+  let b=document.getElementById("bioBtn");
+  if(!b){ b=document.createElement("button"); b.type="button"; b.id="bioBtn"; b.className="bio-btn"; b.onclick=bioUnlock;
+    const or=document.createElement("div"); or.id="bioOr"; or.className="bio-or"; const m=document.createElement("div"); m.id="bioLm"; m.className="bio-msg";
+    f.parentNode.insertBefore(b,f); f.parentNode.insertBefore(or,f); f.appendChild(m); }
+  const on=window.__bioOn(); b.classList.toggle("on",on); document.getElementById("bioOr").classList.toggle("on",on);
+  b.innerHTML=ICON()+"<span>"+T("الدخول عبر "+NAME(),"Unlock with "+NAME())+"</span>"; document.getElementById("bioOr").textContent=T("أو","or");
+}
+window.__bioAfter=function(pw,manual){
+  if(!ok||!manual||get()) return; let skip=false; try{ skip=sessionStorage.getItem("frm_bio_skip")==="1"; }catch(e){} if(skip) return;
+  const S=document.getElementById("bioSheet"); document.getElementById("bioIc").innerHTML=ICON();
+  document.getElementById("bioT").textContent=T("تفعيل الدخول عبر "+NAME()+"؟","Enable "+NAME()+"?");
+  document.getElementById("bioD").textContent=T("في المرة القادمة افتح الجدول عبر "+NAME()+" بدل كتابة كلمة السر.","Next time, open the roster with "+NAME()+" instead of typing the password.");
+  document.getElementById("bioGo").textContent=T("تفعيل "+NAME(),"Enable "+NAME()); document.getElementById("bioNo").textContent=T("ليس الآن","Not now"); document.getElementById("bioM").textContent="";
+  S.hidden=false;
+  document.getElementById("bioNo").onclick=()=>{ S.hidden=true; try{sessionStorage.setItem("frm_bio_skip","1");}catch(e){} };
+  document.getElementById("bioGo").onclick=async()=>{ const m=document.getElementById("bioM"); m.textContent="";
+    try{ await enroll(pw); m.style.color="#1F9D57"; m.textContent=T("تم التفعيل ✓","Enabled ✓"); setTimeout(()=>S.hidden=true,900); }
+    catch(e){ m.style.color="#E5484D"; m.textContent=e&&e.name==="NotAllowedError"?T("تم الإلغاء.","Cancelled."):T("هذا الجهاز لا يدعم هذه الميزة. استمر بكلمة السر.","This device does not support this feature. Keep using the password."); } };
+};
+paint();
+document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(paint,0); });
+})();
+</script>
 </body>
 </html>
