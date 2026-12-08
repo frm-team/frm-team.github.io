@@ -780,10 +780,21 @@
   .tk-c{font-size:11.5px;font-weight:800;color:#E2733A;border:1px solid rgba(226,115,58,.5);background:rgba(226,115,58,.1);border-radius:6px;padding:3px 8px}
   @media (prefers-reduced-motion:reduce){ .tk-t{animation-duration:400s} }
   .tks{margin:14px 0}.tks .tk{margin:0}.tks .tk+.tk{margin-top:8px}
+  .tk[hidden]{display:none!important}
+  .tks .tk-l{min-width:var(--tkw,0px);box-sizing:border-box}
+  .st-m{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);padding:0 22px;border-inline-end:1px solid var(--line)}
+  .st-md{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+  .st-md svg{width:14px;height:14px}
+  .st-md.g{background:linear-gradient(135deg,#FFE08A,#F2B63D 55%,#C98A12);box-shadow:0 0 8px rgba(242,182,61,.6)}
+  .st-md.s{background:linear-gradient(135deg,#F4F6F8,#BFC5CC 55%,#8C949C)}
+  .st-md.b{background:linear-gradient(135deg,#F1C49B,#C9834B 55%,#8E5428)}
+  .st-md.o{background:linear-gradient(135deg,#F0A15F,#E2733A 55%,#B9561F)}
+  .st-m b{font-weight:800}
+  .st-m .n{color:#E2733A;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif}
   .tk-c.tk-av{background:#E2733A;color:#fff;border-color:#E2733A}
   .tk-n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff;background:#E2733A}
   .tk-a{font-weight:800;color:#E2733A}
-  @media (min-width:1100px){ .tks{grid-column:2;grid-row:1;align-self:start;margin:4px 0 0;min-width:0;position:relative;z-index:3} main#view{padding-top:56px!important} }
+  @media (min-width:1100px){ .tks{grid-column:2;grid-row:1;align-self:start;margin:4px 0 0;min-width:0;position:relative;z-index:3} main#view{padding-top:var(--tkpad,56px)!important} }
   .pcard{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;width:100%;border-radius:20px;overflow:hidden;border:1.5px solid rgba(226,115,58,.55);background:linear-gradient(160deg,rgba(226,115,58,.14),rgba(0,0,0,0) 55%),var(--card,#15161C);transition:transform .2s,border-color .2s}
   .pcard:hover{transform:translateY(-2px);border-color:#E5793E}
   .pc-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:#cfd0d4}
@@ -1072,7 +1083,7 @@
     </form>
   </div>
   <div id="app" class="hidden">
-  <div class="tks" id="tks"><div class="tk" id="tk" aria-label="Announcements"><div class="tk-l"><span class="tk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.7c0 4.7-3.2 8.4-7.5 9.7-4.3-1.3-7.5-5-7.5-9.7V5.8z"/><path d="M8.6 12.2l2.3 2.3 4.6-4.8"/></svg></span><b id="tkL"></b></div><div class="tk-w"><div class="tk-t" id="tkT"></div></div></div></div>
+  <div class="tks" id="tks"><div class="tk" id="tk" aria-label="Announcements"><div class="tk-l"><span class="tk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.7c0 4.7-3.2 8.4-7.5 9.7-4.3-1.3-7.5-5-7.5-9.7V5.8z"/><path d="M8.6 12.2l2.3 2.3 4.6-4.8"/></svg></span><b id="tkL"></b></div><div class="tk-w"><div class="tk-t" id="tkT"></div></div></div><div class="tk st" id="stk" hidden aria-label="Our Stars"><div class="tk-l"><span class="tk-i"><svg viewBox="0 0 24 24"><path fill="#FFD369" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><b id="stL"></b></div><div class="tk-w"><div class="tk-t" id="stT"></div></div></div></div>
   <div class="controls">
     <div class="sh" id="shBox"></div>
     <div class="row"><label data-t="roster">Roster</label><div class="seg" id="seg"></div></div>
@@ -2001,6 +2012,10 @@ render();
   .adm-war input{min-width:0;font-size:14px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
   .adm-war .adm-wn{flex:1} .adm-war .adm-wp{width:112px;flex:none;letter-spacing:.5px}
   .adm-wd{flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:transparent;cursor:pointer}
+  .adm-war select{flex:1;min-width:0;font-size:14px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+  .adm-war input[type=text]{min-width:0;flex:1;font-size:14px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+  .adm-war select+input[type=text]{flex:0 0 84px}
+  .st-sw{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;margin-bottom:12px;font-size:15px;cursor:pointer}.st-sw input{width:22px;height:22px;margin:0;accent-color:#E2733A;flex:none}
   .adm-h3{margin:0 0 6px;font-size:16px;font-weight:900;color:#E2733A}
   .adm-prev{white-space:pre-wrap;direction:auto;unicode-bidi:plaintext;font:13px/1.7 inherit;font-family:inherit;background:rgba(37,211,102,.08);border:1.5px solid rgba(37,211,102,.5);border-radius:12px;padding:12px;margin:10px 0 0}
   .adm-nt{padding:12px 14px}
@@ -2019,7 +2034,7 @@ const NF_CODES=["M-CBO","M-H.Office","E-CBO","E-H.Office","N-CBO","N-H.Office","
 const AR=()=>document.documentElement.lang==="ar";
 const T=(a,e)=>AR()?a:e;
 const tok=()=>{ try{return localStorage.getItem("frm_gh_tok")||"";}catch(e){return "";} };
-let pend=[], sel=new Set(), st={r:0,m:0,s:0}, tab="roster", TK=null, PH=null, dTK=false, dPH=false, WA=null, dWA=false;
+let pend=[], sel=new Set(), st={r:0,m:0,s:0}, tab="roster", TK=null, PH=null, dTK=false, dPH=false, WA=null, dWA=false, ST=null, dST=false;
 const clone=o=>JSON.parse(JSON.stringify(o||null));
 const P=document.getElementById("adm");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2041,17 +2056,17 @@ function setup(){
       localStorage.setItem("frm_gh_tok",v); s.className="adm-st ok"; s.textContent=T("تم التفعيل ✓","Enabled ✓"); setTimeout(draw,600);
     }catch(e){ s.className="adm-st err"; s.textContent=T("لم يتم التحقق: ","Verification failed: ")+e.message; } }; }
 function tabs(){ const n=(k,a,e,d)=>`<button type="button" class="adm-tb ${tab===k?"on":""}" data-tab="${k}">${T(a,e)}${d?" •":""}</button>`;
-  return `<div class="adm-tabs">${n("roster","الجدول","Roster",pend.length)}${n("tk","الشريط المتحرك","Ticker",dTK)}${n("ph","أرقام الطوارئ","Emergency contacts",dPH)}${n("wa","أرقام الواتساب","WhatsApp numbers",dWA)}</div>`; }
-function dirtyN(){ return pend.length+(dTK?1:0)+(dPH?1:0)+(dWA?1:0); }
+  return `<div class="adm-tabs">${n("roster","الجدول","Roster",pend.length)}${n("tk","الشريط المتحرك","Ticker",dTK)}${n("ph","أرقام الطوارئ","Emergency contacts",dPH)}${n("wa","أرقام الواتساب","WhatsApp numbers",dWA)}${n("st","المتميزون","Our Stars",dST)}</div>`; }
+function dirtyN(){ return pend.length+(dTK?1:0)+(dPH?1:0)+(dWA?1:0)+(dST?1:0); }
 function bar(){ const n=dirtyN(); return `<div class="adm-act adm-sv"><button class="adm-b pri" id="aSave" ${n?"":"disabled"}>${T("حفظ ونشر","Save and publish")}${n?` (${n})`:""}</button><button class="adm-b" id="aUndo" ${n?"":"disabled"}>${T("تراجع عن الكل","Undo all")}</button></div><div class="adm-st" id="aSt"></div>`; }
 function foot(){ return `<button class="adm-lnk" id="aForget">${T("إزالة المفتاح من هذا الجهاز","Remove token from this device")}</button></div>`; }
 function wire(){
   P.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; draw(); });
-  P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; TK=null; PH=null; WA=null; dTK=dPH=dWA=false; if(window.__rerender) window.__rerender(); draw(); };
+  P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; TK=null; PH=null; WA=null; ST=null; dTK=dPH=dWA=dST=false; if(window.__rerender) window.__rerender(); draw(); };
   P.querySelector("#aForget").onclick=()=>{ try{localStorage.removeItem("frm_gh_tok")}catch(e){} P.hidden=true; const f=document.getElementById("admFab"); if(f) f.remove(); };
   P.querySelector("#aSave").onclick=save; }
 function refreshSave(){ const b=P.querySelector("#aSave"), u=P.querySelector("#aUndo"), n=dirtyN(); if(b){ b.disabled=!n; b.textContent=T("حفظ ونشر","Save and publish")+(n?` (${n})`:""); } if(u) u.disabled=!n;
-  P.querySelectorAll("[data-tab]").forEach(x=>{ const k=x.dataset.tab, d=k==="tk"?dTK:k==="ph"?dPH:k==="wa"?dWA:pend.length; x.textContent=x.textContent.replace(/ •$/,"")+(d?" •":""); }); }
+  P.querySelectorAll("[data-tab]").forEach(x=>{ const k=x.dataset.tab, d=k==="tk"?dTK:k==="ph"?dPH:k==="wa"?dWA:k==="st"?dST:pend.length; x.textContent=x.textContent.replace(/ •$/,"")+(d?" •":""); }); }
 const head=(a,e,sa,se)=>`<div class="adm-p"><div class="adm-h"><div><h2>${T(a,e)}</h2><small>${T(sa,se)}</small></div><button class="adm-x" data-ax>✕</button></div>${tabs()}${bar()}`;
 const fld=(lab,val,key,ta,dir)=>`<label class="af"><span>${lab}</span>${ta?`<textarea rows="3" data-f="${key}" dir="${dir}">${esc(val||"")}</textarea>`:`<input type="text" data-f="${key}" dir="${dir}" value="${esc(val||"")}">`}</label>`;
 const mvb=(i,n,k)=>`<div class="adm-mv"><button type="button" data-${k}="up" data-i="${i}" ${i?"":"disabled"} aria-label="up">▲</button><button type="button" data-${k}="dn" data-i="${i}" ${i<n-1?"":"disabled"} aria-label="down">▼</button><button type="button" class="del" data-${k}="del" data-i="${i}" aria-label="delete">🗑</button></div>`;
@@ -2092,6 +2107,40 @@ function drawPH(){
     dPH=true; refreshSave(); }));
   G.forEach((g,gi)=>P.querySelectorAll(`[data-ph${gi}]`).forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, a=b.getAttribute("data-ph"+gi), L=g.items; if(a==="del"){ if(!confirm(T("حذف هذا الرقم؟","Delete this contact?"))) return; L.splice(i,1); } else { const j=a==="up"?i-1:i+1; [L[i],L[j]]=[L[j],L[i]]; } dPH=true; drawPH(); }));
   P.querySelectorAll("[data-addi]").forEach(b=>b.onclick=()=>{ G[+b.dataset.addi].items.push({title:{ar:"",en:""},nums:[]}); dPH=true; drawPH(); });
+  wire(); }
+const ST_AR={"Mashari Al Aufi":"مشاري العوفي","Ahmed Al Saadi":"أحمد السعدي","Bader Al Ajmi":"بدر العجمي","Muatasim Al Ghafri":"معتصم الغافري","Yousuf Ibrahim":"يوسف إبراهيم","Abdullah Ahmed":"عبدالله أحمد","Hussain Al Tamimi":"حسين التميمي","Mazin Al Faraji":"مازن الفارجي","Saif Al Zadjali":"سيف الزدجالي","Salah Al Harrasi":"صلاح الحراصي","Hudhaifa Al Hajri":"حذيفة الحجري","Omar Al Dhawi":"عمر الضاوي","Sulaiman Al Nuumani":"سليمان النعماني","Waleed Al Noufli":"وليد النوفلي","Qasim Al Jahdhami":"قاسم الجهضمي","Ali Al Busaidi":"علي البوسعيدي","Bil Arab Al Mamari":"بلعرب المعمري","Qais Al Belushi":"قيس البلوشي","Ahmed Bait Sngoor":"أحمد بيت سنقور","Salman Al Belushi":"سلمان البلوشي","Ali Al Miqbali":"علي المقبالي","Anwar Al Mabsali":"أنور المبسلي","Mohammed Al Farsi":"محمد الفارسي"};
+function stLoad(){ const S=clone((window.ROSTER&&window.ROSTER.stars)||{}); const d=new Date(); d.setMonth(d.getMonth()-1);
+  return {show:S.show!==false, month:S.month||(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")), names:Object.assign({},ST_AR,S.names||{}), cards:S.cards||[], saved:S.saved||{n:"",v:""}, merch:S.merch||[], commit:S.commit||[], team:S.team||{cards:"",amount:"",merch:""}, thanks:S.thanks||[]}; }
+function stDump(S){ const t=x=>String(x==null?"":x).trim(), used=new Set(); const o={show:!!S.show, month:t(S.month), cards:S.cards.filter(x=>t(x.n)).map(x=>({n:t(x.n),v:t(x.v)})), saved:{n:t(S.saved.n),v:t(S.saved.v)}, merch:S.merch.filter(x=>t(x.n)).map(x=>({n:t(x.n),v:t(x.v)})), commit:S.commit.map(t).filter(Boolean), team:{cards:t(S.team.cards),amount:t(S.team.amount),merch:t(S.team.merch)}, thanks:S.thanks.filter(x=>t(x.n)).map(x=>({n:t(x.n),ar:t(x.ar),en:t(x.en)}))};
+  [...o.cards,o.saved,...o.merch,...o.thanks].forEach(x=>x.n&&used.add(x.n)); o.commit.forEach(n=>used.add(n)); o.names={}; Object.keys(S.names||{}).forEach(k=>{ if(t(S.names[k])) o.names[k]=t(S.names[k]); }); return o; }
+function drawST(){
+  if(!ST&&!(window.ROSTER&&window.ROSTER.rosters)){ P.innerHTML=stale(); return wire(); }
+  if(!ST) ST=stLoad(); const S=ST, N=staffNames(); [...S.cards,S.saved,...S.merch,...S.thanks].forEach(x=>{ if(x.n&&x.n!=="*"&&!N.includes(x.n)) N.push(x.n); }); S.commit.forEach(n=>{ if(n&&!N.includes(n)) N.push(n); });
+  const sel=(k,v)=>`<select data-s="${k}" dir="ltr"><option value="">${T("اختر الموظف","Choose employee")}</option>${k.startsWith("thanks")?`<option value="*"${v==="*"?" selected":""}>${T("كل الموظفين","All team")}</option>`:""}${N.map(n=>`<option${n===v?" selected":""}>${esc(n)}</option>`).join("")}</select>`;
+  const inp=(k,v,ph,dir)=>`<input type="text" data-s="${k}" value="${esc(v||"")}" placeholder="${ph||""}" dir="${dir||"ltr"}">`;
+  const del=k=>`<button type="button" class="adm-wd" data-sd="${k}" aria-label="delete">🗑</button>`;
+  const rows=(arr,key,unit)=>arr.map((x,i)=>`<div class="adm-war"><span class="adm-no">${i+1}</span>${sel(key+"."+i+".n",x.n)}${inp(key+"."+i+".v",x.v,unit)}${del(key+"."+i)}</div>`).join("");
+  P.innerHTML=head("المتميزون","Our Stars","تكريم الموظفين في الشريط تحت شريط الترحيب","Staff recognition in the bar under the welcome ticker")+`
+  <div class="adm-grp"><label class="st-sw"><input type="checkbox" data-s="show" ${S.show?"checked":""}><b>${T("إظهار شريط المتميزين","Show the Our Stars bar")}</b></label>
+  <label class="af"><span>${T("الشهر","Month")}</span><input type="month" data-s="month" value="${esc(S.month)}" dir="ltr"></label>
+  <p class="adm-hint">${T("أي فقرة تتركها فاضية ما تظهر في الشريط. النصوص بالعربي والإنجليزي تُكتب تلقائياً.","Any empty section is hidden. The Arabic and English sentences are written automatically.")}</p></div>
+  <div class="adm-grp"><h3 class="adm-h3">⭐ ${T("أعلى إغلاق لبطاقات الاحتيال المؤكد","Most confirmed-fraud cards blocked")}</h3><p class="adm-hint">${T("بالترتيب: الأول ذهبي، الثاني فضي، الثالث برونزي.","In order: 1st gold, 2nd silver, 3rd bronze.")}</p>${rows(S.cards,"cards",T("عدد البطاقات","Cards"))}<button class="adm-b adm-add" data-sa="cards">+ ${T("إضافة موظف","Add employee")}</button></div>
+  <div class="adm-grp"><h3 class="adm-h3">🛡️ ${T("أعلى مبلغ تم إنقاذه","Highest amount saved")}</h3><div class="adm-war">${sel("saved.n",S.saved.n)}${inp("saved.v",S.saved.v,T("المبلغ بالريال","Amount OMR"))}</div></div>
+  <div class="adm-grp"><h3 class="adm-h3">🏪 ${T("أعلى إغلاق للتجار المزيفين","Most fake merchants blocked")}</h3>${rows(S.merch,"merch",T("عدد التجار","Merchants"))}<button class="adm-b adm-add" data-sa="merch">+ ${T("إضافة موظف","Add employee")}</button></div>
+  <div class="adm-grp"><h3 class="adm-h3">🕒 ${T("الالتزام والانضباط (حضور كامل)","Commitment (full attendance)")}</h3>${S.commit.map((n,i)=>`<div class="adm-war">${sel("commit."+i,n)}${del("commit."+i)}</div>`).join("")}<button class="adm-b adm-add" data-sa="commit">+ ${T("إضافة موظف","Add employee")}</button></div>
+  <div class="adm-grp"><h3 class="adm-h3">👥 ${T("إنجاز الفريق","Team achievement")}</h3>
+   <div class="af-row"><label class="af"><span>${T("مجموع البطاقات المغلقة","Total cards blocked")}</span>${inp("team.cards",S.team.cards)}</label><label class="af"><span>${T("مجموع المبالغ المنقذة (ريال)","Total saved (OMR)")}</span>${inp("team.amount",S.team.amount)}</label></div>
+   <label class="af"><span>${T("مجموع التجار المغلقين","Total merchants blocked")}</span>${inp("team.merch",S.team.merch)}</label></div>
+  <div class="adm-grp"><h3 class="adm-h3">❤️ ${T("شكر وتقدير","Thank you")}</h3><p class="adm-hint">${T("مثال للسبب: على تغطية مناوبة زميله وحرصه على استمرارية العمل","Example reason: for covering a colleague's shift and keeping the desk running")}</p>
+   ${S.thanks.map((x,i)=>`<div class="adm-card"><div class="adm-war">${sel("thanks."+i+".n",x.n)}${del("thanks."+i)}</div><div class="af-row"><label class="af"><span>${T("السبب (عربي)","Reason (Arabic)")}</span>${inp("thanks."+i+".ar",x.ar,"",'rtl')}</label><label class="af"><span>${T("السبب (إنجليزي)","Reason (English)")}</span>${inp("thanks."+i+".en",x.en)}</label></div></div>`).join("")}
+   <button class="adm-b adm-add" data-sa="thanks">+ ${T("إضافة شكر","Add a thank-you")}</button></div>
+  <details class="adm-grp"><summary class="adm-h3" style="cursor:pointer">${T("الأسماء بالعربي","Arabic names")}</summary><p class="adm-hint">${T("تظهر في الشريط العربي. عدّل أي اسم إذا كانت كتابته غير صحيحة.","Shown in the Arabic bar. Fix any spelling here.")}</p>
+   ${N.map(n=>`<label class="af adm-war"><span dir="ltr" style="flex:1">${esc(n)}</span><input type="text" data-sn="${esc(n)}" value="${esc(S.names[n]||"")}" dir="rtl"></label>`).join("")}</details>`+foot();
+  const dirty=()=>{ dST=true; refreshSave(); };
+  P.querySelectorAll("[data-s]").forEach(el=>el.addEventListener(el.type==="checkbox"||el.tagName==="SELECT"?"change":"input",()=>{ const k=el.dataset.s.split("."), v=el.type==="checkbox"?el.checked:el.value; let o=S; for(let i=0;i<k.length-1;i++) o=o[isNaN(k[i])?k[i]:+k[i]]; const last=k[k.length-1]; o[isNaN(last)?last:+last]=v; dirty(); }));
+  P.querySelectorAll("[data-sn]").forEach(el=>el.addEventListener("input",()=>{ S.names[el.dataset.sn]=el.value; dirty(); }));
+  P.querySelectorAll("[data-sd]").forEach(b=>b.onclick=()=>{ const [a,i]=b.dataset.sd.split("."); S[a].splice(+i,1); dST=true; drawST(); });
+  P.querySelectorAll("[data-sa]").forEach(b=>b.onclick=()=>{ const a=b.dataset.sa; S[a].push(a==="commit"?"":a==="thanks"?{n:"",ar:"",en:""}:{n:"",v:""}); dST=true; drawST(); });
   wire(); }
 function staffNames(){ const out=[]; R().forEach(r=>{ const m=r.months[r.months.length-1]; (m&&m.staff||[]).forEach(x=>{ if(!out.includes(x.name)) out.push(x.name); }); }); return out; }
 const waNorm=v=>{ let d=String(v||"").replace(/[^\d]/g,""); if(d.length===8) d="968"+d; return d; };
@@ -2147,7 +2196,7 @@ function drawNotify(sent){
 window.__waMsg=waMsg;
 function draw(){
   if(!tok()) return setup();
-  if(tab==="tk") return drawTK(); if(tab==="ph") return drawPH(); if(tab==="wa") return drawWA();
+  if(tab==="tk") return drawTK(); if(tab==="ph") return drawPH(); if(tab==="wa") return drawWA(); if(tab==="st") return drawST();
   const rs=R(); if(!rs.length){ P.innerHTML=""; return; }
   st.r=Math.min(st.r,rs.length-1); const ro=rs[st.r]; st.m=Math.min(st.m,ro.months.length-1); const mo=ro.months[st.m]; st.s=Math.min(st.s,mo.staff.length-1); const sf=mo.staff[st.s];
   const codes=ro.id==="nafr"?NF_CODES:HO_CODES; const nd=sf.days.length;
@@ -2189,6 +2238,7 @@ async function save(){
     pend.forEach(p=>{ const sf=find(obj,p); if(!sf) throw new Error("not found: "+p.n); sf.days[p.d-1]=p.v; });
     if(dTK){ TK.items=TK.items.filter(x=>((x.ar||{}).t||"").trim()||((x.en||{}).t||"").trim()); obj.ticker=clone(TK); }
     if(dWA){ obj.contacts=waDump(WA); obj.waTpl=clone(WA.tpl); }
+    if(dST){ obj.stars=stDump(ST); }
     if(dPH){ PH.groups.forEach(g=>g.items=g.items.filter(x=>(x.title.ar||x.title.en||"").trim()||(x.nums||[]).length)); obj.phones=clone(PH); }
     const gz=new Uint8Array(await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
     const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
@@ -2198,10 +2248,10 @@ async function save(){
     const file="window.ENC="+JSON.stringify(ENC2)+";\n";
     const H={Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"};
     const g=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BR}`,{headers:H,cache:"no-store"}); const gj=await g.json(); if(!g.ok) throw new Error(gj.message||g.status);
-    const parts=[]; if(pend.length) parts.push("Roster update: "+[...new Set(pend.map(p=>p.n))].join(", ")+" ("+pend.length+" day"+(pend.length>1?"s":"")+")"); if(dTK) parts.push("Ticker update"); if(dPH) parts.push("Emergency contacts update"); if(dWA) parts.push("WhatsApp settings update"); const msg=parts.join(" + ");
+    const parts=[]; if(pend.length) parts.push("Roster update: "+[...new Set(pend.map(p=>p.n))].join(", ")+" ("+pend.length+" day"+(pend.length>1?"s":"")+")"); if(dTK) parts.push("Ticker update"); if(dPH) parts.push("Emergency contacts update"); if(dWA) parts.push("WhatsApp settings update"); if(dST) parts.push("Our Stars update"); const msg=parts.join(" + ");
     const put=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:msg,content:btoa(file),sha:gj.sha,branch:BR})});
     const pj=await put.json(); if(!put.ok) throw new Error(pj.message||put.status);
-    window.ENC=ENC2; if(dTK) window.ROSTER.ticker=clone(TK); if(dPH) window.ROSTER.phones=clone(PH); if(dWA){ window.ROSTER.contacts=waDump(WA); window.ROSTER.waTpl=clone(WA.tpl); } pend=[]; TK=null; PH=null; WA=null; dTK=dPH=dWA=false; if(window.__tkDraw) window.__tkDraw(); if(sent.length){ drawNotify(sent); return; } draw(); const s2=P.querySelector("#aSt"); s2.className="adm-st ok";
+    window.ENC=ENC2; if(dTK) window.ROSTER.ticker=clone(TK); if(dPH) window.ROSTER.phones=clone(PH); if(dWA){ window.ROSTER.contacts=waDump(WA); window.ROSTER.waTpl=clone(WA.tpl); } if(dST){ window.ROSTER.stars=stDump(ST); if(window.__stDraw) window.__stDraw(); } pend=[]; TK=null; PH=null; WA=null; ST=null; dTK=dPH=dWA=dST=false; if(window.__tkDraw) window.__tkDraw(); if(sent.length){ drawNotify(sent); return; } draw(); const s2=P.querySelector("#aSt"); s2.className="adm-st ok";
     s2.textContent=T("تم الحفظ والنشر ✓ سيظهر التحديث للفريق خلال دقيقة إلى دقيقتين.","Saved and published ✓ The team will see it within 1 to 2 minutes.");
   }catch(err){ s.className="adm-st err"; s.textContent=T("لم يتم الحفظ: ","Not saved: ")+err.message; btn.disabled=false; }
 }
@@ -2224,6 +2274,42 @@ function draw(){ const T=document.getElementById("tkT"), lb=document.getElementB
   (function fit(){ const w=T.scrollWidth/2; if(!w){ return setTimeout(fit,300); } T.style.setProperty("--d",Math.max(30,w/55)+"s"); T.style.animation="none"; void T.offsetWidth; T.style.animation=""; })(); }
 window.__tkDraw=draw;
 const tk=document.getElementById("tk"); if(tk) tk.addEventListener("click",()=>tk.classList.toggle("p"));
+(function(){ const SV={star:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v8M14 9.5h-3a1.3 1.3 0 0 0 0 2.6h2a1.3 1.3 0 0 1 0 2.6h-3"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',
+  shop:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-4h13L20 9M4 9h16M4 9v10h16V9M9 19v-5h6v5"/></svg>',
+  team:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="9" r="2.5"/><path d="M3.5 18a4.5 4.5 0 0 1 9 0M11.5 18a4.5 4.5 0 0 1 9 0"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.8c0 5.4-7.5 10-7.5 10z"/></svg>'};
+  const MA=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"], ME=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const RA=["الأول","الثاني","الثالث","الرابع","الخامس","السادس"], RE=["1st","2nd","3rd","4th","5th","6th"];
+  const omrAr=v=>{ const x=Math.round(+String(v).replace(/,/g,"")); if(!(x>=1000)) return `<span class="n">${esc(fmt(v))}</span> ريال عماني`; const k=Math.floor(x/1000), r=x%1000; return `<span class="n">${k.toLocaleString("en-US")}</span> ألف`+(r?` و<span class="n">${r}</span>`:"")+" ريال عماني"; };
+  const fmt=v=>{ const x=String(v==null?"":v).replace(/,/g,"").trim(); return /^\d+(\.\d+)?$/.test(x)?Number(x).toLocaleString("en-US"):x; };
+  function items(S,ar){ const nm=n=>esc(ar?((S.names||{})[n]||n):n), mi=+String(S.month||"").slice(5,7)-1, mon=mi>=0?(ar?MA[mi]:ME[mi]):"";
+    const it=(cls,ic,chip,body)=>`<span class="st-m" dir="${ar?"rtl":"ltr"}"><span class="st-md ${cls}">${SV[ic]}</span><span class="tk-c">${chip}</span><span>${body}</span></span>`, num=v=>`<span class="n">${esc(fmt(v))}</span>`, L=[];
+    (S.cards||[]).filter(x=>x&&x.n).forEach((x,i)=>L.push(it(["g","s","b"][i]||"o","star",ar?`المركز ${RA[i]||i+1}`:`${RE[i]||(i+1)+"th"} place`,
+      (ar?(i?`إغلاق بطاقات الاحتيال المؤكد لشهر ${mon}:`:`أعلى إغلاق لبطاقات الاحتيال المؤكد لشهر ${mon}:`):(i?`Confirmed-fraud cards blocked in ${mon}:`:`Most confirmed-fraud cards blocked in ${mon}:`))+` <b>${nm(x.n)}</b>`+(x.v?` · ${num(x.v)} ${ar?"بطاقة":"cards"}`:""))));
+    const sv=S.saved||{}; if(sv.n) L.push(it("o","money",ar?"أعلى مبلغ تم إنقاذه":"Highest amount saved",(ar?`أكبر مبلغ تم حمايته عند اكتشاف الاحتيال لشهر ${mon}:`:`Largest amount protected on fraud detection in ${mon}:`)+` <b>${nm(sv.n)}</b>`+(sv.v?(ar?` · ${omrAr(sv.v)}`:` · OMR ${num(sv.v)}`):"")));
+    const cm=(S.commit||[]).filter(Boolean); if(cm.length) L.push(it("o","clock",ar?"الالتزام والانضباط":"Commitment",(ar?`حضور كامل دون غياب أو إجازة مرضية لشهر ${mon}:`:`Full attendance, no absence or sick leave in ${mon}:`)+` <b>${cm.map(nm).join(ar?"، ":", ")}</b>`));
+    const mr=(S.merch||[]).filter(x=>x&&x.n); if(mr.length) L.push(it("o","shop",ar?"إغلاق التجار":"Merchant blocking",(ar?`أعلى إغلاق للتجار المزيفين لشهر ${mon}:`:`Most fake merchants blocked in ${mon}:`)+" "+mr.map(x=>`<b>${nm(x.n)}</b>`+(x.v?` (${num(x.v)} ${ar?(+x.v>10?"تاجراً":"تجار"):"merchants"})`:"")).join(ar?"، ":", ")));
+    const tm=S.team||{}, tp=[]; if(tm.cards) tp.push(ar?`${num(tm.cards)} بطاقة احتيال مغلقة`:`${num(tm.cards)} fraud cards blocked`); if(tm.amount) tp.push(ar?`${num(tm.amount)} ريال عماني تم إنقاذها`:`OMR ${num(tm.amount)} saved`); if(tm.merch) tp.push(ar?`${num(tm.merch)} تاجراً مزيفاً مغلقاً`:`${num(tm.merch)} fake merchants blocked`);
+    if(tp.length===1&&tm.merch) L.push(it("g","team",ar?"إنجاز الفريق":"Team achievement",ar?`حصيلة إغلاق التجار المزيفين لشهر ${mon}: <b>${num(tm.merch)} تاجراً مزيفاً</b>`:`Total fake merchants blocked in ${mon}: <b>${num(tm.merch)} merchants</b>`));
+    else if(tp.length) L.push(it("g","team",ar?"إنجاز الفريق":"Team achievement",(ar?`حصيلة الفريق لشهر ${mon}: `:`Team results for ${mon}: `)+`<b>${tp.join(" · ")}</b>`));
+    (S.thanks||[]).filter(x=>x&&x.n).forEach(x=>{ const all=x.n==="*"; L.push(it("o","heart",ar?"شكر وتقدير":"Thank you",(ar?`شكراً ${all?"لجميع الموظفين":`لـ <b>${nm(x.n)}</b>`} ${esc(x.ar||"")}`:`Thank you ${all?"to all our team":`<b>${nm(x.n)}</b>`} ${esc(x.en||"")}`).trim())); });
+    return L; }
+  function draw(){ const K=document.getElementById("stk"), T=document.getElementById("stT"), lb=document.getElementById("stL"); if(!K||!T) return;
+    const S=(window.ROSTER||{}).stars, ar=document.documentElement.lang==="ar"; let L=S&&S.show!==false?items(S,ar):[];
+    if(!L.length){ K.hidden=true; T.innerHTML=""; sizeL(); return; } K.hidden=false; lb.textContent=ar?"المتميزون":"Our Stars";
+    if(ar){ L=L.reverse(); L.unshift(L.pop()); } const one=L.join(""); T.innerHTML=one+one; T.classList.toggle("r",ar);
+    (function fit(){ const w=T.scrollWidth/2; if(!w) return setTimeout(fit,300); T.style.setProperty("--d",Math.max(30,w/55)+"s"); T.style.animation="none"; void T.offsetWidth; T.style.animation="";
+      if(ar) requestAnimationFrame(()=>{ const A=T.getAnimations()[0], f=T.querySelector(".st-m"), W=T.parentNode.getBoundingClientRect(); if(!A||!f) return; const d=W.right-f.getBoundingClientRect().right-8, dur=+A.effect.getTiming().duration; if(d>0&&dur) A.currentTime=(A.currentTime||0)+d/(w/dur); }); })(); sizeL(); }
+  function sizeL(){ const B=document.getElementById("tks"); if(!B) return; B.style.setProperty("--tkw","0px"); const ls=[...B.querySelectorAll(".tk:not([hidden]) .tk-l")]; const w=Math.max(0,...ls.map(x=>x.getBoundingClientRect().width)); if(w) B.style.setProperty("--tkw",Math.ceil(w)+"px");
+    const n=B.querySelectorAll(".tk:not([hidden])").length; document.documentElement.style.setProperty("--tkpad",(n>1?110:56)+"px"); }
+  window.__stDraw=draw; const K=document.getElementById("stk"); if(K) K.addEventListener("click",()=>K.classList.toggle("p"));
+  document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(draw,30); });
+  const od=window.__tkDraw; window.__tkDraw=function(){ if(od) od.apply(this,arguments); draw(); };
+  window.addEventListener("resize",()=>setTimeout(sizeL,200)); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sizeL);
+  draw(); })();
+
 function place(){ const t=document.getElementById("tks"), v=document.getElementById("view"), app=document.getElementById("app"); if(!t||!v) return;
   if(window.innerWidth>=700){ if(t.nextElementSibling!==v) v.parentNode.insertBefore(t,v); }
   else if(app.firstElementChild!==t) app.insertBefore(t,app.firstElementChild); }
