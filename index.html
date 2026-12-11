@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Roster & FRM Desk | Fraud Risk Management</title>
 <meta name="theme-color" content="#0B0C10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FRM Team">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="جدول المناوبات ومكتب فريق إدارة مخاطر الاحتيال">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sohar International">
@@ -2434,5 +2441,6 @@ paint();
 document.addEventListener("click",e=>{ if(e.target.closest("#langSw")) setTimeout(paint,0); });
 })();
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}</script>
 </body>
 </html>
