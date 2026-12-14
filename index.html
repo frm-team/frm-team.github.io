@@ -290,6 +290,68 @@
   .lvb::before{content:"";width:7px;height:7px;border-radius:50%;background:#22C55E;animation:livep 2s ease-in-out infinite}
   [data-theme="dark"] .lvb,.dark-mode .lvb{color:#4ADE80}
   .lvc .sh b{font-size:15px}
+  .mk-st{margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+  .mk-p{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+  .mk-p i{width:8px;height:8px;border-radius:50%}
+  .mk-t{font-size:11px;color:var(--muted);font-family:"Plus Jakarta Sans",sans-serif;white-space:nowrap}
+  .s-g{background:rgba(34,197,94,.15);color:#22C55E}.s-g i{background:#22C55E}
+  .s-y{background:rgba(234,179,8,.16);color:#EAB308}.s-y i{background:#EAB308}
+  .s-o{background:rgba(249,115,22,.16);color:#F97316}.s-o i{background:#F97316}
+  .s-r{background:rgba(239,68,68,.16);color:#EF4444}.s-r i{background:#EF4444}
+  .s-b{background:rgba(129,140,248,.16);color:#A5B4FC}.s-b i{background:#818CF8}
+  .s-x{background:rgba(148,163,184,.16);color:#94A3B8}.s-x i{background:#94A3B8}
+  [data-theme="light"] .s-g{color:#15803D}[data-theme="light"] .s-y{color:#A16207}[data-theme="light"] .s-o{color:#C2410C}[data-theme="light"] .s-r{color:#DC2626}[data-theme="light"] .s-b{color:#4F46E5}[data-theme="light"] .s-x{color:#475569}
+  .av.d{position:relative}.av.d::after{content:"";position:absolute;bottom:-1px;inset-inline-end:-1px;width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+  .av.dg::after{background:#22C55E}.av.dy::after{background:#EAB308}.av.do::after{background:#F97316}.av.dr::after{background:#EF4444}.av.db::after{background:#818CF8}.av.dx::after{background:#94A3B8}
+  .col p .tdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+  .tdot.g{background:#22C55E}.tdot.y{background:#EAB308}.tdot.o{background:#F97316}.tdot.r{background:#EF4444}.tdot.b{background:#818CF8}.tdot.x{background:#94A3B8}
+  .mk-lg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .mk-me{border:1.5px solid var(--accent)!important}
+  .mk-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .mk-h .av{width:44px;height:44px;font-size:13px}
+  .mk-h b{font-size:17px;display:block}.mk-h small{color:var(--muted);display:block;font-size:13px}
+  .mk-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.mk-btns.two{grid-template-columns:repeat(2,1fr)}
+  .mk-btn{border:1.5px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;font:800 15px inherit;font-family:inherit;background:var(--bg);cursor:pointer}
+  .mk-btn svg{width:26px;height:26px;display:block;margin:0 auto 6px}
+  .mk-btn.g{color:#22C55E;border-color:rgba(34,197,94,.5)}.mk-btn.y{color:#EAB308;border-color:rgba(234,179,8,.6)}.mk-btn.y.on{background:rgba(234,179,8,.12)}.mk-btn.b{color:#A5B4FC;border-color:rgba(129,140,248,.5)}
+  [data-theme="light"] .mk-btn.g{color:#15803D}[data-theme="light"] .mk-btn.y{color:#A16207}[data-theme="light"] .mk-btn.b{color:#4F46E5}
+  .mk-eta{margin-top:12px;padding:12px;border-radius:14px;background:rgba(234,179,8,.08);border:1px dashed rgba(234,179,8,.5)}
+  .mk-eta p,.att-q{margin:0 0 8px;font-size:14px;font-weight:700}
+  .att-q{margin-top:6px}
+  .mk-chips{display:flex;gap:8px;flex-wrap:wrap}.mk-chips span{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:800;font-size:13px;cursor:pointer}
+  .mk-chips span.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .mk-eta .mk-chips span:active{background:#EAB308;color:#111}
+  .mk-note{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--muted);font-size:12.5px}
+  .mk-note svg{width:16px;height:16px;flex:none}
+  .att-mini{display:flex;align-items:center;gap:10px;padding:12px 16px!important;font-size:14px;font-weight:700}
+  .att-mini span{flex:1}
+  .att-lnk{background:none;border:0;color:var(--accent);font:800 14px inherit;font-family:inherit;cursor:pointer;padding:6px 0}
+  .att-futb{margin-top:8px;display:block}
+  .att-x{background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer}
+  .att-f{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:13px;font-weight:700;color:var(--muted)}
+  .att-f select,.att-f input{font:16px inherit;font-family:inherit;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+  .att-f input{letter-spacing:4px;direction:ltr;text-align:center;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800}
+  .att-row{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .att-go{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 22px;font:800 15px inherit;font-family:inherit;cursor:pointer}
+  .att-msg{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#EF4444}.att-msg.ok{color:#22C55E}
+  [data-theme="light"] .att-msg{color:#DC2626}[data-theme="light"] .att-msg.ok{color:#15803D}
+  .att-done{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:14px}
+  .att-done .mk-st{margin:0;align-items:flex-start}
+  .att-fl{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:13px;color:var(--muted)}
+  .att-fl span{display:flex;align-items:center;gap:8px}.att-fl .mk-st{margin:0;flex-direction:row;align-items:center}
+  .att-none{color:var(--muted);font-size:13.5px;font-style:normal}
+  .att-wait{opacity:.6;pointer-events:none}
+  .mk-adm .row{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+  .mk-adm .row .av{width:32px;height:32px}
+  .mk-adm .row .nm{font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;font-size:14.5px}
+  .mk-adm .row .ds{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .mk-adm .act{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .mk-adm .act:empty{display:none}
+  .mk-a1,.mk-a2{padding:6px 12px;border-radius:10px;font:800 12.5px inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+  .mk-a1{background:var(--accent);color:#fff!important;border:0}.mk-a2{border:1.5px solid var(--line);background:none;color:var(--ink)}
+  .mk-tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:8px;background:rgba(226,115,58,.15);color:var(--accent);margin-inline-start:auto}
+  .att-na{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.7}
+  .att-h4{margin:14px 0 2px;font-size:14px;color:var(--muted)}
   @keyframes livep{0%,100%{opacity:1}50%{opacity:.45}}
   @media (prefers-reduced-motion:reduce){.live .av::after,.lvb::before{animation:none}}
   .loc{margin-inline-start:auto;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;padding:4px 9px;border-radius:999px;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)} .loc.dark{color:#fff}
@@ -1123,12 +1185,12 @@
 (function(){ let t=null; try{t=localStorage.getItem("theme")}catch(e){} document.documentElement.dataset.theme=t||"dark"; })();
 const I18N={
  en:{phones:"Emergency Contacts",phonesSub:"Important contact numbers",ext:"Ext.",created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster Legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",pwSaved:"Password saved on this device. Tap Unlock to continue.",pwDots:"••••••••",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
-  light:"Light mode",dark:"Dark mode",liveNow:"On duty now",liveNight:"On duty now, night shift from yesterday",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
+  light:"Light mode",dark:"Dark mode",liveNow:"On duty now",aP:"Present",aL:"Late",aS:"Sick",aX:"Excused",aNo:"Not checked in",aAb:"Absent",aEta:t=>`Arrives ${t}`,aTom:"Tomorrow",aActQ:"Register your phone for attendance",aActB:"Activate",aActT:"Activate attendance",aActD:"Pick your name and enter the code from your supervisor. One time only on this device.",aName:"Name",aCode:"Activation code",aActGo:"Activate",aCancel:"Cancel",aActMiss:"Pick your name and enter the 6-digit code.",aActOk:"Your phone is activated ✓",aActBad:"Wrong or used code. Ask your supervisor for a new one.",aActExp:"This code has expired. Ask your supervisor for a new one.",aHi:f=>`Hi ${f}`,aShiftNow:(k,dl,t)=>`Your shift: ${k}, ${dl} at ${t}`,aDone:k=>`Your status is saved for the ${k} shift`,aChange:"Change",aNoShift:"You have no shift right now.",aFutB:"Request for an upcoming day",aFutQ:"Pick the day:",aNoFut:"No upcoming shifts in the roster.",aBack:"Back",aEtaQ:"When will you arrive?",aMin:v=>v<60?`${v} min`:v===60?"1 hour":"2 hours",aSelf:"Verified with Face ID or fingerprint. You can only check in for yourself.",aBioNo:"Not verified. Please try again.",aSent:n=>n?"Sent ✓ Your supervisor has been notified.":"Checked in ✓",aDevErr:"This phone is not activated for your name. Ask your supervisor for a new code.",aErr:"Could not reach the attendance log. Please try again.",aCall:"Call",aExc:"Excused absence",aToSL:"Change day to S/L",aAdmT:"Today's attendance",aAdmTag:"Admin",aAdmNone:"No updates yet.",aAdmFut:"Upcoming requests",aDsP:t=>`Checked in ${t}`,aDsL:(t,e)=>`Reported late ${t} · arrives about ${e}`,aDsS:t=>`Sick, sent ${t}`,aDsR:"No check-in by mid-shift",aDsO:"No check-in after 30 minutes",aLgT:"What the colours mean",aLgY:"Late, reported",aLgO:"No check-in after 30 min",aLgR:"Absent after mid-shift",aLgN:"No colour for weekly off or annual leave.",aNA:"Not activated yet, so no colour shows for them",liveNight:"On duty now, night shift from yesterday",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
   dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
   types:{M:"Morning",E:"Evening",N:"Night",OFF:"Off day","A/L":"Annual leave","S/L":"Sick leave","C/L":"Compensatory leave","H/L":"Holiday leave","Edu/L":"Education leave","M/L":"Marriage leave","F/L":"Funeral leave","T/L":"Training leave","Youth Day":"Youth Day"},
   times:{M:["7:00 AM – 3:00 PM","7:00 AM"],E:["3:00 PM – 11:00 PM","3:00 PM"],N:["11:00 PM – 7:00 AM","11:00 PM"]},rosters:{ho:"Head office",nafr:"NAFR-CBO"},other:"العربية"},
  ar:{phones:"أرقام الطوارئ",phonesSub:"أرقام التواصل المهمة",ext:"تحويلة",created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",pwSaved:"كلمة المرور محفوظة على هذا الجهاز. اضغط دخول للمتابعة.",pwDots:"••••••••",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اختر الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
-  light:"الوضع الفاتح",dark:"الوضع الداكن",liveNow:"في العمل الآن",liveNight:"في العمل الآن، مناوبة الليل من أمس",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
+  light:"الوضع الفاتح",dark:"الوضع الداكن",liveNow:"في العمل الآن",aP:"حاضر",aL:"متأخر",aS:"مرضية",aX:"بعذر",aNo:"لم يسجّل",aAb:"غائب",aEta:t=>`يصل ${t}`,aTom:"غداً",aActQ:"سجّل جهازك لتسجيل الحضور",aActB:"تفعيل",aActT:"تفعيل تسجيل الحضور",aActD:"اختر اسمك واكتب رمز التفعيل الذي وصلك من المشرف. مرة واحدة فقط على هذا الجهاز.",aName:"الاسم",aCode:"رمز التفعيل",aActGo:"تفعيل",aCancel:"إلغاء",aActMiss:"اختر اسمك واكتب الرمز المكوّن من 6 أرقام.",aActOk:"تم تفعيل جهازك ✓",aActBad:"الرمز غير صحيح أو مستخدم من قبل. اطلب رمزاً جديداً من المشرف.",aActExp:"انتهت صلاحية الرمز. اطلب رمزاً جديداً من المشرف.",aHi:f=>`أهلاً ${f}`,aShiftNow:(k,dl,t)=>`مناوبتك: ${k}، ${dl} الساعة ${t}`,aDone:k=>`تم تسجيل حالتك لمناوبة ${k}`,aChange:"تغيير",aNoShift:"لا توجد لديك مناوبة الآن.",aFutB:"تقديم طلب ليوم قادم",aFutQ:"اختر اليوم:",aNoFut:"لا توجد مناوبات قادمة في الجدول.",aBack:"رجوع",aEtaQ:"متى ستصل تقريباً؟",aMin:v=>v<60?`${v} دقيقة`:v===60?"ساعة":"ساعتين",aSelf:"يتم التحقق منك بـ Face ID أو البصمة، ويمكنك التسجيل لنفسك فقط.",aBioNo:"لم يتم التحقق. حاول مرة أخرى.",aSent:n=>n?"تم الإرسال ✓ ووصل تنبيه للمشرف.":"تم تسجيل حضورك ✓",aDevErr:"هذا الجهاز غير مفعّل لاسمك. اطلب رمز تفعيل جديداً من المشرف.",aErr:"تعذّر الاتصال بسجل الحضور. حاول مرة أخرى.",aCall:"اتصال",aExc:"غياب بعذر",aToSL:"حوّل اليوم إلى S/L",aAdmT:"تحديثات الحضور اليوم",aAdmTag:"وضع الإدارة",aAdmNone:"لا توجد تحديثات بعد.",aAdmFut:"طلبات الأيام القادمة",aDsP:t=>`سجّل حضوره ${t}`,aDsL:(t,e)=>`أبلغ بالتأخير ${t} · يصل تقريباً ${e}`,aDsS:t=>`قدّم مرضية ${t}`,aDsR:"لم يسجّل حتى نصف المناوبة",aDsO:"لم يسجّل بعد نصف ساعة",aLgT:"معنى الألوان",aLgY:"متأخر وأبلغ",aLgO:"لم يسجّل بعد نصف ساعة",aLgR:"غائب بعد نصف المناوبة",aLgN:"من لديهم إجازة أسبوعية أو سنوية لا يظهر عندهم أي لون.",aNA:"لم يفعّلوا أجهزتهم بعد، ولن يظهر عندهم لون",liveNight:"في العمل الآن، مناوبة الليل من أمس",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
   dow:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],dowS:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],mon:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
   types:{M:"صباح",E:"مساء",N:"ليل",OFF:"إجازة أسبوعية","A/L":"إجازة سنوية","S/L":"إجازة مرضية","C/L":"إجازة تعويضية","H/L":"إجازة أعياد","Edu/L":"إجازة دراسية","M/L":"إجازة زواج","F/L":"إجازة وفاة","T/L":"إجازة تدريب","Youth Day":"إجازة الشباب"},
   times:{M:["7:00 ص – 3:00 م","7:00 ص"],E:["3:00 م – 11:00 م","3:00 م"],N:["11:00 م – 7:00 ص","11:00 م"]},rosters:{ho:"المكتب الرئيسي",nafr:"NAFR-CBO"},other:"English"}
@@ -1347,10 +1409,145 @@ function liveShift(){ const n=nowMuscat(); let k, y=n.y, mo=n.mo, d=n.d;
 const isLive=(m,d,k,LV)=>LV.k===k&&m.year===LV.y&&m.month===LV.mo&&d===LV.d;
 function liveNightCard(m,d,t){ const LV=liveShift(); if(!LV.night||d!==t||!LV.names.size) return "";
   const pm=months.find(x=>x.year===LV.y&&x.month===LV.mo); const list=pm?pm.staff.filter(s=>LV.names.has(s.name)):[];
-  return `<div class="card sc lvc"><div class="sh">${badge("N",1)}<div><b>${L("liveNight")}</b><small class="tmx"><bdi>${type("N").time}</bdi></small></div><span class="num">${list.length}</span></div>${list.map(s=>`<div class="pr live" data-emp="${s.name}"><span class="av">${ini(s.name)}</span><span class="nm">${s.name}</span></div>`).join("")}</div>`; }
+  return `<div class="card sc lvc"><div class="sh">${badge("N",1)}<div><b>${L("liveNight")}</b><small class="tmx"><bdi>${type("N").time}</bdi></small></div><span class="num">${list.length}</span></div>${list.map(s=>{ const as=attStatus(LV.y,LV.mo,LV.d,"N",s.name); return `<div class="pr${attOn()?"":" live"}" data-emp="${s.name}"><span class="av${as?" d d"+as.c:""}">${ini(s.name)}</span><span class="nm">${s.name}</span>${attPill(as)}</div>`; }).join("")}</div>`; }
+const ATT={recs:{},devs:[],ok:false,err:"",busy:false,ui:{}};
+window.__attReset=()=>{ ATT.tried=false; ATT.ok=false; ATT.recs={}; };
+const attCfg=()=>(window.ROSTER&&window.ROSTER.att)||null;
+const attOn=()=>{ const c=attCfg(); return !!(c&&c.url&&c.rk); };
+const attMe=()=>{ try{ return JSON.parse(localStorage.getItem("frm_att_me")||"null"); }catch(e){ return null; } };
+const attAK=()=>{ try{ return localStorage.getItem("frm_att_ak")||""; }catch(e){ return ""; } };
+const attAdmin=()=>{ try{ return !!localStorage.getItem("frm_gh_tok")&&!!attAK(); }catch(e){ return false; } };
+const p2=n=>String(n).padStart(2,"0");
+const dkey=(y,mo,d)=>y+"-"+p2(mo)+"-"+p2(d);
+const SH_H={M:7,E:15,N:23};
+const mctMs=(y,mo,d,h,mi)=>Date.UTC(y,mo-1,d,h,mi||0)-4*3600000;
+function nowMs(){ const q=qs.get("now"); if(q){ const a=q.split(/[-T:]/).map(Number); return mctMs(a[0],a[1],a[2],a[3]||0,a[4]||0); } return Date.now(); }
+function mctParts(ms){ const x=new Date(ms+4*3600000); return {y:x.getUTCFullYear(),mo:x.getUTCMonth()+1,d:x.getUTCDate(),h:x.getUTCHours(),mi:x.getUTCMinutes()}; }
+function hm12(h,mi){ const ar=LANG==="ar", pm=h>=12, hh=h%12||12; return hh+":"+p2(mi)+" "+(ar?(pm?"م":"ص"):(pm?"PM":"AM")); }
+const hmMs=ms=>{ const p=mctParts(ms); return hm12(p.h,p.mi); };
+const hmStr=s=>{ const a=String(s||"").split(":").map(Number); return a.length>1&&!isNaN(a[0])?hm12(a[0],a[1]):s; };
+const shiftStartMs=(y,mo,d,k)=>mctMs(y,mo,d,SH_H[k]);
+function attStatus(y,mo,d,k,name){
+  if(!attOn()) return null;
+  const r=ATT.recs[dkey(y,mo,d)+"|"+name];
+  if(r){ if(r.s==="present") return {c:"g",t:L("aP"),sub:hmMs(r.t)};
+    if(r.s==="late") return {c:"y",t:L("aL"),sub:r.eta?L("aEta")(hmStr(r.eta)):""};
+    if(r.s==="sick") return {c:"b",t:L("aS")};
+    if(r.s==="excused") return {c:"x",t:L("aX")}; }
+  if(!ATT.ok||!ATT.devs.includes(name)) return null;
+  const st=shiftStartMs(y,mo,d,k), now=nowMs();
+  if(now<st+30*60000||now-st>24*3600000) return null;
+  if(now<st+4*3600000) return {c:"o",t:L("aNo")};
+  return {c:"r",t:L("aAb")};
+}
+const attPill=s=>s?`<div class="mk-st"><span class="mk-p s-${s.c}"><i></i>${s.t}</span>${s.sub?`<span class="mk-t">${s.sub}</span>`:""}</div>`:"";
+async function attCall(body){ const c=attCfg(); if(!c||!c.url) throw new Error("cfg");
+  const r=await fetch(c.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({rk:c.rk},body)),redirect:"follow",cache:"no-store"});
+  const j=await r.json(); if(!j.ok) throw new Error(j.err||"err"); return j; }
+async function attLoad(quiet){ if(!attOn()||ATT.busy) return; ATT.busy=true;
+  try{ const j=await attCall({a:"list"}); const m={}; (j.recs||[]).forEach(r=>m[r.d+"|"+r.n]=r); ATT.recs=m; ATT.devs=j.devs||[]; ATT.ok=true; ATT.err=""; }
+  catch(e){ ATT.err=e.message; }
+  ATT.busy=false; const ae=document.activeElement; if(quiet&&ae&&ae.closest&&ae.closest(".att-card")) return; render(); }
+function staffDay(rid,y,mo,d,name){ const r=RS.find(x=>x.id===rid)||RS[ri]; const m=r&&r.months.find(x=>x.year===y&&x.month===mo); const s=m&&m.staff.find(x=>x.name===name); return s?s.days[d-1]:null; }
+function baseFor(rid,code){ const keep=ri, k=RS.findIndex(x=>x.id===rid); if(k>=0) ri=k; let b=null; try{ b=baseOf(code); }finally{ ri=keep; } return b; }
+function myShifts(me,days){ const out=[], n=mctParts(nowMs());
+  for(let i=-1;i<=days;i++){ const x=new Date(Date.UTC(n.y,n.mo-1,n.d+i)); const y=x.getUTCFullYear(), mo=x.getUTCMonth()+1, d=x.getUTCDate();
+    const c=staffDay(me.r,y,mo,d,me.name); const k=c?baseFor(me.r,c):null; if(!k||!SH_H[k]) continue;
+    const st=shiftStartMs(y,mo,d,k); out.push({y,mo,d,k,st,en:st+8*3600000,key:dkey(y,mo,d)}); }
+  return out; }
+function attDayLbl(s){ const dt=new Date(s.y,s.mo-1,s.d); const n=mctParts(nowMs()); const td=dkey(n.y,n.mo,n.d);
+  const tm=new Date(Date.UTC(n.y,n.mo-1,n.d+1)); const tk=dkey(tm.getUTCFullYear(),tm.getUTCMonth()+1,tm.getUTCDate());
+  return (s.key===td?L("today"):s.key===tk?L("aTom"):DOWL()[dt.getDay()]+" "+s.d+" "+MONL()[s.mo-1]); }
+function attEmpCard(){
+  if(!attOn()) return "";
+  const me=attMe(), U=ATT.ui;
+  if(!me){ let hid=U.hideAct; try{ hid=hid||localStorage.getItem("frm_att_hide")==="1"; }catch(e){} if(hid) return "";
+    if(!U.act) return `<div class="card att-card att-mini"><span>${L("aActQ")}</span><button type="button" class="att-lnk" data-att="actOpen">${L("aActB")}</button><button type="button" class="att-x" data-att="actHide" aria-label="close">✕</button></div>`;
+    const m=cur(); const names=m?m.staff.map(s=>s.name):[];
+    return `<div class="card att-card mk-me"><div class="mk-h"><div><b>${L("aActT")}</b><small>${L("aActD")}</small></div></div>
+      <label class="att-f">${L("aName")}<select id="attN"><option value="">${L("choose")}</option>${names.map(n=>`<option ${U.an===n?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label class="att-f">${L("aCode")}<input id="attC" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="${U.ac||""}" placeholder="123456"></label>
+      <div class="att-row"><button type="button" class="att-go" data-att="actGo">${L("aActGo")}</button><button type="button" class="att-lnk" data-att="actClose">${L("aCancel")}</button></div>
+      ${U.msg?`<p class="att-msg ${U.msgOk?"ok":""}">${U.msg}</p>`:""}</div>`; }
+  const sh=myShifts(me,14), now=nowMs();
+  const cand=sh.find(s=>s.en>now&&s.st-3*3600000<=now);
+  const rec=cand&&ATT.recs[cand.key+"|"+me.name];
+  const first=me.name.split(/\s+/)[0];
+  let body="";
+  if(U.fut){ const fut=sh.filter(s=>s.st>now&&(!cand||s.key!==cand.key)).slice(0,8);
+    const pick=fut.find(s=>s.key===U.fd)||null;
+    body=`<p class="att-q">${L("aFutQ")}</p><div class="mk-chips">${fut.length?fut.map(s=>`<span class="${pick&&pick.key===s.key?"on":""}" data-att="fd" data-k="${s.key}">${attDayLbl(s)} · ${type(s.k).label}</span>`).join(""):`<em class="att-none">${L("aNoFut")}</em>`}</div>
+      ${pick?attBtns(pick,true):""}<div class="att-row"><button type="button" class="att-lnk" data-att="futClose">${L("aBack")}</button></div>`; }
+  else if(cand&&!rec){ body=`<p class="att-q">${L("aShiftNow")(type(cand.k).label,attDayLbl(cand),hmMs(cand.st))}</p>${attBtns(cand,false)}`; }
+  else if(cand&&rec){ const s=attStatus(cand.y,cand.mo,cand.d,cand.k,me.name);
+    body=`<div class="att-done">${attPill(s)}<span>${L("aDone")(type(cand.k).label)}</span><button type="button" class="att-lnk" data-att="chg">${L("aChange")}</button></div>${U.chg?attBtns(cand,false):""}`; }
+  else body=`<p class="att-q">${L("aNoShift")}</p>`;
+  const futRec=sh.filter(s=>s.st>now&&(!cand||s.key!==cand.key)).map(s=>({s,r:ATT.recs[s.key+"|"+me.name]})).filter(x=>x.r);
+  return `<div class="card att-card mk-me"><div class="mk-h"><span class="av">${ini(me.name)}</span><div><b>${L("aHi")(first)}</b><small>${me.name}</small></div></div>${body}
+    ${futRec.length&&!U.fut?`<div class="att-fl">${futRec.map(x=>`<span>${attDayLbl(x.s)}: ${attPill(attStatus(x.s.y,x.s.mo,x.s.d,x.s.k,me.name))}</span>`).join("")}</div>`:""}
+    ${!U.fut?`<button type="button" class="att-lnk att-futb" data-att="futOpen">${L("aFutB")}</button>`:""}
+    ${U.msg?`<p class="att-msg ${U.msgOk?"ok":""}">${U.msg}</p>`:""}
+    <div class="mk-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>${L("aSelf")}</div></div>`; }
+function attBtns(s,fut){ const U=ATT.ui, late=U.late===s.key;
+  return `<div class="mk-btns ${fut?"two":""}">${fut?"":`<button type="button" class="mk-btn g" data-att="mark" data-s="present" data-k="${s.key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>${L("aP")}</button>`}
+    <button type="button" class="mk-btn y ${late?"on":""}" data-att="late" data-k="${s.key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${L("aL")}</button>
+    <button type="button" class="mk-btn b" data-att="mark" data-s="sick" data-k="${s.key}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>${L("aS")}</button></div>
+    ${late?`<div class="mk-eta"><p>${L("aEtaQ")}</p><div class="mk-chips">${[15,30,60,120].map(v=>`<span data-att="eta" data-v="${v}" data-k="${s.key}">${L("aMin")(v)}</span>`).join("")}</div></div>`:""}`; }
+async function attMark(key,s,mins){ const me=attMe(); if(!me) return; const sh=myShifts(me,14).find(x=>x.key===key); if(!sh) return;
+  const U=ATT.ui; U.msg=""; let eta="";
+  if(s==="late"){ const base=Math.max(nowMs(),sh.st), p=mctParts(base+mins*60000); eta=p2(p.h)+":"+p2(p.mi); }
+  try{ if(window.__bioVerify) await window.__bioVerify(); }catch(e){ U.msg=L("aBioNo"); U.msgOk=false; render(); return; }
+  const el=document.querySelector(".att-card"); if(el) el.classList.add("att-wait");
+  try{ await attCall({a:"mark",name:me.name,token:me.token,date:key,s,eta,shift:type(sh.k).label});
+    ATT.recs[key+"|"+me.name]={d:key,n:me.name,s,eta,t:Date.now()}; U.late=null; U.chg=false; U.fut=false; U.fd=null; U.msg=L("aSent")(s!=="present"); U.msgOk=true; }
+  catch(e){ U.msg=e.message==="device"?L("aDevErr"):L("aErr"); U.msgOk=false; }
+  render(); }
+async function attActivate(){ const U=ATT.ui, n=($("attN")||{}).value, c=(($("attC")||{}).value||"").trim(); U.an=n; U.ac=c;
+  if(!n||!/^\d{6}$/.test(c)){ U.msg=L("aActMiss"); U.msgOk=false; render(); return; }
+  try{ const j=await attCall({a:"activate",name:n,code:c}); localStorage.setItem("frm_att_me",JSON.stringify({name:n,r:RS[ri].id,token:j.token})); U.act=false; U.msg=L("aActOk"); U.msgOk=true; }
+  catch(e){ U.msg=e.message==="expired"?L("aActExp"):L("aActBad"); U.msgOk=false; }
+  render(); }
+function attAdminCard(m,d,t){
+  if(!attOn()||!attAdmin()||d!==t) return "";
+  const LV=liveShift(), now=nowMs(), rows=[];
+  const add=(mm,dd,s,k)=>{ const st=attStatus(mm.year,mm.month,dd,k,s.name); if(st) rows.push({mm,dd,s,k,st}); };
+  if(LV.night){ const pm=months.find(x=>x.year===LV.y&&x.month===LV.mo); if(pm) pm.staff.forEach(s=>{ if(baseOf(s.days[LV.d-1])==="N") add(pm,LV.d,s,"N"); }); }
+  m.staff.forEach(s=>{ const k=baseOf(s.days[d-1]); if(k&&SH_H[k]) add(m,d,s,k); });
+  const ord={r:0,b:1,y:2,o:3,x:4,g:5}; rows.sort((a,b)=>ord[a.st.c]-ord[b.st.c]);
+  const fut=[]; Object.values(ATT.recs).forEach(r=>{ const tk=dkey(m.year,m.month,d); if(r.d>tk&&(r.s==="late"||r.s==="sick")) fut.push(r); }); fut.sort((a,b)=>a.d<b.d?-1:1);
+  const C=(window.ROSTER&&window.ROSTER.contacts)||{};
+  const row=x=>{ const r=ATT.recs[dkey(x.mm.year,x.mm.month,x.dd)+"|"+x.s.name], ph=C[x.s.name], dk=dkey(x.mm.year,x.mm.month,x.dd);
+    let ds=type(x.k).label+" · "; if(r&&r.s==="present") ds+=L("aDsP")(hmMs(r.t)); else if(r&&r.s==="late") ds+=L("aDsL")(hmMs(r.t),hmStr(r.eta)); else if(r&&r.s==="sick") ds+=L("aDsS")(hmMs(r.t)); else if(r&&r.s==="excused") ds+=L("aX"); else ds+=x.st.c==="r"?L("aDsR"):L("aDsO");
+    const st=x.st.c==="b"?{c:"b",t:L("aS")}:x.st;
+    return `<div class="row"><span class="av d d${x.st.c}">${ini(x.s.name)}</span><div style="flex:1;min-width:0"><div class="nm">${x.s.name}</div><div class="ds">${ds}</div>
+      <div class="act">${(x.st.c==="r"||x.st.c==="o")&&ph?`<a class="mk-a1" href="tel:+${ph}">${L("aCall")}</a>`:""}${x.st.c==="r"||x.st.c==="o"?`<button type="button" class="mk-a2" data-att="exc" data-k="${dk}" data-n="${x.s.name}">${L("aExc")}</button>`:""}${x.st.c==="b"?`<button type="button" class="mk-a1" data-att="sl" data-k="${dk}" data-n="${x.s.name}">${L("aToSL")}</button>`:""}</div></div>${attPill(st)}</div>`; };
+  return `<div class="card mk-adm att-adm"><div style="display:flex;align-items:center;gap:8px"><h3 class="ab-h" style="margin:0">${L("aAdmT")}</h3><span class="mk-tag">${L("aAdmTag")}</span></div>
+    ${ATT.err?`<p class="att-msg">${L("aErr")}</p>`:""}${rows.length?rows.map(row).join(""):`<p class="att-none">${L("aAdmNone")}</p>`}${(()=>{ const na=m.staff.filter(s=>{ const k=baseOf(s.days[d-1]); return k&&SH_H[k]&&!ATT.devs.includes(s.name); }).map(s=>shortName(s.name)); return ATT.ok&&na.length?`<p class="att-na">${L("aNA")}: ${na.join("، ")}</p>`:""; })()}
+    ${fut.length?`<h4 class="att-h4">${L("aAdmFut")}</h4>${fut.map(r=>{ const a=r.d.split("-").map(Number), dt=new Date(a[0],a[1]-1,a[2]); return `<div class="row"><span class="av d d${r.s==="late"?"y":"b"}">${ini(r.n)}</span><div style="flex:1"><div class="nm">${r.n}</div><div class="ds">${DOWL()[dt.getDay()]} ${a[2]} ${MONL()[a[1]-1]} · ${r.s==="late"?L("aDsL")(hmMs(r.t),hmStr(r.eta)):L("aDsS")(hmMs(r.t))}</div>${r.s==="sick"?`<div class="act"><button type="button" class="mk-a1" data-att="sl" data-k="${r.d}" data-n="${r.n}">${L("aToSL")}</button></div>`:""}</div>${attPill(r.s==="late"?{c:"y",t:L("aL")}:{c:"b",t:L("aS")})}</div>`; }).join("")}`:""}</div>`; }
+function attWire(){
+  document.querySelectorAll("[data-att]").forEach(el=>el.onclick=async ev=>{ ev.stopPropagation(); const a=el.dataset.att, U=ATT.ui;
+    if(a==="actOpen"){ U.act=true; U.msg=""; render(); }
+    else if(a==="actHide"){ U.hideAct=true; try{ localStorage.setItem("frm_att_hide","1"); }catch(e){} render(); }
+    else if(a==="actClose"){ U.act=false; U.msg=""; render(); }
+    else if(a==="actGo") attActivate();
+    else if(a==="late"){ U.late=U.late===el.dataset.k?null:el.dataset.k; render(); }
+    else if(a==="eta") attMark(el.dataset.k,"late",+el.dataset.v);
+    else if(a==="mark") attMark(el.dataset.k,el.dataset.s,0);
+    else if(a==="chg"){ U.chg=!U.chg; render(); }
+    else if(a==="futOpen"){ U.fut=true; U.fd=null; U.late=null; U.msg=""; render(); }
+    else if(a==="futClose"){ U.fut=false; U.late=null; render(); }
+    else if(a==="fd"){ U.fd=el.dataset.k; U.late=null; render(); }
+    else if(a==="exc"){ el.disabled=true; try{ await attCall({ak:attAK(),a:"excuse",name:el.dataset.n,date:el.dataset.k}); ATT.recs[el.dataset.k+"|"+el.dataset.n]={d:el.dataset.k,n:el.dataset.n,s:"excused",t:Date.now()}; }catch(e){ ATT.err=e.message; } render(); }
+    else if(a==="sl"){ const k=el.dataset.k.split("-").map(Number); if(window.__admQueue) window.__admQueue(RS[ri].id,k[0],k[1],k[2],el.dataset.n,"S/L"); }
+  });
+  ["attN","attC"].forEach(id=>{ const x=$(id); if(x) x.oninput=x.onchange=()=>{ ATT.ui[id==="attN"?"an":"ac"]=x.value; }; });
+}
+setInterval(()=>{ if(attOn()&&!document.hidden&&cur()&&!state.emp) attLoad(true); },60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&attOn()) attLoad(true); });
+
 function shiftCards(m,d,G){ const LV=liveShift(); return liveNightCard(m,d,todayIn(m))+SHIFTS.map(k=>{ const ty=type(k), list=G.g[k]; if(!list.length) return ""; const on=isLive(m,d,k,LV);
   return `<div class="card sc"><div class="sh">${badge(k,1)}<div><b>${ty.label}</b><small class="tmx"><bdi>${ty.time}</bdi></small>${on?`<span class="lvb">${L("liveNow")}</span>`:""}</div><span class="num">${list.length}</span></div>${list.map(s=>{ const t2=type(s.days[d-1]);
-    return `<div class="pr${on?" live":""}" data-emp="${s.name}"><span class="av">${ini(s.name)}</span><span class="nm">${s.name}</span>${t2.sub?`<span class="loc ${t2.dark?"dark":""}" style="background:${t2.color}">${t2.sub}</span>`:""}</div>`; }).join("")}</div>`; }).join(""); }
+    const as=attStatus(m.year,m.month,d,k,s.name); return `<div class="pr${on&&!attOn()?" live":""}" data-emp="${s.name}"><span class="av${as?" d d"+as.c:""}">${ini(s.name)}</span><span class="nm">${s.name}</span>${t2.sub?`<span class="loc ${t2.dark?"dark":""}" style="background:${t2.color}">${t2.sub}</span>`:""}${attPill(as)}</div>`; }).join("")}</div>`; }).join(""); }
 function absentCard(G){ const ks=cats(Object.keys(G.ab)); if(!ks.length) return "";
   return `<div class="card"><h3 class="ab-h">${L("absent")} <small>(${ks.reduce((a,k)=>a+G.ab[k].length,0)})</small></h3>${ks.map(k=>{ const ty=type(k);
     return `<div class="ag"><div class="ag-t">${badge(k)}<b>${ty.label}</b><small>${G.ab[k].length}</small></div><div class="chips">${G.ab[k].map(s=>`<span class="chip" data-emp="${s.name}">${s.name}</span>`).join("")}</div></div>`; }).join("")}</div>`; }
@@ -1365,7 +1562,7 @@ function countsCal(m,d,t){ let h=`<div class="card"><div class="card-head"><h3>$
 function timeline(m,d,G){ const tm=L("times");
   return `<div class="card"><h3 class="ab-h">${L("dayDist")}</h3><div class="tl">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="${ty.dark?"dark":""}" style="background:${ty.color}"><b>${G.g[k].length}</b><small>${ty.label}</small></div>`; }).join("")}</div>
     <div class="ax"><span>${tm.M[1]}</span><span>${tm.E[1]}</span><span>${tm.N[1]}</span><span>${tm.M[1]}</span></div>
-    <div class="cols">${SHIFTS.map(k=>{ const ty=type(k), on=isLive(m,d,k,liveShift()); return `<div class="col"><h4><i style="background:${ty.color}"></i>${ty.label}</h4>${G.g[k].map(s=>{ const t2=type(s.days[d-1]); return `<p class="${on?"live":""}" data-emp="${s.name}">${shortName(s.name)}${t2.sub?`<em>${t2.sub}</em>`:""}</p>`; }).join("")}</div>`; }).join("")}</div></div>`; }
+    <div class="cols">${SHIFTS.map(k=>{ const ty=type(k), on=isLive(m,d,k,liveShift()); return `<div class="col"><h4><i style="background:${ty.color}"></i>${ty.label}</h4>${G.g[k].map(s=>{ const t2=type(s.days[d-1]); const as=attStatus(m.year,m.month,d,k,s.name); return `<p class="${on&&!attOn()?"live":""}" data-emp="${s.name}">${as?`<span class="tdot ${as.c}"></span>`:""}${shortName(s.name)}${t2.sub?`<em>${t2.sub}</em>`:""}</p>`; }).join("")}</div>`; }).join("")}</div></div>`; }
 function matrix(m,d,t){ const n=dim(m), GS=Array.from({length:n},(_,i)=>dayGroups(m,i+1));
   let h=`<div class="card mxc"><p class="hint">${L("swipe")}</p><div class="mx ${m.staff.some(x=>x.days.some(c=>type(c).sub))?"mxloc":""}" id="mx"><table><thead><tr><th class="nm"></th>`;
   for(let i=1;i<=n;i++){ const dt=new Date(m.year,m.month-1,i); h+=`<th class="${i===t?"t":""} ${i===d?"s":""}" data-d="${i}"><small>${L("dowL")[dt.getDay()]}</small>${i}</th>`; }
@@ -1380,14 +1577,15 @@ function renderTeam(){
   const m=cur(), t=todayIn(m), d=state.day||t||1, G=dayGroups(m,d);
   const present=SHIFTS.reduce((a,k)=>a+G.g[k].length,0);
   const head = d===t ? `${L("todayC")} ${fmtDay(m,d)} ${m.year}` : `${fmtDay(m,d)} ${m.year}`;
-  let html=`<div class="eyebrow">${head}</div>
+  const lg=attOn()&&d===t?`<div class="card"><h3 class="ab-h" style="margin-bottom:2px">${L("aLgT")}</h3><div class="mk-lg">${attPill({c:"g",t:L("aP")})}${attPill({c:"y",t:L("aLgY")})}${attPill({c:"o",t:L("aLgO")})}${attPill({c:"r",t:L("aLgR")})}${attPill({c:"b",t:L("aS")})}</div><div class="mk-note">${L("aLgN")}</div></div>`:"";
+  let html=(!state.day||d===t?attEmpCard():"")+attAdminCard(m,d,t)+`<div class="eyebrow">${head}</div>
     <h1>${d===t?L("whoToday"):L("who")}</h1>
     <p class="lede">${L("present")(present,m.staff.length)}</p>
     <div class="tbar">${teamPicker()}<button class="cta" id="csvBtn">${dl} ${L("full")}</button></div>`;
-  if(TVIZ==="2") html+=kpis(G)+countsCal(m,d,t)+`<div class="detail-head dh2"><h3>${fmtDay(m,d)}</h3>${d===t?'<span class="badge">'+L("today")+'</span>':""}</div>`+shiftCards(m,d,G)+absentCard(G);
-  else if(TVIZ==="3") html+=dayStrip(m,d,t)+liveNightCard(m,d,t)+timeline(m,d,G)+absentCard(G);
+  if(TVIZ==="2") html+=kpis(G)+countsCal(m,d,t)+`<div class="detail-head dh2"><h3>${fmtDay(m,d)}</h3>${d===t?'<span class="badge">'+L("today")+'</span>':""}</div>`+shiftCards(m,d,G)+lg+absentCard(G);
+  else if(TVIZ==="3") html+=dayStrip(m,d,t)+liveNightCard(m,d,t)+timeline(m,d,G)+lg+absentCard(G);
   else if(TVIZ==="4") html+=matrix(m,d,t);
-  else html+=dayStrip(m,d,t)+shiftCards(m,d,G)+absentCard(G);
+  else html+=dayStrip(m,d,t)+shiftCards(m,d,G)+lg+absentCard(G);
   return html;
 }
 function renderEmp(){
@@ -1480,6 +1678,7 @@ function render(){
   const onEmp = state.emp && cur().staff.some(s=>s.name===state.emp);
   $("allBtn").classList.toggle("hidden",!onEmp);
   $("view").innerHTML = onEmp ? renderEmp() : renderTeam();
+  attWire(); if(attOn()&&!ATT.tried){ ATT.tried=true; attLoad(); }
   document.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>{ state.day=+el.dataset.d; render(); });
   document.querySelectorAll("[data-emp]").forEach(el=>el.onclick=()=>{ state.emp=el.dataset.emp; $("emp").value=state.emp; render(); scrollTo({top:0,behavior:"smooth"}); });
   document.querySelectorAll("[data-viz]").forEach(el=>el.onclick=()=>{ VIZ=el.dataset.viz; try{localStorage.setItem("frm_viz",VIZ)}catch(e){} render(); });
@@ -2054,6 +2253,7 @@ render();
   .adm-nl{font-size:13px;line-height:1.8;margin-bottom:10px} .adm-nl b{color:#E2733A}
   .adm-wab{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;background:#25D366;color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none}
   .adm-wab svg{width:22px;height:22px} .adm-wab.done{background:#128C7E}
+  .adm-code{font:900 34px "Plus Jakarta Sans",sans-serif;letter-spacing:8px;text-align:center;margin:8px 0 12px;color:var(--ink);direction:ltr}
 </style>
 <div id="adm" hidden class="adm"></div>
 <script>
@@ -2064,7 +2264,7 @@ const NF_CODES=["M-CBO","M-H.Office","E-CBO","E-H.Office","N-CBO","N-H.Office","
 const AR=()=>document.documentElement.lang==="ar";
 const T=(a,e)=>AR()?a:e;
 const tok=()=>{ try{return localStorage.getItem("frm_gh_tok")||"";}catch(e){return "";} };
-let pend=[], sel=new Set(), st={r:0,m:0,s:0}, tab="roster", TK=null, PH=null, dTK=false, dPH=false, WA=null, dWA=false, ST=null, dST=false;
+let pend=[], sel=new Set(), st={r:0,m:0,s:0}, tab="roster", TK=null, PH=null, dTK=false, dPH=false, WA=null, dWA=false, ST=null, dST=false, AT=null, dAT=false;
 const clone=o=>JSON.parse(JSON.stringify(o||null));
 const P=document.getElementById("adm");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2086,17 +2286,17 @@ function setup(){
       localStorage.setItem("frm_gh_tok",v); s.className="adm-st ok"; s.textContent=T("تم التفعيل ✓","Enabled ✓"); setTimeout(draw,600);
     }catch(e){ s.className="adm-st err"; s.textContent=T("لم يتم التحقق: ","Verification failed: ")+e.message; } }; }
 function tabs(){ const n=(k,a,e,d)=>`<button type="button" class="adm-tb ${tab===k?"on":""}" data-tab="${k}">${T(a,e)}${d?" •":""}</button>`;
-  return `<div class="adm-tabs">${n("roster","الجدول","Roster",pend.length)}${n("tk","الشريط المتحرك","Ticker",dTK)}${n("ph","أرقام الطوارئ","Emergency contacts",dPH)}${n("wa","أرقام الواتساب","WhatsApp numbers",dWA)}${n("st","المتميزون","Our Stars",dST)}</div>`; }
-function dirtyN(){ return pend.length+(dTK?1:0)+(dPH?1:0)+(dWA?1:0)+(dST?1:0); }
+  return `<div class="adm-tabs">${n("roster","الجدول","Roster",pend.length)}${n("tk","الشريط المتحرك","Ticker",dTK)}${n("ph","أرقام الطوارئ","Emergency contacts",dPH)}${n("wa","أرقام الواتساب","WhatsApp numbers",dWA)}${n("st","المتميزون","Our Stars",dST)}${n("at","الحضور","Attendance",dAT)}</div>`; }
+function dirtyN(){ return pend.length+(dTK?1:0)+(dPH?1:0)+(dWA?1:0)+(dST?1:0)+(dAT?1:0); }
 function bar(){ const n=dirtyN(); return `<div class="adm-act adm-sv"><button class="adm-b pri" id="aSave" ${n?"":"disabled"}>${T("حفظ ونشر","Save and publish")}${n?` (${n})`:""}</button><button class="adm-b" id="aUndo" ${n?"":"disabled"}>${T("تراجع عن الكل","Undo all")}</button></div><div class="adm-st" id="aSt"></div>`; }
 function foot(){ return `<button class="adm-lnk" id="aForget">${T("إزالة المفتاح من هذا الجهاز","Remove token from this device")}</button></div>`; }
 function wire(){
   P.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; draw(); });
-  P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; TK=null; PH=null; WA=null; ST=null; dTK=dPH=dWA=dST=false; if(window.__rerender) window.__rerender(); draw(); };
+  P.querySelector("#aUndo").onclick=()=>{ pend.slice().reverse().forEach(p=>{ const s=find(window.ROSTER,p); if(s) s.days[p.d-1]=p.o; }); pend=[]; TK=null; PH=null; WA=null; ST=null; AT=null; dTK=dPH=dWA=dST=dAT=false; if(window.__rerender) window.__rerender(); draw(); };
   P.querySelector("#aForget").onclick=()=>{ try{localStorage.removeItem("frm_gh_tok")}catch(e){} P.hidden=true; const f=document.getElementById("admFab"); if(f) f.remove(); };
   P.querySelector("#aSave").onclick=save; }
 function refreshSave(){ const b=P.querySelector("#aSave"), u=P.querySelector("#aUndo"), n=dirtyN(); if(b){ b.disabled=!n; b.textContent=T("حفظ ونشر","Save and publish")+(n?` (${n})`:""); } if(u) u.disabled=!n;
-  P.querySelectorAll("[data-tab]").forEach(x=>{ const k=x.dataset.tab, d=k==="tk"?dTK:k==="ph"?dPH:k==="wa"?dWA:k==="st"?dST:pend.length; x.textContent=x.textContent.replace(/ •$/,"")+(d?" •":""); }); }
+  P.querySelectorAll("[data-tab]").forEach(x=>{ const k=x.dataset.tab, d=k==="tk"?dTK:k==="ph"?dPH:k==="wa"?dWA:k==="st"?dST:k==="at"?dAT:pend.length; x.textContent=x.textContent.replace(/ •$/,"")+(d?" •":""); }); }
 const head=(a,e,sa,se)=>`<div class="adm-p"><div class="adm-h"><div><h2>${T(a,e)}</h2><small>${T(sa,se)}</small></div><button class="adm-x" data-ax>✕</button></div>${tabs()}${bar()}`;
 const fld=(lab,val,key,ta,dir)=>`<label class="af"><span>${lab}</span>${ta?`<textarea rows="3" data-f="${key}" dir="${dir}">${esc(val||"")}</textarea>`:`<input type="text" data-f="${key}" dir="${dir}" value="${esc(val||"")}">`}</label>`;
 const mvb=(i,n,k)=>`<div class="adm-mv"><button type="button" data-${k}="up" data-i="${i}" ${i?"":"disabled"} aria-label="up">▲</button><button type="button" data-${k}="dn" data-i="${i}" ${i<n-1?"":"disabled"} aria-label="down">▼</button><button type="button" class="del" data-${k}="del" data-i="${i}" aria-label="delete">🗑</button></div>`;
@@ -2235,9 +2435,49 @@ function drawNotify(sent){
   P.querySelectorAll(".adm-wab").forEach(a=>a.addEventListener("click",()=>{ a.classList.add("done"); a.querySelector("span").textContent=T("تم فتح واتساب ✓","WhatsApp opened ✓"); }));
   P.querySelector("#aNtDone").onclick=()=>draw(); }
 window.__waMsg=waMsg;
+function drawAT(){
+  if(!AT){ const a=(window.ROSTER&&window.ROSTER.att)||{}; AT={url:a.url||"",rk:a.rk||"",o:JSON.stringify([a.url||"",a.rk||""])}; }
+  let ak=""; try{ ak=localStorage.getItem("frm_att_ak")||""; }catch(e){}
+  const N=staffNames();
+  P.innerHTML=head("تسجيل الحضور","Attendance","اربط الموقع مع Google Sheet وأنشئ رموز التفعيل","Link the site to Google Sheet and create activation codes")+`
+  <div class="adm-grp"><h3 class="adm-h3">${T("الربط مع Google Sheet","Google Sheet connection")}</h3>
+   <div class="af-row"><label class="af"><span>${T("رابط Web app","Web app URL")}</span><input type="text" id="atU" dir="ltr" value="${esc(AT.url)}" placeholder="https://script.google.com/macros/s/.../exec"></label></div>
+   <div class="af-row"><label class="af"><span>READ_KEY</span><input type="text" id="atR" dir="ltr" value="${esc(AT.rk)}"></label></div>
+   <p class="adm-hint">${T("الرابط وREAD_KEY يُحفظان مشفّرين في data.js عند الضغط على حفظ ونشر.","The URL and READ_KEY are saved encrypted in data.js when you tap Save and publish.")}</p>
+   <div class="af-row"><label class="af"><span>ADMIN_KEY</span><input type="password" id="atA" dir="ltr" value="${esc(ak)}"></label></div>
+   <p class="adm-hint">${T("ADMIN_KEY يُحفظ على هذا الجهاز فقط، ولا يُرفع إلى الموقع.","ADMIN_KEY is stored on this device only and is never uploaded.")}</p>
+   <div class="adm-act"><button class="adm-b" id="atTest">${T("اختبار الربط","Test connection")}</button></div><div class="adm-st" id="atSt"></div></div>
+  <div class="adm-grp"><h3 class="adm-h3">${T("رمز تفعيل لموظف","Activation code for an employee")}</h3>
+   <p class="adm-hint">${T("أرسل الرمز للموظف. يكتبه مرة واحدة في جواله ليربط جهازه باسمه. الرمز صالح 3 أيام ولمرة واحدة.","Send the code to the employee. They enter it once on their phone to link it to their name. Valid for 3 days, one use.")}</p>
+   <div class="adm-war"><select id="atN" dir="ltr"><option value="">${T("اختر الموظف","Choose employee")}</option>${N.map(n=>`<option>${esc(n)}</option>`).join("")}</select><button class="adm-b pri" id="atGen">${T("إنشاء رمز","Create code")}</button></div>
+   <div class="adm-st" id="atCode"></div></div>`+foot();
+  wire();
+  const chk=()=>{ dAT=JSON.stringify([AT.url.trim(),AT.rk.trim()])!==AT.o; refreshSave(); };
+  P.querySelector("#atU").oninput=e=>{ AT.url=e.target.value; chk(); };
+  P.querySelector("#atR").oninput=e=>{ AT.rk=e.target.value; chk(); };
+  P.querySelector("#atA").oninput=e=>{ try{ localStorage.setItem("frm_att_ak",e.target.value.trim()); }catch(x){} };
+  const call=async b=>{ const r=await fetch(AT.url.trim(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b),redirect:"follow",cache:"no-store"}); const j=await r.json(); if(!j.ok) throw new Error(j.err||"error"); return j; };
+  P.querySelector("#atTest").onclick=async()=>{ const s=P.querySelector("#atSt"); s.className="adm-st"; s.textContent=T("جاري الاختبار…","Testing…");
+    try{ await call({a:"list",rk:AT.rk.trim()}); let ak2=""; try{ ak2=localStorage.getItem("frm_att_ak")||""; }catch(e){}
+      if(ak2) await call({a:"list",ak:ak2}); s.className="adm-st ok"; s.textContent=ak2?T("الربط يعمل ✓ والمفتاحان صحيحان.","Connected ✓ Both keys are correct."):T("الربط يعمل ✓ أضف ADMIN_KEY لإدارة الحضور.","Connected ✓ Add ADMIN_KEY to manage attendance."); }
+    catch(e){ s.className="adm-st err"; s.textContent=(e.message==="key"?T("المفتاح غير صحيح.","Wrong key."):T("تعذّر الاتصال: ","Could not connect: ")+e.message); } };
+  P.querySelector("#atGen").onclick=async()=>{ const n=P.querySelector("#atN").value, s=P.querySelector("#atCode"); let ak2=""; try{ ak2=localStorage.getItem("frm_att_ak")||""; }catch(e){}
+    if(!n){ s.className="adm-st err"; s.textContent=T("اختر الموظف أولاً.","Choose the employee first."); return; }
+    if(!AT.url.trim()||!ak2){ s.className="adm-st err"; s.textContent=T("أضف الرابط وADMIN_KEY أولاً.","Add the URL and ADMIN_KEY first."); return; }
+    s.className="adm-st"; s.textContent=T("جاري الإنشاء…","Creating…");
+    try{ const j=await call({a:"code",ak:ak2,name:n}); const C=(window.ROSTER&&window.ROSTER.contacts)||{}, ph=C[n];
+      const msg=T(`رمز تفعيل تسجيل الحضور في موقع FRM Team: ${j.code}\nافتح الموقع، واضغط "تفعيل" في أعلى الصفحة، واختر اسمك واكتب الرمز. صالح 3 أيام.`,`Your FRM Team attendance activation code: ${j.code}\nOpen the site, tap "Activate" at the top, pick your name and enter the code. Valid for 3 days.`);
+      s.className="adm-st ok"; s.innerHTML=`<div class="adm-code">${j.code}</div>${ph?`<a class="adm-wab" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${T("أرسل الرمز واتساب","Send code on WhatsApp")}</a>`:`<small>${T("لا يوجد رقم واتساب لهذا الموظف.","No WhatsApp number for this employee.")}</small>`}`; }
+    catch(e){ s.className="adm-st err"; s.textContent=(e.message==="key"?T("ADMIN_KEY غير صحيح.","Wrong ADMIN_KEY."):T("تعذّر الإنشاء: ","Could not create: ")+e.message); } };
+}
+window.__admQueue=function(rid,y,mo,d,name,v){ const rs=R(); const r=rs.findIndex(x=>x.id===rid); if(r<0) return; const ro=rs[r]; const mi=ro.months.findIndex(x=>x.year===y&&x.month===mo); if(mi<0) return;
+  const m=ro.months[mi], si=m.staff.findIndex(x=>x.name===name); if(si<0) return; const sf=m.staff[si], old=sf.days[d-1];
+  if(old!==v){ const ex=pend.find(p=>p.r===ro.id&&p.m===m.key&&p.n===name&&p.d===d); if(ex){ ex.v=v; if(ex.o===v) pend.splice(pend.indexOf(ex),1); } else pend.push({r:ro.id,m:m.key,n:name,d,o:old,v}); sf.days[d-1]=v; }
+  st={r,m:mi,s:si}; tab="roster"; P.hidden=false; draw(); if(window.__rerender) window.__rerender(); };
+
 function draw(){
   if(!tok()) return setup();
-  if(tab==="tk") return drawTK(); if(tab==="ph") return drawPH(); if(tab==="wa") return drawWA(); if(tab==="st") return drawST();
+  if(tab==="tk") return drawTK(); if(tab==="ph") return drawPH(); if(tab==="wa") return drawWA(); if(tab==="st") return drawST(); if(tab==="at") return drawAT();
   const rs=R(); if(!rs.length){ P.innerHTML=""; return; }
   st.r=Math.min(st.r,rs.length-1); const ro=rs[st.r]; st.m=Math.min(st.m,ro.months.length-1); const mo=ro.months[st.m]; st.s=Math.min(st.s,mo.staff.length-1); const sf=mo.staff[st.s];
   const codes=ro.id==="nafr"?NF_CODES:HO_CODES; const nd=sf.days.length;
@@ -2280,6 +2520,7 @@ async function save(){
     if(dTK){ TK.items=TK.items.filter(x=>((x.ar||{}).t||"").trim()||((x.en||{}).t||"").trim()); obj.ticker=clone(TK); }
     if(dWA){ obj.contacts=waDump(WA); obj.waTpl=clone(WA.tpl); }
     if(dST){ obj.stars=stDump(ST); }
+    if(dAT){ obj.att={url:AT.url.trim(),rk:AT.rk.trim()}; }
     if(dPH){ PH.groups.forEach(g=>g.items=g.items.filter(x=>(x.title.ar||x.title.en||"").trim()||(x.nums||[]).length)); obj.phones=clone(PH); }
     const gz=new Uint8Array(await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
     const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
@@ -2289,10 +2530,10 @@ async function save(){
     const file="window.ENC="+JSON.stringify(ENC2)+";\n";
     const H={Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"};
     const g=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BR}`,{headers:H,cache:"no-store"}); const gj=await g.json(); if(!g.ok) throw new Error(gj.message||g.status);
-    const parts=[]; if(pend.length) parts.push("Roster update: "+[...new Set(pend.map(p=>p.n))].join(", ")+" ("+pend.length+" day"+(pend.length>1?"s":"")+")"); if(dTK) parts.push("Ticker update"); if(dPH) parts.push("Emergency contacts update"); if(dWA) parts.push("WhatsApp settings update"); if(dST) parts.push("Our Stars update"); const msg=parts.join(" + ");
+    const parts=[]; if(pend.length) parts.push("Roster update: "+[...new Set(pend.map(p=>p.n))].join(", ")+" ("+pend.length+" day"+(pend.length>1?"s":"")+")"); if(dTK) parts.push("Ticker update"); if(dPH) parts.push("Emergency contacts update"); if(dWA) parts.push("WhatsApp settings update"); if(dST) parts.push("Our Stars update"); if(dAT) parts.push("Attendance settings update"); const msg=parts.join(" + ");
     const put=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:msg,content:btoa(file),sha:gj.sha,branch:BR})});
     const pj=await put.json(); if(!put.ok) throw new Error(pj.message||put.status);
-    window.ENC=ENC2; if(dTK) window.ROSTER.ticker=clone(TK); if(dPH) window.ROSTER.phones=clone(PH); if(dWA){ window.ROSTER.contacts=waDump(WA); window.ROSTER.waTpl=clone(WA.tpl); } if(dST){ window.ROSTER.stars=stDump(ST); if(window.__stDraw) window.__stDraw(); } pend=[]; TK=null; PH=null; WA=null; ST=null; dTK=dPH=dWA=dST=false; if(window.__tkDraw) window.__tkDraw(); if(sent.length){ drawNotify(sent); return; } draw(); const s2=P.querySelector("#aSt"); s2.className="adm-st ok";
+    window.ENC=ENC2; if(dTK) window.ROSTER.ticker=clone(TK); if(dPH) window.ROSTER.phones=clone(PH); if(dWA){ window.ROSTER.contacts=waDump(WA); window.ROSTER.waTpl=clone(WA.tpl); } if(dST){ window.ROSTER.stars=stDump(ST); if(window.__stDraw) window.__stDraw(); } if(dAT){ window.ROSTER.att={url:AT.url.trim(),rk:AT.rk.trim()}; if(window.__attReset) window.__attReset(); if(window.__rerender) window.__rerender(); } pend=[]; TK=null; PH=null; WA=null; ST=null; AT=null; dTK=dPH=dWA=dST=dAT=false; if(window.__tkDraw) window.__tkDraw(); if(sent.length){ drawNotify(sent); return; } draw(); const s2=P.querySelector("#aSt"); s2.className="adm-st ok";
     s2.textContent=T("تم الحفظ والنشر ✓ سيظهر التحديث للفريق خلال دقيقة إلى دقيقتين.","Saved and published ✓ The team will see it within 1 to 2 minutes.");
   }catch(err){ s.className="adm-st err"; s.textContent=T("لم يتم الحفظ: ","Not saved: ")+err.message; btn.disabled=false; }
 }
@@ -2411,6 +2652,7 @@ const e64=u=>btoa(String.fromCharCode.apply(null,new Uint8Array(u))), d64=s=>Uin
 const get=()=>{ try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;} };
 const del=()=>{ try{localStorage.removeItem(KEY);}catch(e){} };
 window.__bioOn=()=>ok&&!!get();
+window.__bioVerify=async()=>{ const g=get(); if(!ok||!g) return true; await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:d64(g.id)}],userVerification:"required",timeout:60000}}); return true; };
 async function prfKey(cid,salt){
   const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:cid}],userVerification:"required",timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
   const r=a.getClientExtensionResults(); const out=r&&r.prf&&r.prf.results&&r.prf.results.first; if(!out) throw new Error("noprf");
