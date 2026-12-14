@@ -282,6 +282,16 @@
   .pr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
   .av{width:32px;height:32px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;color:var(--muted);flex:none}
   .pr .nm{font-family:"Plus Jakarta Sans",Inter,sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .av{position:relative}
+  .live .av::after,.chip.live::before,.col p.live::before{content:"";width:11px;height:11px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 2px var(--card,#15161c),0 0 8px rgba(34,197,94,.8);animation:livep 2s ease-in-out infinite}
+  .live .av::after{position:absolute;bottom:-1px;inset-inline-end:-1px}
+  .chip.live::before,.col p.live::before{display:inline-block;width:8px;height:8px;margin-inline-end:6px;vertical-align:middle;box-shadow:0 0 6px rgba(34,197,94,.8)}
+  .lvb{display:flex;width:max-content;align-items:center;gap:6px;margin-top:5px;padding:3px 10px;border-radius:999px;background:rgba(34,197,94,.14);color:#16A34A;font-size:12px;font-weight:800;white-space:nowrap}
+  .lvb::before{content:"";width:7px;height:7px;border-radius:50%;background:#22C55E;animation:livep 2s ease-in-out infinite}
+  [data-theme="dark"] .lvb,.dark-mode .lvb{color:#4ADE80}
+  .lvc .sh b{font-size:15px}
+  @keyframes livep{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.live .av::after,.lvb::before{animation:none}}
   .loc{margin-inline-start:auto;font:800 11px "Plus Jakarta Sans",Inter,sans-serif;padding:4px 9px;border-radius:999px;color:#151A2D;box-shadow:inset 0 0 0 1.5px var(--edge)} .loc.dark{color:#fff}
   .ab-h{margin:0 0 6px;font-size:20px;font-weight:800} .ab-h small{color:var(--muted)}
   .ag{margin-top:16px} .ag-t{display:flex;align-items:center;gap:10px;font-size:16px} .ag-t small{color:var(--muted);font-weight:700;margin-inline-start:auto;font-size:15px}
@@ -1113,12 +1123,12 @@
 (function(){ let t=null; try{t=localStorage.getItem("theme")}catch(e){} document.documentElement.dataset.theme=t||"dark"; })();
 const I18N={
  en:{phones:"Emergency Contacts",phonesSub:"Important contact numbers",ext:"Ext.",created:"Created by",vizL:"Chart style",viz:["Days","Ring","Icons"],workdays:"working days",pickCard:"Choose a card to see its details",viewCards:"View cards",forYou:"For you",fySub:"Guidance and tools for the Fraud Risk Management team",back:"Back",soon:"Soon",fyLock:"Internal content. Do not share outside the team.",doL:"Do",dontL:"Don’t",tvizL:"Team view",tviz:["Cards","Counts","Timeline","Matrix"],absent:"Not on shift",dayDist:"Day at a glance",swipe:"Swipe to see all days. Tap a name to open it.",dowL:["S","M","T","W","T","F","S"],legend:"Roster Legend",close:"Close",author:"Bader Al Ajmi",access:"Team access",enterpw:"Enter the team password to view the roster.",password:"Password",remember:"Remember on this device",pwSaved:"Password saved on this device. Tap Unlock to continue.",pwDots:"••••••••",unlock:"Unlock",wrong:"Wrong password. Try again.",roster:"Roster",employee:"Employee",choose:"Choose employee",allteam:"All team",month:"Month",internal:"Internal use only",
-  light:"Light mode",dark:"Dark mode",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
+  light:"Light mode",dark:"Dark mode",liveNow:"On duty now",liveNight:"On duty now, night shift from yesterday",today:"Today",todayC:"Today,",whoToday:"Who’s on today",who:"Who’s on",present:(p,n)=>`<b>${p}</b> of ${n} present. Pick your name above to see your own month.`,teamcal:"Team calendar",full:"Full roster",cal:"Calendar",wall:"Wallpaper",weeklyOff:"Weekly off:",todayL:"Today:",nextL:"Next shift:",nextOn:(d,n,t)=>`on ${d} ${n} at ${t}`,summary:(w,o,l)=>`${w} working days, ${o} off, ${l} on leave`,nomatch:"No match",empty:"This roster has not been added yet.",
   dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
   types:{M:"Morning",E:"Evening",N:"Night",OFF:"Off day","A/L":"Annual leave","S/L":"Sick leave","C/L":"Compensatory leave","H/L":"Holiday leave","Edu/L":"Education leave","M/L":"Marriage leave","F/L":"Funeral leave","T/L":"Training leave","Youth Day":"Youth Day"},
   times:{M:["7:00 AM – 3:00 PM","7:00 AM"],E:["3:00 PM – 11:00 PM","3:00 PM"],N:["11:00 PM – 7:00 AM","11:00 PM"]},rosters:{ho:"Head office",nafr:"NAFR-CBO"},other:"العربية"},
  ar:{phones:"أرقام الطوارئ",phonesSub:"أرقام التواصل المهمة",ext:"تحويلة",created:"إعداد",vizL:"شكل الجدول",viz:["الأيام","الحلقة","الأيقونات"],workdays:"يوم عمل",pickCard:"اختر البطاقة لعرض تفاصيلها",viewCards:"عرض البطاقات",forYou:"لك أنت",fySub:"توجيهات وأدوات لفريق إدارة مخاطر الاحتيال",back:"رجوع",soon:"قريباً",fyLock:"محتوى داخلي، لا تشاركه خارج الفريق.",doL:"افعل",dontL:"لا تفعل",tvizL:"عرض الفريق",tviz:["البطاقات","الأعداد","الخط الزمني","المصفوفة"],absent:"غير متواجدين",dayDist:"توزيع اليوم",swipe:"اسحب لرؤية كل الأيام، واضغط على الاسم لفتح جدوله.",dowL:["ح","ن","ث","ر","خ","ج","س"],legend:"رموز الجدول",close:"إغلاق",author:"بدر العجمي",access:"دخول الفريق",enterpw:"أدخل كلمة مرور الفريق لعرض الجدول.",password:"كلمة المرور",remember:"تذكرني على هذا الجهاز",pwSaved:"كلمة المرور محفوظة على هذا الجهاز. اضغط دخول للمتابعة.",pwDots:"••••••••",unlock:"دخول",wrong:"كلمة المرور غير صحيحة، حاول مرة أخرى.",roster:"الجدول",employee:"الموظف",choose:"اختر الموظف",allteam:"كل الفريق",month:"الشهر",internal:"للاستخدام الداخلي فقط",
-  light:"الوضع الفاتح",dark:"الوضع الداكن",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
+  light:"الوضع الفاتح",dark:"الوضع الداكن",liveNow:"في العمل الآن",liveNight:"في العمل الآن، مناوبة الليل من أمس",today:"اليوم",todayC:"اليوم،",whoToday:"المناوبون اليوم",who:"المناوبون",present:(p,n)=>`الحاضرين: <b>${p}</b> من ${n}. اختر اسمك بالأعلى لعرض جدولك الشهري.`,teamcal:"تقويم الفريق",full:"الجدول كاملاً",cal:"التقويم",wall:"تنزيل خلفية موبايل",weeklyOff:"الإجازة الأسبوعية:",todayL:"اليوم:",nextL:"المناوبة القادمة:",nextOn:(d,n,t)=>`يوم ${d} ${n} الساعة ${t}`,summary:(w,o,l)=>`${w} يوم عمل بالشهر، ${o} إجازة أسبوعية، ${l} إجازة`,nomatch:"لا توجد نتائج",empty:"لم يُضف هذا الجدول بعد.",
   dow:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],dowS:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],mon:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
   types:{M:"صباح",E:"مساء",N:"ليل",OFF:"إجازة أسبوعية","A/L":"إجازة سنوية","S/L":"إجازة مرضية","C/L":"إجازة تعويضية","H/L":"إجازة أعياد","Edu/L":"إجازة دراسية","M/L":"إجازة زواج","F/L":"إجازة وفاة","T/L":"إجازة تدريب","Youth Day":"إجازة الشباب"},
   times:{M:["7:00 ص – 3:00 م","7:00 ص"],E:["3:00 م – 11:00 م","3:00 م"],N:["11:00 م – 7:00 ص","11:00 م"]},rosters:{ho:"المكتب الرئيسي",nafr:"NAFR-CBO"},other:"English"}
@@ -1326,9 +1336,21 @@ function dayGroups(m,d){ const g={M:[],E:[],N:[]}, ab={};
   return {g,ab}; }
 const shortName = n => { const p=n.trim().split(/\s+/); return p.length>2 ? p[0]+" "+p[p.length-1] : n; };
 const ini = n => { const p=n.trim().split(/\s+/).filter(x=>!/^(al|bait|bin|bint)$/i.test(x)); return ((p[0]||"?")[0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase(); };
-function shiftCards(m,d,G){ return SHIFTS.map(k=>{ const ty=type(k), list=G.g[k]; if(!list.length) return "";
-  return `<div class="card sc"><div class="sh">${badge(k,1)}<div><b>${ty.label}</b><small class="tmx"><bdi>${ty.time}</bdi></small></div><span class="num">${list.length}</span></div>${list.map(s=>{ const t2=type(s.days[d-1]);
-    return `<div class="pr" data-emp="${s.name}"><span class="av">${ini(s.name)}</span><span class="nm">${s.name}</span>${t2.sub?`<span class="loc ${t2.dark?"dark":""}" style="background:${t2.color}">${t2.sub}</span>`:""}</div>`; }).join("")}</div>`; }).join(""); }
+function nowMuscat(){ const q=qs.get("now"); if(q){ const x=new Date(q); return {y:x.getFullYear(),mo:x.getMonth()+1,d:x.getDate(),h:x.getHours()}; }
+  const p={}; new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Muscat",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(o=>p[o.type]=+o.value);
+  return {y:p.year,mo:p.month,d:p.day,h:p.hour}; }
+function liveShift(){ const n=nowMuscat(); let k, y=n.y, mo=n.mo, d=n.d;
+  if(n.h>=7&&n.h<15) k="M"; else if(n.h>=15&&n.h<23) k="E"; else { k="N"; if(n.h<7){ const x=new Date(y,mo-1,d-1); y=x.getFullYear(); mo=x.getMonth()+1; d=x.getDate(); } }
+  const m=months.find(x=>x.year===y&&x.month===mo), names=new Set();
+  if(m) m.staff.forEach(s=>{ if(baseOf(s.days[d-1])===k) names.add(s.name); });
+  return {k,y,mo,d,night:n.h<7,names,key:ri+"|"+y+"-"+mo+"-"+d+"|"+k}; }
+const isLive=(m,d,k,LV)=>LV.k===k&&m.year===LV.y&&m.month===LV.mo&&d===LV.d;
+function liveNightCard(m,d,t){ const LV=liveShift(); if(!LV.night||d!==t||!LV.names.size) return "";
+  const pm=months.find(x=>x.year===LV.y&&x.month===LV.mo); const list=pm?pm.staff.filter(s=>LV.names.has(s.name)):[];
+  return `<div class="card sc lvc"><div class="sh">${badge("N",1)}<div><b>${L("liveNight")}</b><small class="tmx"><bdi>${type("N").time}</bdi></small></div><span class="num">${list.length}</span></div>${list.map(s=>`<div class="pr live" data-emp="${s.name}"><span class="av">${ini(s.name)}</span><span class="nm">${s.name}</span></div>`).join("")}</div>`; }
+function shiftCards(m,d,G){ const LV=liveShift(); return liveNightCard(m,d,todayIn(m))+SHIFTS.map(k=>{ const ty=type(k), list=G.g[k]; if(!list.length) return ""; const on=isLive(m,d,k,LV);
+  return `<div class="card sc"><div class="sh">${badge(k,1)}<div><b>${ty.label}</b><small class="tmx"><bdi>${ty.time}</bdi></small>${on?`<span class="lvb">${L("liveNow")}</span>`:""}</div><span class="num">${list.length}</span></div>${list.map(s=>{ const t2=type(s.days[d-1]);
+    return `<div class="pr${on?" live":""}" data-emp="${s.name}"><span class="av">${ini(s.name)}</span><span class="nm">${s.name}</span>${t2.sub?`<span class="loc ${t2.dark?"dark":""}" style="background:${t2.color}">${t2.sub}</span>`:""}</div>`; }).join("")}</div>`; }).join(""); }
 function absentCard(G){ const ks=cats(Object.keys(G.ab)); if(!ks.length) return "";
   return `<div class="card"><h3 class="ab-h">${L("absent")} <small>(${ks.reduce((a,k)=>a+G.ab[k].length,0)})</small></h3>${ks.map(k=>{ const ty=type(k);
     return `<div class="ag"><div class="ag-t">${badge(k)}<b>${ty.label}</b><small>${G.ab[k].length}</small></div><div class="chips">${G.ab[k].map(s=>`<span class="chip" data-emp="${s.name}">${s.name}</span>`).join("")}</div></div>`; }).join("")}</div>`; }
@@ -1343,7 +1365,7 @@ function countsCal(m,d,t){ let h=`<div class="card"><div class="card-head"><h3>$
 function timeline(m,d,G){ const tm=L("times");
   return `<div class="card"><h3 class="ab-h">${L("dayDist")}</h3><div class="tl">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="${ty.dark?"dark":""}" style="background:${ty.color}"><b>${G.g[k].length}</b><small>${ty.label}</small></div>`; }).join("")}</div>
     <div class="ax"><span>${tm.M[1]}</span><span>${tm.E[1]}</span><span>${tm.N[1]}</span><span>${tm.M[1]}</span></div>
-    <div class="cols">${SHIFTS.map(k=>{ const ty=type(k); return `<div class="col"><h4><i style="background:${ty.color}"></i>${ty.label}</h4>${G.g[k].map(s=>{ const t2=type(s.days[d-1]); return `<p data-emp="${s.name}">${shortName(s.name)}${t2.sub?`<em>${t2.sub}</em>`:""}</p>`; }).join("")}</div>`; }).join("")}</div></div>`; }
+    <div class="cols">${SHIFTS.map(k=>{ const ty=type(k), on=isLive(m,d,k,liveShift()); return `<div class="col"><h4><i style="background:${ty.color}"></i>${ty.label}</h4>${G.g[k].map(s=>{ const t2=type(s.days[d-1]); return `<p class="${on?"live":""}" data-emp="${s.name}">${shortName(s.name)}${t2.sub?`<em>${t2.sub}</em>`:""}</p>`; }).join("")}</div>`; }).join("")}</div></div>`; }
 function matrix(m,d,t){ const n=dim(m), GS=Array.from({length:n},(_,i)=>dayGroups(m,i+1));
   let h=`<div class="card mxc"><p class="hint">${L("swipe")}</p><div class="mx ${m.staff.some(x=>x.days.some(c=>type(c).sub))?"mxloc":""}" id="mx"><table><thead><tr><th class="nm"></th>`;
   for(let i=1;i<=n;i++){ const dt=new Date(m.year,m.month-1,i); h+=`<th class="${i===t?"t":""} ${i===d?"s":""}" data-d="${i}"><small>${L("dowL")[dt.getDay()]}</small>${i}</th>`; }
@@ -1363,7 +1385,7 @@ function renderTeam(){
     <p class="lede">${L("present")(present,m.staff.length)}</p>
     <div class="tbar">${teamPicker()}<button class="cta" id="csvBtn">${dl} ${L("full")}</button></div>`;
   if(TVIZ==="2") html+=kpis(G)+countsCal(m,d,t)+`<div class="detail-head dh2"><h3>${fmtDay(m,d)}</h3>${d===t?'<span class="badge">'+L("today")+'</span>':""}</div>`+shiftCards(m,d,G)+absentCard(G);
-  else if(TVIZ==="3") html+=dayStrip(m,d,t)+timeline(m,d,G)+absentCard(G);
+  else if(TVIZ==="3") html+=dayStrip(m,d,t)+liveNightCard(m,d,t)+timeline(m,d,G)+absentCard(G);
   else if(TVIZ==="4") html+=matrix(m,d,t);
   else html+=dayStrip(m,d,t)+shiftCards(m,d,G)+absentCard(G);
   return html;
@@ -1472,6 +1494,7 @@ function render(){
   if($("csvBtn")) $("csvBtn").onclick=downloadCSV;
   if($("wpBtn")) $("wpBtn").onclick=downloadWallpaper;
 }
+let LIVEK=""; setInterval(()=>{ try{ if(!cur()) return; const k=liveShift().key; if(LIVEK&&k!==LIVEK&&!document.hidden) render(); LIVEK=k; }catch(e){} },30000);
 function drawKey(){
   const other=I18N[LANG==="ar"?"en":"ar"];
   $("keyList").innerHTML=ORD().map(k=>{ const ty=type(k);
